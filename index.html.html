@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBC — Seller Buyer Club · Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-dark:#1240A8;--blue-light:#EBF1FF;
+  --green:#0B7B4E;--green-light:#E6F7F0;
+  --amber:#92400E;--amber-light:#FEF3C7;
+  --text:#0F172A;--muted:#64748B;--border:#E2E8F0;
+  --bg:#F1F5F9;--white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--text);padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.tb-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.5px}
+.tb-logo span{color:#60A5FA}
+.tb-tag{background:rgba(26,86,219,0.4);border:1px solid rgba(26,86,219,0.5);border-radius:5px;padding:3px 10px;font-size:11px;font-weight:700;color:#93C5FD;letter-spacing:0.5px}
+.tb-link{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:5px}
+.tb-link:hover{color:#fff}
+.tb-link svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.8}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0C1526 0%,#0F2557 50%,#1A56DB 100%);padding:64px 48px 72px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:100px;padding:5px 16px;font-size:12px;color:rgba(255,255,255,0.7);font-weight:600;margin-bottom:20px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80}
+.hero h1{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:#7DD3FC}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.6);max-width:520px;margin:0 auto 36px;line-height:1.7}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:36px}
+.hs-item{text-align:center}
+.hs-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff}
+.hs-label{font-size:12px;color:rgba(255,255,255,0.45);margin-top:2px;font-weight:500}
+.hs-div{width:1px;height:40px;background:rgba(255,255,255,0.12)}
+
+/* ── CONTENT ── */
+.content{max-width:1100px;margin:0 auto;padding:48px 24px 72px}
+
+/* ── SECTION ── */
+.section{margin-bottom:48px}
+.section-label{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-0.5px}
+.section-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+
+/* ── PANEL CARDS ── */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.page-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;text-decoration:none;display:block}
+.page-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(15,23,42,0.12);border-color:var(--blue)}
+.pc-header{padding:20px 22px 18px;position:relative;overflow:hidden;min-height:88px;display:flex;align-items:flex-end}
+.pc-header::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;opacity:0.08;background:#fff}
+.pc-icon{position:absolute;top:18px;right:20px;font-size:28px;opacity:0.8}
+.pc-badge{display:inline-block;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.pc-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#fff;line-height:1.2}
+.pc-body{padding:16px 22px 20px}
+.pc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.pc-features{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
+.pc-feat{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text)}
+.pc-feat::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+.pc-file{font-size:11px;color:var(--muted-light,#94A3B8);font-weight:500}
+.pc-open{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:7px;padding:6px 14px;transition:all 0.15s}
+
+/* COLOUR THEMES */
+.theme-blue .pc-header{background:linear-gradient(135deg,#0F2557,#1A56DB)}
+.theme-blue .pc-badge{background:rgba(255,255,255,0.15);color:#93C5FD}
+.theme-blue .pc-open{background:var(--blue-light);color:var(--blue)}
+.theme-blue .pc-open:hover{background:var(--blue);color:#fff}
+.theme-blue .pc-feat::before{background:var(--blue)}
+
+.theme-green .pc-header{background:linear-gradient(135deg,#064E3B,#0B7B4E)}
+.theme-green .pc-badge{background:rgba(255,255,255,0.15);color:#86EFAC}
+.theme-green .pc-open{background:var(--green-light);color:var(--green)}
+.theme-green .pc-open:hover{background:var(--green);color:#fff}
+.theme-green .pc-feat::before{background:var(--green)}
+
+.theme-purple .pc-header{background:linear-gradient(135deg,#3B0764,#6B21A8)}
+.theme-purple .pc-badge{background:rgba(255,255,255,0.15);color:#E9D5FF}
+.theme-purple .pc-open{background:#F3E8FF;color:#6B21A8}
+.theme-purple .pc-open:hover{background:#6B21A8;color:#fff}
+.theme-purple .pc-feat::before{background:#6B21A8}
+
+.theme-dark .pc-header{background:linear-gradient(135deg,#0C1526,#1E293B)}
+.theme-dark .pc-badge{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7)}
+.theme-dark .pc-open{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.theme-dark .pc-open:hover{background:var(--text);color:#fff}
+.theme-dark .pc-feat::before{background:var(--muted)}
+
+.theme-amber .pc-header{background:linear-gradient(135deg,#78350F,#B45309)}
+.theme-amber .pc-badge{background:rgba(255,255,255,0.15);color:#FDE68A}
+.theme-amber .pc-open{background:var(--amber-light);color:var(--amber)}
+.theme-amber .pc-open:hover{background:var(--amber);color:#fff}
+.theme-amber .pc-feat::before{background:var(--amber)}
+
+/* ── FLOW DIAGRAM ── */
+.flow{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:48px}
+.flow-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.flow-title svg{width:16px;height:16px;stroke:var(--blue);stroke-width:2}
+.flow-row{display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:4px}
+.flow-step{display:flex;flex-direction:column;align-items:center;min-width:110px;text-align:center}
+.flow-dot{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:18px}
+.flow-step-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.flow-step-sub{font-size:10px;color:var(--muted);line-height:1.4}
+.flow-arrow{color:var(--border);font-size:20px;margin:0 4px;margin-bottom:28px;flex-shrink:0}
+
+/* ── TECH STACK ── */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px}
+.stack-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stack-icon{font-size:26px;margin-bottom:8px}
+.stack-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.stack-role{font-size:11px;color:var(--muted)}
+.stack-free{display:inline-block;background:var(--green-light);color:var(--green);border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;margin-top:5px}
+
+/* ── VERCEL NOTE ── */
+.vercel-note{background:var(--text);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:24px}
+.vn-left{flex:1}
+.vn-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;margin-bottom:8px}
+.vn-sub{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65}
+.vn-steps{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.vn-step{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:rgba(255,255,255,0.7)}
+.vn-step-num{width:20px;height:20px;border-radius:5px;background:rgba(26,86,219,0.4);border:1px solid rgba(26,86,219,0.5);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#93C5FD;flex-shrink:0;margin-top:1px}
+.vn-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--text);padding:11px 24px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:all 0.15s;white-space:nowrap;flex-shrink:0}
+.vn-btn:hover{background:var(--blue);color:#fff}
+.vn-btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2}
+
+/* ── FOOTER ── */
+footer{background:var(--text);padding:28px 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}
+.footer-links a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="tb-logo">SBC <span>·</span> Seller Buyer Club</div>
+    <div class="tb-tag">DESIGN SYSTEM v1.0</div>
+  </div>
+  <a href="https://vercel.com" target="_blank" class="tb-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 19.5h20L12 2z"/></svg>
+    Deploy on Vercel
+  </a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><div class="hero-dot"></div> India's Managed B2B Sports Sourcing Platform</div>
+  <h1>SBC <span>Design System</span><br>— All Panels</h1>
+  <div class="hero-sub">Complete UI for Buyer, Manufacturer, and Admin panels. All pages connected and ready for Vercel deployment.</div>
+  <div class="hero-stats">
+    <div class="hs-item"><div class="hs-val">8</div><div class="hs-label">HTML Pages</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">3</div><div class="hs-label">Panels</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">40+</div><div class="hs-label">Screens</div></div>
+    <div class="hs-div"></div>
+    <div class="hs-item"><div class="hs-val">100%</div><div class="hs-label">Responsive</div></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ORDER FLOW -->
+  <div class="flow">
+    <div class="flow-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      SBC Order Flow — How All Panels Connect
+    </div>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--blue-light)">🛒</div>
+        <div class="flow-step-name">Buyer Browses</div>
+        <div class="flow-step-sub">Frontend / Buyer Dashboard</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#EDE9FE">📋</div>
+        <div class="flow-step-name">Order Placed</div>
+        <div class="flow-step-sub">Buyer pays, SBC holds payment</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--amber-light)">⚙️</div>
+        <div class="flow-step-name">Admin Reviews</div>
+        <div class="flow-step-sub">Admin Panel routes to manufacturer</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--green-light)">🏭</div>
+        <div class="flow-step-name">Mfr Accepts</div>
+        <div class="flow-step-sub">Manufacturer Dashboard</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#EDE9FE">🔍</div>
+        <div class="flow-step-name">QC at SBC</div>
+        <div class="flow-step-sub">Quality check warehouse</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--blue-light)">🚚</div>
+        <div class="flow-step-name">Dispatched</div>
+        <div class="flow-step-sub">Payment released to manufacturer</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--green-light)">✅</div>
+        <div class="flow-step-name">Delivered</div>
+        <div class="flow-step-sub">Buyer confirms + earns coins</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUYER PANEL -->
+  <div class="section">
+    <div class="section-label">Panel 1 — Buyer</div>
+    <div class="section-title">Buyer Panel</div>
+    <div class="section-sub">Everything a buyer needs — browse, order, track, pay, earn coins.</div>
+    <div class="cards-grid">
+      <a href="sbc_homepage_redesign (1).html" class="page-card theme-blue">
+        <div class="pc-header">
+          <div class="pc-icon">🏠</div>
+          <div><div class="pc-badge">Public</div><div class="pc-name">Homepage</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">The main landing page for SBC. First impression for all buyers and manufacturers visiting the platform.</div>
+          <div class="pc-features">
+            <div class="pc-feat">Hero with dual CTA (Buyer / Manufacturer)</div>
+            <div class="pc-feat">How SBC Works — 6-step process</div>
+            <div class="pc-feat">Why SBC, Honest Stats, Footer</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_homepage_redesign.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="sbc_manufacturers_page.html" class="page-card theme-blue">
+        <div class="pc-header">
+          <div class="pc-icon">🏭</div>
+          <div><div class="pc-badge">Buyer · Browse</div><div class="pc-name">Manufacturers Page</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Browse all SBC-verified manufacturers with full trust badges, specs, MOQ and products.</div>
+          <div class="pc-features">
+            <div class="pc-feat">Verified manufacturer cards with trust badges</div>
+            <div class="pc-feat">Filters: Category, Location, MOQ, Trust Level</div>
+            <div class="pc-feat">Send Query + View Profile + Let SBC Handle It</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_manufacturers_page.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="sbc_products_page.html" class="page-card theme-blue">
+        <div class="pc-header">
+          <div class="pc-icon">📦</div>
+          <div><div class="pc-badge">Buyer · Browse</div><div class="pc-name">Products Page</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">B2B product catalogue with tiered bulk pricing, MOQ, and sample options per product.</div>
+          <div class="pc-features">
+            <div class="pc-feat">Category pills + left filter sidebar</div>
+            <div class="pc-feat">Tiered bulk pricing per product card</div>
+            <div class="pc-feat">Sample button on every product</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_products_page.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="sbc_product_detail_page.html" class="page-card theme-blue">
+        <div class="pc-header">
+          <div class="pc-icon">🔍</div>
+          <div><div class="pc-badge">Buyer · Detail</div><div class="pc-name">Product Detail</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Full product page with specs, bulk pricing tiers, quantity selector, order total, and trust signals.</div>
+          <div class="pc-features">
+            <div class="pc-feat">Image gallery + full spec table</div>
+            <div class="pc-feat">Interactive bulk pricing + qty input</div>
+            <div class="pc-feat">Place Order / Let SBC Handle It / Sample</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_product_detail_page.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="sbc_manufacturer_profile_page.html" class="page-card theme-blue">
+        <div class="pc-header">
+          <div class="pc-icon">👤</div>
+          <div><div class="pc-badge">Buyer · View</div><div class="pc-name">Manufacturer Profile</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Full manufacturer profile with verification status, products listed, reviews, and query form.</div>
+          <div class="pc-features">
+            <div class="pc-feat">SBC verification checklist (all 8 docs)</div>
+            <div class="pc-feat">Products, ratings, buyer reviews</div>
+            <div class="pc-feat">Send Query + Let SBC Handle It</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_manufacturer_profile_page.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="SBC_Buyer_Dashboard.html" class="page-card theme-purple">
+        <div class="pc-header">
+          <div class="pc-icon">🛒</div>
+          <div><div class="pc-badge">Buyer · Dashboard</div><div class="pc-name">Buyer Dashboard</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Complete buyer portal — track orders, browse, place orders, manage payments, and earn reward coins.</div>
+          <div class="pc-features">
+            <div class="pc-feat">7-step live order tracking stepper</div>
+            <div class="pc-feat">Reward coins system with redemption</div>
+            <div class="pc-feat">11 pages: Dashboard, Browse, Track, Pay, Coins...</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">SBC_Buyer_Dashboard.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- MANUFACTURER PANEL -->
+  <div class="section">
+    <div class="section-label">Panel 2 — Manufacturer</div>
+    <div class="section-title">Manufacturer Panel</div>
+    <div class="section-sub">Everything a manufacturer needs — accept orders, manage products, track earnings.</div>
+    <div class="cards-grid-2">
+      <a href="sbc_add_product_page.html" class="page-card theme-green">
+        <div class="pc-header">
+          <div class="pc-icon">➕</div>
+          <div><div class="pc-badge">Manufacturer · Form</div><div class="pc-name">Add Product Form</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Complete 7-section product listing form for manufacturers. Covers every detail needed for a B2B product listing.</div>
+          <div class="pc-features">
+            <div class="pc-feat">7 sections: Basics → Specs → Pricing → Customisation → Images → Packaging → Declaration</div>
+            <div class="pc-feat">Sport-specific specs (Cricket, Football, Badminton etc.)</div>
+            <div class="pc-feat">Tiered bulk pricing builder + completion checklist sidebar</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">sbc_add_product_page.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+      <a href="SBC_Manufacturer_Dashboard.html" class="page-card theme-green">
+        <div class="pc-header">
+          <div class="pc-icon">🏭</div>
+          <div><div class="pc-badge">Manufacturer · Dashboard</div><div class="pc-name">Manufacturer Dashboard</div></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-desc">Complete manufacturer portal — accept/decline orders, update production status, manage products, track payments.</div>
+          <div class="pc-features">
+            <div class="pc-feat">12 pages: Dashboard, New Orders, Active Orders, Completed, Products...</div>
+            <div class="pc-feat">Accept/Decline new orders with 24hr countdown</div>
+            <div class="pc-feat">Production status updater, earnings ledger, analytics</div>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-file">SBC_Manufacturer_Dashboard.html</span>
+            <span class="pc-open">Open →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL — shown inline as info since it was built as a widget -->
+  <div class="section">
+    <div class="section-label">Panel 3 — Admin</div>
+    <div class="section-title">Admin Panel</div>
+    <div class="section-sub">Full SBC operations control — manufacturers, products, orders, payments, analytics, settings.</div>
+    <div class="cards-grid" style="grid-template-columns:1fr">
+      <div class="page-card theme-amber" style="cursor:default">
+        <div class="pc-header" style="min-height:70px">
+          <div class="pc-icon">⚙️</div>
+          <div><div class="pc-badge">Admin · Full Panel</div><div class="pc-name">SBC Admin Panel — 8 Sections</div></div>
+        </div>
+        <div class="pc-body">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Dashboard</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Live pipeline + approvals</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Manufacturers</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Verify, approve, manage</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Products</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Review + set commission</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Orders</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Full pipeline control</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Payments</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Ledger + release control</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Buyers</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Manage + reward coins</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Analytics</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">GMV, commission, reports</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)">Settings</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Commission, toggles, legal</div>
+            </div>
+          </div>
+          <div style="background:var(--amber-light);border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:8px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            The Admin Panel was built as an interactive widget. To add it as a standalone HTML file, ask Claude to export it — or it will be built as part of the Next.js app when you move to coding.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="section-label">Next Step — Go Live</div>
+    <div class="section-title">Recommended Tech Stack</div>
+    <div class="section-sub">To connect all panels with real data and deploy on Vercel — use this free stack.</div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-icon">▲</div>
+        <div class="stack-name">Next.js</div>
+        <div class="stack-role">Frontend + Routing + API</div>
+        <div class="stack-free">Free</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🟢</div>
+        <div class="stack-name">Supabase</div>
+        <div class="stack-role">Database + Auth + Storage</div>
+        <div class="stack-free">Free Tier</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">▲</div>
+        <div class="stack-name">Vercel</div>
+        <div class="stack-role">Hosting + Deployment</div>
+        <div class="stack-free">Free Tier</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">💳</div>
+        <div class="stack-name">Razorpay</div>
+        <div class="stack-role">Payment Gateway (India)</div>
+        <div class="stack-free">0% setup cost</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERCEL DEPLOY NOTE -->
+  <div class="vercel-note">
+    <div class="vn-left">
+      <div class="vn-title">How to Deploy This on Vercel Right Now</div>
+      <div class="vn-sub">These HTML files can be hosted as-is on Vercel in under 5 minutes. No build step needed — just drag and drop.</div>
+      <div class="vn-steps">
+        <div class="vn-step"><div class="vn-step-num">1</div>Put all 8 HTML files + this index.html in one folder</div>
+        <div class="vn-step"><div class="vn-step-num">2</div>Go to vercel.com → New Project → Deploy folder</div>
+        <div class="vn-step"><div class="vn-step-num">3</div>Vercel gives you a live URL like sbc.vercel.app</div>
+        <div class="vn-step"><div class="vn-step-num">4</div>Connect your sellerbuyerclub.com domain in Vercel settings</div>
+        <div class="vn-step"><div class="vn-step-num">5</div>All 8 pages go live — share with your team, investors, manufacturers</div>
+      </div>
+    </div>
+    <a href="https://vercel.com/new" target="_blank" class="vn-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 19.5h20L12 2z"/></svg>
+      Deploy on Vercel
+    </a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SBC</div>
+  <div class="footer-copy">© 2026 Seller Buyer Club · Meerut, India · Design System v1.0</div>
+  <div class="footer-links">
+    <a href="sbc_homepage_redesign (1).html">Homepage</a>
+    <a href="SBC_Buyer_Dashboard.html">Buyer</a>
+    <a href="SBC_Manufacturer_Dashboard.html">Manufacturer</a>
+  </div>
+</footer>
+
+</body>
+</html>
