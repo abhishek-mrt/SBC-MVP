@@ -1,0 +1,378 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sbc-blue:#1A56DB;--sbc-blue-dark:#1240A8;--sbc-blue-light:#EBF1FF;
+  --sbc-green:#0B7B4E;--sbc-green-light:#E6F7F0;
+  --sbc-text:#0F172A;--sbc-muted:#64748B;--sbc-border:#E2E8F0;
+  --sbc-bg:#F8FAFC;--sbc-white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--sbc-text);background:var(--sbc-bg);font-size:15px;line-height:1.6}
+.ff{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;background:var(--sbc-white);border-bottom:1px solid var(--sbc-border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--sbc-blue)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:var(--sbc-muted);text-decoration:none;font-weight:500}
+.nav-links a.active{color:var(--sbc-blue)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--sbc-blue);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--sbc-border);color:var(--sbc-text)}
+
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,#0F2557,#1A56DB);padding:44px 40px 48px}
+.page-header-inner{max-width:1100px;margin:0 auto}
+.page-header h1{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.5px}
+.page-header p{font-size:15px;color:rgba(255,255,255,0.65);max-width:560px;margin-bottom:24px}
+
+/* CATEGORY PILLS */
+.cat-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cat-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.15s;border:1.5px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.8);background:transparent}
+.cat-pill:hover{background:rgba(255,255,255,0.12)}
+.cat-pill.active{background:var(--sbc-white);color:var(--sbc-blue);border-color:transparent;font-weight:600}
+
+/* LAYOUT */
+.page-body{max-width:1100px;margin:0 auto;padding:28px 40px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;padding:20px;position:sticky;top:72px}
+.sidebar-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--sbc-text);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.filter-group{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--sbc-border)}
+.filter-group:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.filter-label{font-size:11px;font-weight:600;color:var(--sbc-muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px}
+select{width:100%;padding:8px 12px;border:1px solid var(--sbc-border);border-radius:8px;font-size:13px;color:var(--sbc-text);background:var(--sbc-white);font-family:'DM Sans',sans-serif}
+.checkbox-list{display:flex;flex-direction:column;gap:7px}
+.checkbox-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sbc-text)}
+.checkbox-item input{accent-color:var(--sbc-blue);width:14px;height:14px}
+input[type=range]{width:100%;accent-color:var(--sbc-blue);margin:6px 0}
+.range-row{display:flex;justify-content:space-between;font-size:12px;color:var(--sbc-muted)}
+
+/* MAIN */
+.search-bar{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.search-bar svg{width:15px;height:15px;stroke:var(--sbc-muted);flex-shrink:0}
+.search-bar input{border:none;outline:none;font-size:14px;color:var(--sbc-text);width:100%;background:transparent;font-family:'DM Sans',sans-serif}
+.main-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.results-count{font-size:14px;color:var(--sbc-muted)}
+.results-count strong{color:var(--sbc-text);font-weight:600}
+.sort-row{display:flex;align-items:center;gap:8px}
+.sort-row label{font-size:13px;color:var(--sbc-muted)}
+.sort-row select{width:auto}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* PRODUCT CARD */
+.product-card{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;overflow:hidden;transition:border-color 0.18s;display:flex;flex-direction:column}
+.product-card:hover{border-color:var(--sbc-blue)}
+.product-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative}
+.product-cat-badge{position:absolute;top:10px;left:10px;background:rgba(15,37,87,0.75);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;backdrop-filter:blur(4px)}
+.product-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.product-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--sbc-text);margin-bottom:4px;line-height:1.3}
+.product-mfr{font-size:12px;color:var(--sbc-blue);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:4px}
+.product-mfr svg{width:11px;height:11px;stroke:var(--sbc-blue)}
+
+/* PRICING TABLE */
+.pricing-table{background:var(--sbc-bg);border-radius:8px;overflow:hidden;margin-bottom:12px;font-size:12px}
+.pricing-table-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--sbc-border);padding:5px 10px}
+.pricing-table-head span{font-weight:600;color:var(--sbc-muted);font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+.pricing-table-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:6px 10px;border-bottom:1px solid var(--sbc-border)}
+.pricing-table-row:last-child{border-bottom:none}
+.pricing-table-row.best{background:var(--sbc-blue-light)}
+.pricing-table-row.best span{color:var(--sbc-blue);font-weight:600}
+.price-val{font-weight:600;color:var(--sbc-text)}
+
+/* SPECS ROW */
+.specs-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.spec-tag{background:var(--sbc-bg);border:1px solid var(--sbc-border);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--sbc-muted);font-weight:500}
+.spec-tag-green{background:var(--sbc-green-light);border-color:#A7F3D0;color:var(--sbc-green)}
+
+/* CARD ACTIONS */
+.card-footer{padding:14px 16px;border-top:1px solid var(--sbc-border);display:flex;gap:8px;background:var(--sbc-bg)}
+.btn-view{flex:1;background:var(--sbc-blue);color:#fff;padding:9px;border-radius:8px;font-size:13px;font-weight:500;text-align:center;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-sample{background:var(--sbc-white);color:var(--sbc-green);padding:9px 14px;border-radius:8px;font-size:13px;font-weight:500;border:1.5px solid #A7F3D0;cursor:pointer;font-family:'DM Sans',sans-serif}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo ff">SBC</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Manufacturers</a>
+    <a href="#" class="active">Products</a>
+    <a href="#">How it works</a>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#" class="btn btn-primary">Join SBC</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1 class="ff">Browse Products</h1>
+    <p>All products are listed by SBC-verified manufacturers. Bulk pricing, MOQ, and customisation details shown on every listing.</p>
+    <div class="cat-pills">
+      <div class="cat-pill active">All Products</div>
+      <div class="cat-pill">🏏 Cricket</div>
+      <div class="cat-pill">⚽ Football</div>
+      <div class="cat-pill">🏸 Badminton</div>
+      <div class="cat-pill">🎾 Tennis</div>
+      <div class="cat-pill">🏑 Hockey</div>
+      <div class="cat-pill">🏀 Basketball</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      Filters
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Category</div>
+      <select><option>All categories</option><option>Cricket</option><option>Football</option><option>Badminton</option><option>Tennis</option></select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Sub-category</div>
+      <select><option>All sub-categories</option><option>Bats</option><option>Balls</option><option>Gloves</option><option>Pads</option><option>Rackets</option></select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Price per unit (₹)</div>
+      <input type="range" min="100" max="10000" value="5000">
+      <div class="range-row"><span>₹100</span><span>₹5,000</span></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">MOQ</div>
+      <select><option>Any MOQ</option><option>1–50 units</option><option>50–200 units</option><option>200+ units</option></select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Manufacturer location</div>
+      <select><option>All locations</option><option>Meerut, UP</option><option>Jalandhar, Punjab</option><option>Delhi NCR</option></select>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Options</div>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked> Custom logo available</label>
+        <label class="checkbox-item"><input type="checkbox"> Sample available</label>
+        <label class="checkbox-item"><input type="checkbox"> MSME manufacturer</label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Rating</div>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked> 4★ & above</label>
+        <label class="checkbox-item"><input type="checkbox"> 3★ & above</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input placeholder="Search products — e.g. English willow bat, football size 5..."/>
+    </div>
+    <div class="main-top">
+      <div class="results-count"><strong>51 products</strong> from verified manufacturers</div>
+      <div class="sort-row">
+        <label>Sort by</label>
+        <select><option>Recommended</option><option>Price: Low to High</option><option>Lowest MOQ</option><option>Highest rated</option></select>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid">
+
+      <!-- PRODUCT 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#EBF1FF,#BFDBFE)">
+          🏏
+          <div class="product-cat-badge">Cricket</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">English Willow Cricket Bat — Grade 1</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Hanu Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>13–49</span><span class="price-val">₹1,200</span><span>12 days</span></div>
+            <div class="pricing-table-row best"><span>50–199</span><span class="price-val">₹1,050</span><span>10 days</span></div>
+            <div class="pricing-table-row"><span>200+</span><span class="price-val">₹950</span><span>8 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">Full size</span>
+            <span class="spec-tag">Kashmir willow</span>
+            <span class="spec-tag-green">Custom logo ✓</span>
+            <span class="spec-tag-green">Sample ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#E6F7F0,#A7F3D0)">
+          ⚽
+          <div class="product-cat-badge">Football</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Match Football — PU Hand-Stitched Size 5</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Vats Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>25–99</span><span class="price-val">₹680</span><span>10 days</span></div>
+            <div class="pricing-table-row best"><span>100–499</span><span class="price-val">₹580</span><span>8 days</span></div>
+            <div class="pricing-table-row"><span>500+</span><span class="price-val">₹510</span><span>6 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">Size 5</span>
+            <span class="spec-tag">PU material</span>
+            <span class="spec-tag">Hand-stitched</span>
+            <span class="spec-tag-green">Custom logo ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">
+          🏸
+          <div class="product-cat-badge">Badminton</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Graphite Badminton Racket — Professional Series</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Hanu Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>20–49</span><span class="price-val">₹890</span><span>14 days</span></div>
+            <div class="pricing-table-row best"><span>50–149</span><span class="price-val">₹760</span><span>11 days</span></div>
+            <div class="pricing-table-row"><span>150+</span><span class="price-val">₹680</span><span>9 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">Graphite</span>
+            <span class="spec-tag">Head-heavy</span>
+            <span class="spec-tag-green">Sample ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD)">
+          🏏
+          <div class="product-cat-badge">Cricket</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Leather Cricket Ball — Red, Match Grade</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Hanu Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>12–59</span><span class="price-val">₹320</span><span>7 days</span></div>
+            <div class="pricing-table-row best"><span>60–299</span><span class="price-val">₹270</span><span>5 days</span></div>
+            <div class="pricing-table-row"><span>300+</span><span class="price-val">₹240</span><span>4 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">156g</span>
+            <span class="spec-tag">4-piece leather</span>
+            <span class="spec-tag-green">Custom branding ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT 5 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#FFE4E6,#FECDD3)">
+          🎾
+          <div class="product-cat-badge">Tennis</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Tennis Racket — Aluminum Frame, Training</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Vats Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>20–49</span><span class="price-val">₹540</span><span>10 days</span></div>
+            <div class="pricing-table-row best"><span>50–199</span><span class="price-val">₹470</span><span>8 days</span></div>
+            <div class="pricing-table-row"><span>200+</span><span class="price-val">₹410</span><span>7 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">Aluminum</span>
+            <span class="spec-tag">27 inch</span>
+            <span class="spec-tag-green">Sample ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+      <!-- PRODUCT 6 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#DCFCE7,#A7F3D0)">
+          🏏
+          <div class="product-cat-badge">Cricket</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Cricket Batting Gloves — Leather Palm</div>
+          <div class="product-mfr">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+            Hanu Sports, Meerut
+          </div>
+          <div class="pricing-table">
+            <div class="pricing-table-head"><span>Qty</span><span>Price/unit</span><span>Lead time</span></div>
+            <div class="pricing-table-row"><span>10–49</span><span class="price-val">₹480</span><span>9 days</span></div>
+            <div class="pricing-table-row best"><span>50–149</span><span class="price-val">₹400</span><span>7 days</span></div>
+            <div class="pricing-table-row"><span>150+</span><span class="price-val">₹350</span><span>6 days</span></div>
+          </div>
+          <div class="specs-row">
+            <span class="spec-tag">Adult</span>
+            <span class="spec-tag">Leather palm</span>
+            <span class="spec-tag-green">Custom logo ✓</span>
+            <span class="spec-tag-green">Sample ✓</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-view">View & Order</button>
+          <button class="btn-sample">Sample</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

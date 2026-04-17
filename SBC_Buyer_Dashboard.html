@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBC — Buyer Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-dark:#1240A8;--blue-mid:#1E4FC2;--blue-light:#EBF1FF;--blue-50:#F0F5FF;
+  --green:#0B7B4E;--green-dark:#065F3C;--green-light:#E6F7F0;--green-50:#F0FDF8;
+  --amber:#92400E;--amber-dark:#78350F;--amber-light:#FEF3C7;--amber-50:#FFFBEB;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --purple:#6B21A8;--purple-light:#F3E8FF;
+  --gold:#D97706;--gold-light:#FEF3C7;
+  --text:#0F172A;--text-2:#334155;--muted:#64748B;--muted-light:#94A3B8;
+  --border:#E2E8F0;--border-dark:#CBD5E1;
+  --bg:#F1F5F9;--bg-2:#F8FAFC;--white:#FFFFFF;
+  --sidebar-bg:#0C1526;--sidebar-border:rgba(255,255,255,0.06);
+  --shadow-sm:0 1px 3px rgba(15,23,42,0.08),0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md:0 4px 12px rgba(15,23,42,0.10),0 2px 6px rgba(15,23,42,0.06);
+  --shadow-lg:0 10px 30px rgba(15,23,42,0.12),0 4px 12px rgba(15,23,42,0.06);
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:18px;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);font-size:13.5px;line-height:1.55}
+.ff{font-family:'Syne',sans-serif}
+
+/* ── LAYOUT ── */
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:228px;background:var(--sidebar-bg);display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}
+.sb-brand{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--sidebar-border)}
+.sb-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-0.5px}
+.sb-tag{background:linear-gradient(135deg,#6B21A8,#1A56DB);border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;color:#fff;letter-spacing:0.5px}
+.sb-profile{padding:14px 16px;border-bottom:1px solid var(--sidebar-border)}
+.sb-profile-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6B21A8,#1A56DB);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(107,33,168,0.4)}
+.sb-name{font-size:13px;color:#fff;font-weight:600;line-height:1.3}
+.sb-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px}
+.sb-coins{display:flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid rgba(252,211,77,0.2);border-radius:8px;padding:8px 12px;cursor:pointer;transition:background 0.15s}
+.sb-coins:hover{background:rgba(251,191,36,0.2)}
+.sb-coins-icon{font-size:16px;flex-shrink:0}
+.sb-coins-text{font-size:13px;color:#FCD34D;font-weight:700}
+.sb-coins-sub{font-size:10px;color:rgba(252,211,77,0.6);margin-top:1px}
+.sb-section{padding:14px 16px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:1.2px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;margin:1px 8px;cursor:pointer;font-size:13px;color:rgba(255,255,255,0.45);font-weight:500;transition:all 0.15s;position:relative}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85)}
+.sb-item.active{background:linear-gradient(135deg,rgba(107,33,168,0.35),rgba(26,86,219,0.25));color:#fff;font-weight:600;border:1px solid rgba(107,33,168,0.3)}
+.sb-item svg{width:15px;height:15px;flex-shrink:0;stroke-width:1.8;opacity:0.7}
+.sb-item.active svg{opacity:1}
+.sb-count{margin-left:auto;background:var(--blue);color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700;line-height:1.6}
+.sb-count.red{background:var(--red)}
+.sb-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--sidebar-border)}
+.sb-footer-row{display:flex;align-items:center;justify-content:space-between}
+.sb-footer-link{font-size:12px;color:rgba(255,255,255,0.3);cursor:pointer;display:flex;align-items:center;gap:5px;transition:color 0.15s}
+.sb-footer-link:hover{color:rgba(255,255,255,0.7)}
+.sb-footer-link svg{width:13px;height:13px;stroke-width:1.8}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:56px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);flex:1}
+.topbar-bc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.topbar-bc span{color:var(--text);font-weight:600}
+.topbar-bc svg{width:12px;height:12px;stroke:var(--muted-light)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:34px;height:34px;border-radius:var(--r-md);background:var(--bg-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all 0.15s}
+.icon-btn:hover{background:var(--blue-light);border-color:var(--blue)}
+.icon-btn svg{width:15px;height:15px;stroke:var(--muted);stroke-width:1.8}
+.icon-btn:hover svg{stroke:var(--blue)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--white)}
+.topbar-search{display:flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:7px 14px;width:220px;transition:border-color 0.15s}
+.topbar-search:focus-within{border-color:var(--blue)}
+.topbar-search svg{width:13px;height:13px;stroke:var(--muted-light);flex-shrink:0;stroke-width:1.8}
+.topbar-search input{border:none;background:transparent;outline:none;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;width:100%}
+.btn-place-order{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:linear-gradient(135deg,#6B21A8,#1A56DB);color:#fff;border-radius:var(--r-md);font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;box-shadow:0 2px 8px rgba(107,33,168,0.3)}
+.btn-place-order:hover{box-shadow:0 4px 14px rgba(107,33,168,0.4);transform:translateY(-1px)}
+.btn-place-order svg{width:13px;height:13px;stroke:#fff;stroke-width:2.5}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:22px 24px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.content::-webkit-scrollbar{width:5px}
+.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+.page{display:none}
+.page.active{display:block}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);transition:transform 0.2s,box-shadow 0.2s}
+.stat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.stat-card.gold{background:linear-gradient(135deg,#0C1526,#0F2557,#1A56DB);border-color:transparent}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.sc-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.sc-icon svg{width:18px;height:18px;stroke-width:1.8}
+.sc-trend{font-size:11px;font-weight:600;padding:3px 7px;border-radius:20px}
+.trend-up{color:var(--green);background:var(--green-50)}
+.trend-info{color:var(--blue);background:var(--blue-50)}
+.trend-purple{color:var(--purple);background:var(--purple-light)}
+.sc-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.sc-label{font-size:12px;color:var(--muted);font-weight:500}
+.sc-sub{font-size:11px;color:var(--muted-light);margin-top:3px}
+
+/* ── GRID LAYOUTS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.card-hd{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-title{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text)}
+.card-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.card-action{font-size:12px;color:var(--blue);cursor:pointer;font-weight:600;white-space:nowrap}
+.card-action:hover{color:var(--blue-dark)}
+.card-bd{padding:16px 18px}
+.card-bd-0{padding:0}
+
+/* ── NOTICE ── */
+.notice{display:flex;gap:10px;padding:12px 16px;border-radius:var(--r-md);font-size:13px;margin-bottom:16px;align-items:flex-start}
+.notice svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;stroke-width:1.8}
+.notice-blue{background:var(--blue-light);border:1px solid #BFDBFE;color:var(--blue)}
+.notice-green{background:var(--green-light);border:1px solid #A7F3D0;color:var(--green)}
+.notice-amber{background:var(--amber-light);border:1px solid #FDE68A;color:var(--amber)}
+.notice-red{background:var(--red-light);border:1px solid #FCA5A5;color:var(--red)}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--bg-2)}
+.tbl-name{font-weight:600;color:var(--text)}
+.tbl-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ── PILLS ── */
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pill-green{background:var(--green-light);color:var(--green)}
+.pill-amber{background:var(--amber-light);color:var(--amber)}
+.pill-red{background:var(--red-light);color:var(--red)}
+.pill-blue{background:var(--blue-light);color:var(--blue)}
+.pill-purple{background:var(--purple-light);color:var(--purple)}
+.pill-gray{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:var(--r-sm);font-size:11.5px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.15s;white-space:nowrap}
+.btn-view{background:var(--blue-light);color:var(--blue)}
+.btn-view:hover{background:#BFDBFE}
+.btn-track{background:var(--purple-light);color:var(--purple)}
+.btn-track:hover{background:#DDD6FE}
+.btn-reorder{background:var(--green-light);color:var(--green)}
+.btn-reorder:hover{background:#A7F3D0}
+.btn-cancel{background:var(--red-light);color:var(--red)}
+.btn-cancel:hover{background:#FCA5A5}
+.btn-edit{background:var(--bg);color:var(--text-2);border:1px solid var(--border)}
+.btn-edit:hover{border-color:var(--blue);color:var(--blue)}
+.btn-warn{background:var(--amber-light);color:var(--amber)}
+.btn-primary-sm{background:var(--blue);color:#fff;padding:8px 18px;border-radius:var(--r-md);font-size:12.5px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-primary-sm:hover{background:var(--blue-dark)}
+.btn-green-sm{background:var(--green);color:#fff;padding:8px 18px;border-radius:var(--r-md);font-size:12.5px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── ORDER TRACKING ── */
+.tracking-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm);transition:box-shadow 0.2s}
+.tracking-card:hover{box-shadow:var(--shadow-md)}
+.tc-header{background:linear-gradient(135deg,#0C1526,#0F2557,#1A56DB);padding:16px 20px;display:flex;align-items:flex-start;justify-content:space-between}
+.tc-order-id{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
+.tc-order-sub{font-size:12px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tc-body{padding:18px 20px}
+
+/* ── TRACKING STEPPER ── */
+.stepper{display:flex;align-items:flex-start;position:relative;margin-bottom:16px}
+.stepper-line-bg{position:absolute;top:13px;left:13px;right:13px;height:2px;background:var(--border);z-index:0}
+.stepper-line-fill{position:absolute;top:13px;left:13px;height:2px;background:linear-gradient(90deg,var(--blue),#818CF8);z-index:1;transition:width 0.5s ease}
+.step{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;z-index:2}
+.step-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-bottom:7px;border:2px solid var(--border);background:var(--white);transition:all 0.3s}
+.step-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.step-dot.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(26,86,219,0.15)}
+.step-dot.pending{background:var(--white);border-color:var(--border);color:var(--muted-light)}
+.step-label{font-size:10px;text-align:center;max-width:68px;line-height:1.35;font-weight:500}
+.step-label.done{color:var(--green);font-weight:600}
+.step-label.active{color:var(--blue);font-weight:700}
+.step-label.pending{color:var(--muted-light)}
+.tc-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.tc-meta strong{color:var(--text);font-weight:600}
+.tc-actions{display:flex;gap:8px;margin-top:10px}
+
+/* ── PRODUCT CARD ── */
+.product-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:border-color 0.18s,transform 0.18s,box-shadow 0.18s;cursor:pointer}
+.product-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.pc-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative}
+.pc-cat-badge{position:absolute;top:8px;left:8px;background:rgba(15,23,42,0.75);color:#fff;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:600;backdrop-filter:blur(4px)}
+.pc-verified{position:absolute;top:8px;right:8px;background:rgba(11,123,78,0.85);color:#fff;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:600}
+.pc-body{padding:12px 14px}
+.pc-name{font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px;line-height:1.3}
+.pc-mfr{font-size:11px;color:var(--blue);font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:3px}
+.pc-price{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.pc-moq{font-size:11px;color:var(--muted)}
+.pc-footer{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:6px;background:var(--bg-2)}
+.pc-btn-order{flex:1;background:var(--blue);color:#fff;padding:7px;border-radius:var(--r-sm);font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.15s}
+.pc-btn-order:hover{background:var(--blue-dark)}
+.pc-btn-sample{background:var(--green-light);color:var(--green);padding:7px 10px;border-radius:var(--r-sm);font-size:12px;font-weight:600;border:1px solid #A7F3D0;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── MANUFACTURER CARD ── */
+.mfr-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:12px;transition:border-color 0.18s,box-shadow 0.18s}
+.mfr-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.mc-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.mc-avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.mc-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
+.mc-loc{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.mc-loc svg{width:11px;height:11px;stroke:var(--muted-light)}
+.mc-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.mc-badge{display:inline-flex;align-items:center;gap:3px;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:600}
+.mc-badge-verified{background:var(--blue-light);color:var(--blue)}
+.mc-badge-msme{background:var(--green-light);color:var(--green)}
+.mc-badge-gold{background:var(--amber-light);color:var(--amber)}
+.mc-specs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--bg-2);border-radius:var(--r-md);padding:10px;margin-bottom:12px}
+.mc-spec-label{font-size:10px;color:var(--muted-light);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px}
+.mc-spec-val{font-size:12.5px;font-weight:600;color:var(--text)}
+.mc-spec-val.green{color:var(--green)}
+.mc-spec-val.blue{color:var(--blue)}
+.mc-products{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mc-prod-chip{background:var(--bg-2);border:1px solid var(--border);border-radius:5px;padding:3px 9px;font-size:11.5px;color:var(--text);font-weight:500}
+.mc-actions{display:flex;gap:8px}
+
+/* ── REWARDS ── */
+.rewards-hero{background:linear-gradient(135deg,#0C1526 0%,#0F2557 40%,#1A56DB 100%);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.rh-coins-bg{position:absolute;right:-20px;bottom:-30px;font-size:120px;opacity:0.08;line-height:1}
+.rh-inner{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;position:relative;z-index:1}
+.rh-amount{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:#FCD34D;line-height:1;margin-bottom:4px}
+.rh-label{font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.7px;font-weight:600;margin-bottom:6px}
+.rh-value{font-size:14px;color:rgba(255,255,255,0.7)}
+.rh-progress-wrap{margin-top:16px}
+.rh-progress-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.rh-progress-track{height:7px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden}
+.rh-progress-fill{height:100%;background:linear-gradient(90deg,#FCD34D,#F59E0B);border-radius:4px;transition:width 0.5s ease}
+.rh-stats{display:flex;flex-direction:column;gap:12px}
+.rh-stat{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-md);padding:12px 16px}
+.rh-stat-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff}
+.rh-stat-label{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px}
+.coins-how-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.chg-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;display:flex;align-items:flex-start;gap:10px}
+.chg-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.chg-title{font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px}
+.chg-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.coins-history-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.coins-history-item:last-child{border-bottom:none}
+.chi-left{display:flex;flex-direction:column;gap:2px}
+.chi-title{font-weight:600;color:var(--text)}
+.chi-meta{font-size:11px;color:var(--muted)}
+.chi-amount{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.chi-earned{color:var(--green)}
+.chi-redeemed{color:var(--red)}
+
+/* ── PLACE ORDER ── */
+.po-option-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-bottom:16px;transition:border-color 0.2s,box-shadow 0.2s}
+.po-option-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.po-option-card.sbc{border-color:var(--green)}
+.po-option-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.po-option-hd.sbc{background:linear-gradient(135deg,#064E3B,#0B7B4E)}
+.po-option-num{width:28px;height:28px;border-radius:7px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--blue)}
+.po-option-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.po-option-sub{font-size:11px;color:var(--muted)}
+.po-option-bd{padding:20px}
+
+/* ── FORM ELEMENTS ── */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+.fg-label{font-size:11.5px;font-weight:600;color:var(--text-2);display:flex;align-items:center;gap:5px}
+.fg-req{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block}
+.fg-hint{font-size:11px;color:var(--muted);margin-top:2px}
+input[type=text],input[type=number],input[type=email],input[type=url],input[type=date],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;color:var(--text);background:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,0.08)}
+input::placeholder,textarea::placeholder{color:#CBD5E1}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* ── PRICING TABLE ── */
+.pricing-tiers{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:14px}
+.pt-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--bg-2);padding:8px 14px;border-bottom:1px solid var(--border)}
+.pt-head span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+.pt-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;font-size:13px}
+.pt-row:last-child{border-bottom:none}
+.pt-row:hover{background:var(--bg-2)}
+.pt-row.selected{background:var(--blue-light)}
+.pt-row.selected span{color:var(--blue)}
+.pt-best{display:inline-block;background:var(--green-light);color:var(--green);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;margin-left:5px}
+.pt-price{font-weight:700;color:var(--text)}
+
+/* ── PAYMENT / INVOICE ── */
+.pay-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.pay-row:last-child{border-bottom:none}
+.pay-left{display:flex;flex-direction:column;gap:2px}
+.pay-id{font-weight:600;color:var(--text)}
+.pay-meta{font-size:11px;color:var(--muted)}
+.pay-amount{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+
+/* ── QTY INPUT ── */
+.qty-wrap{display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;width:fit-content}
+.qty-btn{width:36px;height:36px;background:var(--bg-2);border:none;font-size:18px;cursor:pointer;color:var(--text);font-weight:500;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.qty-btn:hover{background:var(--blue-light);color:var(--blue)}
+.qty-inp{width:56px;height:36px;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none}
+
+/* ── ORDER TOTAL ── */
+.order-total-box{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:14px}
+.otb-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.otb-row span:first-child{color:var(--muted)}
+.otb-row span:last-child{font-weight:600}
+.otb-divider{border:none;border-top:1px solid var(--border);margin:8px 0}
+.otb-total{font-size:16px;font-weight:800}
+.otb-total span:last-child{color:var(--blue);font-size:18px;font-family:'Syne',sans-serif}
+
+/* ── PROFILE ── */
+.profile-hero{background:linear-gradient(135deg,#0C1526,#6B21A8,#1A56DB);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
+.profile-hero::after{content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.ph-avatar{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#fff;flex-shrink:0}
+.ph-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:5px}
+.ph-sub{font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.ph-badges{display:flex;gap:6px}
+.ph-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600}
+.ph-verified{background:rgba(11,123,78,0.25);color:#86EFAC;border:1px solid rgba(134,239,172,0.25)}
+.ph-type{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15)}
+.ph-coins{background:rgba(251,191,36,0.2);color:#FCD34D;border:1px solid rgba(252,211,77,0.25)}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--muted);font-weight:500}
+.info-val{font-weight:600;color:var(--text)}
+.verify-check{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-weight:600;font-size:12px}
+.verify-check svg{width:13px;height:13px;stroke:var(--green);stroke-width:2.5}
+
+/* ── MISC ── */
+.mini-stats-row{display:flex;gap:12px;margin-bottom:16px}
+.ms{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 16px;flex:1;box-shadow:var(--shadow-sm)}
+.ms-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.ms-label{font-size:11px;color:var(--muted);margin-top:2px}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-sel{padding:7px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:12.5px;color:var(--text);background:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s}
+.filter-sel:focus{border-color:var(--blue)}
+.filter-search{display:flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:7px 12px;flex:1;transition:border-color 0.15s}
+.filter-search:focus-within{border-color:var(--blue)}
+.filter-search svg{width:13px;height:13px;stroke:var(--muted-light);flex-shrink:0;stroke-width:1.8}
+.filter-search input{border:none;outline:none;font-size:12.5px;font-family:'DM Sans',sans-serif;color:var(--text);width:100%;background:transparent}
+.sbc-handle-banner{background:linear-gradient(135deg,#0B7B4E,#0F2557);border-radius:var(--r-xl);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:16px;position:relative;overflow:hidden}
+.shb-text{font-size:14px;color:#fff;font-weight:600;margin-bottom:3px}
+.shb-sub{font-size:12px;color:rgba(255,255,255,0.6)}
+.shb-btn{background:#fff;color:var(--green);padding:9px 20px;border-radius:var(--r-md);font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+.activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.activity-text{font-size:12.5px;color:var(--text);line-height:1.5}
+.activity-time{font-size:11px;color:var(--muted-light);margin-top:2px}
+.commission-note{display:inline-block;background:var(--amber-light);color:var(--amber);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700}
+.support-faq-item{padding:12px 14px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s,background 0.15s;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.support-faq-item:hover{border-color:var(--blue);background:var(--blue-50)}
+.support-faq-item svg{width:14px;height:14px;stroke:var(--muted);flex-shrink:0;stroke-width:1.8}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ════════════ SIDEBAR ════════════ -->
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo ff">SBC</div>
+    <div class="sb-tag">BUYER PANEL</div>
+  </div>
+
+  <div class="sb-profile">
+    <div class="sb-profile-row">
+      <div class="sb-avatar">AB</div>
+      <div>
+        <div class="sb-name">Abhishek Mrt</div>
+        <div class="sb-sub">Distributor · Meerut, UP</div>
+      </div>
+    </div>
+    <div class="sb-coins" onclick="nav('rewards', document.querySelector('[onclick*=rewards]'))">
+      <div class="sb-coins-icon">🪙</div>
+      <div>
+        <div class="sb-coins-text">185 Coins = ₹185</div>
+        <div class="sb-coins-sub">Click to view & redeem</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-section">Main</div>
+  <div class="sb-item active" onclick="nav('dashboard',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </div>
+
+  <div class="sb-section">Discover</div>
+  <div class="sb-item" onclick="nav('browse',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Browse Products
+  </div>
+  <div class="sb-item" onclick="nav('manufacturers',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    Find Manufacturers
+  </div>
+
+  <div class="sb-section">Orders</div>
+  <div class="sb-item" onclick="nav('track-orders',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Track Orders
+    <span class="sb-count">2</span>
+  </div>
+  <div class="sb-item" onclick="nav('place-order',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Place New Order
+  </div>
+  <div class="sb-item" onclick="nav('order-history',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+    Order History
+  </div>
+
+  <div class="sb-section">Finance</div>
+  <div class="sb-item" onclick="nav('payments',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    Payments & Invoices
+  </div>
+  <div class="sb-item" onclick="nav('rewards',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Reward Coins 🪙
+  </div>
+
+  <div class="sb-section">Account</div>
+  <div class="sb-item" onclick="nav('support',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Help & Support
+    <span class="sb-count red">1</span>
+  </div>
+  <div class="sb-item" onclick="nav('profile',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+    My Profile
+  </div>
+  <div class="sb-item" onclick="nav('settings',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 19.07l-1.41-1.41"/></svg>
+    Account Settings
+  </div>
+
+  <div class="sb-footer">
+    <div class="sb-footer-row">
+      <div class="sb-footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</div>
+      <div class="sb-footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ MAIN ════════════ -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title ff" id="page-title">Dashboard</div>
+      <div class="topbar-bc" id="page-bc">
+        <span>Abhishek Mrt</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <span>Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Search products, manufacturers...">
+      </div>
+      <div class="icon-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn" title="Support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <button class="btn-place-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Place Order
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+  <!-- ══════ DASHBOARD ══════ -->
+  <div id="pg-dashboard" class="page active">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="sc-top"><div class="sc-icon" style="background:var(--blue-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div><div class="sc-trend trend-up">2 active</div></div>
+        <div class="sc-val ff">4</div><div class="sc-label">Total Orders</div><div class="sc-sub">2 in progress · 2 delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-top"><div class="sc-icon" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="sc-trend trend-purple">1 at QC</div></div>
+        <div class="sc-val ff">2</div><div class="sc-label">Orders In Progress</div><div class="sc-sub">Track live status below</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-top"><div class="sc-icon" style="background:var(--green-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="sc-trend trend-up">↑ Growing</div></div>
+        <div class="sc-val ff">₹1.85L</div><div class="sc-label">Total Spent</div><div class="sc-sub">Across all orders</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="sc-top"><div class="sc-icon" style="background:rgba(255,255,255,0.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="sc-trend" style="background:rgba(252,211,77,0.15);color:#FCD34D">₹185 value</div></div>
+        <div class="sc-val ff" style="color:#FCD34D">185 🪙</div><div class="sc-label" style="color:rgba(255,255,255,0.5)">Reward Coins</div><div class="sc-sub" style="color:rgba(255,255,255,0.35);cursor:pointer" onclick="nav('rewards', document.querySelector('[onclick*=rewards]'))">Click to view & redeem →</div>
+      </div>
+    </div>
+
+    <div class="notice notice-green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <div>All your payments are held securely by SBC and only released to the manufacturer <strong>after your order is dispatched</strong>. You're fully protected on every order.</div>
+    </div>
+
+    <!-- LIVE ORDER TRACKING -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)">Active Orders — Live Tracking</div>
+      <span class="card-action" onclick="nav('track-orders', document.querySelector('[onclick*=track-orders]'))">View all →</span>
+    </div>
+
+    <div class="tracking-card">
+      <div class="tc-header">
+        <div>
+          <div class="tc-order-id">#SBC-0018</div>
+          <div class="tc-order-sub"><span>English Willow Cricket Bat G1</span><span>·</span><span>50 units</span><span>·</span><span>Hanu Sports, Meerut</span></div>
+        </div>
+        <span class="pill pill-purple" style="margin-top:2px">Quality Check</span>
+      </div>
+      <div class="tc-body">
+        <div class="stepper">
+          <div class="stepper-line-bg"></div>
+          <div class="stepper-line-fill" style="width:50%"></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Order Placed</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Accepted by Mfr</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">In Production</div></div>
+          <div class="step"><div class="step-dot active">●</div><div class="step-label active">Quality Check</div></div>
+          <div class="step"><div class="step-dot pending">5</div><div class="step-label pending">Packing</div></div>
+          <div class="step"><div class="step-dot pending">6</div><div class="step-label pending">Dispatched</div></div>
+          <div class="step"><div class="step-dot pending">7</div><div class="step-label pending">Delivered</div></div>
+        </div>
+        <div class="tc-meta">
+          <span>Ordered Apr 6, 2026</span>
+          <span>Expected delivery: <strong>Apr 18, 2026</strong></span>
+          <span>Order value: <strong style="color:var(--blue)">₹52,500</strong></span>
+        </div>
+        <div class="tc-actions">
+          <button class="btn btn-view">Order Details</button>
+          <button class="btn btn-track">Track Shipment</button>
+          <button class="btn btn-warn">Raise Issue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracking-card">
+      <div class="tc-header">
+        <div>
+          <div class="tc-order-id">#SBC-0017</div>
+          <div class="tc-order-sub"><span>Match Football Size 5</span><span>·</span><span>100 units</span><span>·</span><span>Vats Sports, Meerut</span></div>
+        </div>
+        <span class="pill pill-blue" style="margin-top:2px">In Production</span>
+      </div>
+      <div class="tc-body">
+        <div class="stepper">
+          <div class="stepper-line-bg"></div>
+          <div class="stepper-line-fill" style="width:26%"></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Order Placed</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Accepted by Mfr</div></div>
+          <div class="step"><div class="step-dot active">●</div><div class="step-label active">In Production</div></div>
+          <div class="step"><div class="step-dot pending">4</div><div class="step-label pending">Quality Check</div></div>
+          <div class="step"><div class="step-dot pending">5</div><div class="step-label pending">Packing</div></div>
+          <div class="step"><div class="step-dot pending">6</div><div class="step-label pending">Dispatched</div></div>
+          <div class="step"><div class="step-dot pending">7</div><div class="step-label pending">Delivered</div></div>
+        </div>
+        <div class="tc-meta">
+          <span>Ordered Apr 4, 2026</span>
+          <span>Expected delivery: <strong>Apr 22, 2026</strong></span>
+          <span>Order value: <strong style="color:var(--blue)">₹76,200</strong></span>
+        </div>
+        <div class="tc-actions">
+          <button class="btn btn-view">Order Details</button>
+          <button class="btn btn-track">Track Shipment</button>
+          <button class="btn btn-warn">Raise Issue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Recently Viewed Products</div><span class="card-action" onclick="nav('browse', document.querySelector('[onclick*=browse]'))">Browse all →</span></div>
+        <div class="card-bd-0">
+          <table class="tbl">
+            <thead><tr><th>Product</th><th>Manufacturer</th><th>Price</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>🏏 <span class="tbl-name">EW Cricket Bat G1</span></td><td>Hanu Sports</td><td style="color:var(--blue);font-weight:600">₹950–₹1,200</td><td><button class="btn btn-view" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Order</button></td></tr>
+              <tr><td>⚽ <span class="tbl-name">Football Size 5</span></td><td>Vats Sports</td><td style="color:var(--blue);font-weight:600">₹510–₹680</td><td><button class="btn btn-view" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Order</button></td></tr>
+              <tr><td>🧤 <span class="tbl-name">Batting Gloves</span></td><td>Hanu Sports</td><td style="color:var(--blue);font-weight:600">₹350–₹480</td><td><button class="btn btn-view" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Order</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Recent Activity</div></div>
+        <div class="card-bd">
+          <div class="activity-item"><div class="activity-dot" style="background:var(--purple)"></div><div><div class="activity-text">Order <strong>#SBC-0018</strong> moved to Quality Check stage by SBC</div><div class="activity-time">Today, 10:00 AM</div></div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:var(--blue)"></div><div><div class="activity-text">Order <strong>#SBC-0017</strong> accepted by manufacturer — production started</div><div class="activity-time">Yesterday, 3:00 PM</div></div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div><div class="activity-text">Earned <strong>+57 🪙 reward coins</strong> on Order #SBC-0016</div><div class="activity-time">Apr 3, 2026</div></div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div><div class="activity-text">Order <strong>#SBC-0016</strong> delivered successfully — 300 cricket balls</div><div class="activity-time">Apr 3, 2026</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ BROWSE PRODUCTS ══════ -->
+  <div id="pg-browse" class="page">
+    <div class="sbc-handle-banner">
+      <div><div class="shb-text">Not sure what you need? Let SBC source it for you.</div><div class="shb-sub">Describe your requirement and we'll find the best verified manufacturer from our network.</div></div>
+      <button class="shb-btn" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Let SBC Handle It →</button>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-sel" id="browse-cat" onchange="browseFilter()"><option value="">All Categories</option><option>Cricket</option><option>Football</option><option>Badminton</option><option>Tennis</option><option>Hockey</option><option>Basketball</option></select>
+      <select class="filter-sel"><option>Any MOQ</option><option>Under 20 units</option><option>20–100 units</option><option>100+ units</option></select>
+      <select class="filter-sel"><option>All Manufacturers</option><option>Hanu Sports</option><option>Vats Sports</option></select>
+      <select class="filter-sel"><option>Any Price</option><option>Under ₹500</option><option>₹500–₹1,000</option><option>₹1,000–₹5,000</option><option>₹5,000+</option></select>
+      <div class="filter-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search products..."></div>
+    </div>
+    <div class="grid-3" id="product-grid">
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#EBF1FF,#BFDBFE)">🏏<div class="pc-cat-badge">Cricket</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">English Willow Cricket Bat — Grade 1</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Hanu Sports, Meerut</div><div class="pc-price">₹950 – ₹1,200 / unit</div><div class="pc-moq">MOQ: 13 units · Custom logo available</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#E6F7F0,#A7F3D0)">⚽<div class="pc-cat-badge">Football</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">Match Football — PU Hand-Stitched Size 5</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Vats Sports, Meerut</div><div class="pc-price">₹510 – ₹680 / unit</div><div class="pc-moq">MOQ: 25 units · Custom logo available</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">🏸<div class="pc-cat-badge">Badminton</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">Graphite Badminton Racket — Professional</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Hanu Sports, Meerut</div><div class="pc-price">₹680 – ₹890 / unit</div><div class="pc-moq">MOQ: 20 units · Custom sizing</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD)">🏏<div class="pc-cat-badge">Cricket</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">Leather Cricket Ball — Red, Match Grade</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Hanu Sports, Meerut</div><div class="pc-price">₹240 – ₹320 / unit</div><div class="pc-moq">MOQ: 12 units · Custom branding</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#FFE4E6,#FECDD3)">🎾<div class="pc-cat-badge">Tennis</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">Tennis Racket — Aluminum Training</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Vats Sports, Meerut</div><div class="pc-price">₹410 – ₹540 / unit</div><div class="pc-moq">MOQ: 20 units · Sample available</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#DCFCE7,#A7F3D0)">🧤<div class="pc-cat-badge">Cricket</div><div class="pc-verified">✓ SBC Verified</div></div>
+        <div class="pc-body"><div class="pc-name">Cricket Batting Gloves — Leather Palm</div><div class="pc-mfr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>Hanu Sports, Meerut</div><div class="pc-price">₹350 – ₹480 / unit</div><div class="pc-moq">MOQ: 10 units · Custom logo</div></div>
+        <div class="pc-footer"><button class="pc-btn-order" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">View & Order</button><button class="pc-btn-sample">Sample</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ FIND MANUFACTURERS ══════ -->
+  <div id="pg-manufacturers" class="page">
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Every manufacturer listed here has been personally verified by SBC — GST, Aadhaar, PAN, factory address, and product sample all checked. You can also <strong>let SBC source for you</strong> instead of picking a manufacturer yourself.</div>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-sel"><option>All Categories</option><option>Cricket</option><option>Football</option><option>Badminton</option><option>Tennis</option></select>
+      <select class="filter-sel"><option>All Locations</option><option>Meerut, UP</option><option>Jalandhar, Punjab</option><option>Delhi NCR</option></select>
+      <select class="filter-sel"><option>Any MOQ</option><option>Under 20</option><option>20–100</option><option>100+</option></select>
+      <select class="filter-sel"><option>All Trust Levels</option><option>SBC Gold</option><option>SBC Verified</option></select>
+      <div class="filter-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search manufacturers..."></div>
+    </div>
+    <div class="sbc-handle-banner">
+      <div><div class="shb-text">Let SBC match you with the right manufacturer</div><div class="shb-sub">Submit your requirement and SBC will find the best fit — no need to browse.</div></div>
+      <button class="shb-btn" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Let SBC Handle It →</button>
+    </div>
+    <div class="mfr-card">
+      <div class="mc-top">
+        <div class="mc-avatar" style="background:linear-gradient(135deg,#1A56DB,#0F2557)">HS</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+            <div><div class="mc-name">Hanu Sports</div><div class="mc-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Meerut, Uttar Pradesh · Est. 2015</div></div>
+            <div style="display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span style="font-weight:700;font-size:13px">4.2</span><span style="color:var(--muted);font-size:11px">(12 orders)</span></div>
+          </div>
+          <div class="mc-badges"><span class="mc-badge mc-badge-verified">✓ SBC Verified</span><span class="mc-badge mc-badge-msme">MSME Registered</span><span class="mc-badge mc-badge-gold">⭐ SBC Gold</span></div>
+        </div>
+      </div>
+      <div class="mc-specs">
+        <div><div class="mc-spec-label">MOQ</div><div class="mc-spec-val blue">13 units</div></div>
+        <div><div class="mc-spec-label">Est. Year</div><div class="mc-spec-val">2015</div></div>
+        <div><div class="mc-spec-label">Customisation</div><div class="mc-spec-val green">Available</div></div>
+        <div><div class="mc-spec-label">Sample</div><div class="mc-spec-val green">Available</div></div>
+        <div><div class="mc-spec-label">Area Popularity</div><div class="mc-spec-val blue">High</div></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Products Offered</div>
+      <div class="mc-products"><span class="mc-prod-chip">Cricket Bats</span><span class="mc-prod-chip">Cricket Balls</span><span class="mc-prod-chip">Batting Gloves</span></div>
+      <div class="mc-actions"><button class="btn btn-view">View Full Profile</button><button class="btn-primary-sm" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Place Order</button></div>
+    </div>
+    <div class="mfr-card">
+      <div class="mc-top">
+        <div class="mc-avatar" style="background:linear-gradient(135deg,#0B7B4E,#064E3B)">VS</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+            <div><div class="mc-name">Vats Sports</div><div class="mc-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Meerut, Uttar Pradesh · Est. 2019</div></div>
+            <div style="display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span style="font-weight:700;font-size:13px">3.8</span><span style="color:var(--muted);font-size:11px">(5 orders)</span></div>
+          </div>
+          <div class="mc-badges"><span class="mc-badge mc-badge-verified">✓ SBC Verified</span><span class="mc-badge mc-badge-msme">MSME Registered</span></div>
+        </div>
+      </div>
+      <div class="mc-specs">
+        <div><div class="mc-spec-label">MOQ</div><div class="mc-spec-val blue">25 units</div></div>
+        <div><div class="mc-spec-label">Est. Year</div><div class="mc-spec-val">2019</div></div>
+        <div><div class="mc-spec-label">Customisation</div><div class="mc-spec-val green">Available</div></div>
+        <div><div class="mc-spec-label">Sample</div><div class="mc-spec-val" style="color:var(--amber)">On Request</div></div>
+        <div><div class="mc-spec-label">Area Popularity</div><div class="mc-spec-val blue">Medium</div></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Products Offered</div>
+      <div class="mc-products"><span class="mc-prod-chip">Football</span><span class="mc-prod-chip">Basketball</span><span class="mc-prod-chip">Tennis Rackets</span><span class="mc-prod-chip">+2 more</span></div>
+      <div class="mc-actions"><button class="btn btn-view">View Full Profile</button><button class="btn-primary-sm" onclick="nav('place-order', document.querySelector('[onclick*=place-order]'))">Place Order</button></div>
+    </div>
+  </div>
+
+  <!-- ══════ TRACK ORDERS ══════ -->
+  <div id="pg-track-orders" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">4</div><div class="ms-label">Total Orders</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">2</div><div class="ms-label">Active / In Progress</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">2</div><div class="ms-label">Delivered</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">₹1.28L</div><div class="ms-label">Active Orders Value</div></div>
+    </div>
+    <div class="notice notice-green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <div>All orders are managed end-to-end by SBC. Your payment is held securely and only released to the manufacturer after dispatch. If you face any issue, raise it using the button on each order.</div>
+    </div>
+    <div class="tracking-card">
+      <div class="tc-header">
+        <div><div class="tc-order-id">#SBC-0018</div><div class="tc-order-sub"><span>English Willow Cricket Bat G1</span><span>·</span><span>50 units</span><span>·</span><span>Hanu Sports</span><span>·</span><span>₹52,500</span></div></div>
+        <span class="pill pill-purple" style="margin-top:2px">Quality Check</span>
+      </div>
+      <div class="tc-body">
+        <div class="stepper">
+          <div class="stepper-line-bg"></div><div class="stepper-line-fill" style="width:50%"></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Order Placed</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Accepted</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">In Production</div></div>
+          <div class="step"><div class="step-dot active">●</div><div class="step-label active">Quality Check</div></div>
+          <div class="step"><div class="step-dot pending">5</div><div class="step-label pending">Packing</div></div>
+          <div class="step"><div class="step-dot pending">6</div><div class="step-label pending">Dispatched</div></div>
+          <div class="step"><div class="step-dot pending">7</div><div class="step-label pending">Delivered</div></div>
+        </div>
+        <div class="tc-meta"><span>Ordered Apr 6, 2026</span><span>Expected: <strong>Apr 18, 2026</strong></span><span>Custom Logo: <strong>Yes</strong></span></div>
+        <div class="tc-actions"><button class="btn btn-view">Full Order Details</button><button class="btn btn-track">Track Shipment</button><button class="btn btn-reorder">Reorder</button><button class="btn btn-warn" style="margin-left:auto">Raise Issue with SBC</button></div>
+      </div>
+    </div>
+    <div class="tracking-card">
+      <div class="tc-header">
+        <div><div class="tc-order-id">#SBC-0017</div><div class="tc-order-sub"><span>Match Football Size 5</span><span>·</span><span>100 units</span><span>·</span><span>Vats Sports</span><span>·</span><span>₹76,200</span></div></div>
+        <span class="pill pill-blue" style="margin-top:2px">In Production</span>
+      </div>
+      <div class="tc-body">
+        <div class="stepper">
+          <div class="stepper-line-bg"></div><div class="stepper-line-fill" style="width:26%"></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Order Placed</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Accepted</div></div>
+          <div class="step"><div class="step-dot active">●</div><div class="step-label active">In Production</div></div>
+          <div class="step"><div class="step-dot pending">4</div><div class="step-label pending">Quality Check</div></div>
+          <div class="step"><div class="step-dot pending">5</div><div class="step-label pending">Packing</div></div>
+          <div class="step"><div class="step-dot pending">6</div><div class="step-label pending">Dispatched</div></div>
+          <div class="step"><div class="step-dot pending">7</div><div class="step-label pending">Delivered</div></div>
+        </div>
+        <div class="tc-meta"><span>Ordered Apr 4, 2026</span><span>Expected: <strong>Apr 22, 2026</strong></span><span>Customisation: <strong>None</strong></span></div>
+        <div class="tc-actions"><button class="btn btn-view">Full Order Details</button><button class="btn btn-track">Track Shipment</button><button class="btn btn-reorder">Reorder</button><button class="btn btn-warn" style="margin-left:auto">Raise Issue with SBC</button></div>
+      </div>
+    </div>
+    <div class="tracking-card">
+      <div class="tc-header" style="background:linear-gradient(135deg,#064E3B,#0B7B4E)">
+        <div><div class="tc-order-id">#SBC-0016</div><div class="tc-order-sub"><span>Leather Cricket Ball</span><span>·</span><span>300 units</span><span>·</span><span>Hanu Sports</span><span>·</span><span>₹1,05,600</span></div></div>
+        <span class="pill pill-green" style="margin-top:2px">Delivered</span>
+      </div>
+      <div class="tc-body">
+        <div class="stepper">
+          <div class="stepper-line-bg" style="background:var(--green-light)"></div><div class="stepper-line-fill" style="width:calc(100% - 26px);background:linear-gradient(90deg,var(--green),#34D399)"></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Order Placed</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Accepted</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">In Production</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Quality Check</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Packing</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Dispatched</div></div>
+          <div class="step"><div class="step-dot done">✓</div><div class="step-label done">Delivered</div></div>
+        </div>
+        <div class="tc-meta"><span>Delivered Apr 3, 2026</span><span>Rating given: <strong>⭐ 4.5</strong></span><span>Coins earned: <strong style="color:var(--gold)">+57 🪙</strong></span></div>
+        <div class="tc-actions"><button class="btn btn-view">Invoice</button><button class="btn btn-reorder">Reorder</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PLACE ORDER ══════ -->
+  <div id="pg-place-order" class="page">
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>You have <strong>two ways to order</strong>. Select a manufacturer directly, or let SBC source the best match for you. All orders are fully managed by SBC — payment held until dispatch, quality checked before shipping.</div>
+    </div>
+
+    <div class="grid-2-1" style="align-items:start">
+      <div>
+        <!-- OPTION 1 -->
+        <div class="po-option-card">
+          <div class="po-option-hd">
+            <div class="po-option-num">1</div>
+            <div><div class="po-option-title">Select Manufacturer & Product Directly</div><div class="po-option-sub">Browse verified manufacturers and place an order with a specific one</div></div>
+          </div>
+          <div class="po-option-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Sports Category <span class="fg-req"></span></div><select id="po-cat" onchange="updatePOSubcat()"><option value="">— Select —</option><option>Cricket</option><option>Football</option><option>Badminton</option><option>Tennis</option><option>Hockey</option><option>Basketball</option></select></div>
+              <div class="fg"><div class="fg-label">Sub-Category <span class="fg-req"></span></div><select id="po-subcat"><option value="">— Select category first —</option></select></div>
+            </div>
+            <div class="fg"><div class="fg-label">Select Manufacturer <span class="fg-req"></span></div><select><option value="">— Select a verified manufacturer —</option><option>Hanu Sports, Meerut (⭐ Gold · MOQ: 13)</option><option>Vats Sports, Meerut (✓ Verified · MOQ: 25)</option></select></div>
+            <div class="fg"><div class="fg-label">Select Product <span class="fg-req"></span></div><select><option value="">— Select manufacturer first —</option><option>English Willow Cricket Bat G1 — ₹950–₹1,200/unit</option><option>Leather Cricket Ball — ₹240–₹320/unit</option><option>Cricket Batting Gloves — ₹350–₹480/unit</option></select></div>
+
+            <!-- PRICING TIERS -->
+            <div style="margin-bottom:14px">
+              <div class="fg-label" style="margin-bottom:8px">Select Quantity Tier <span class="fg-req"></span></div>
+              <div class="pricing-tiers">
+                <div class="pt-head"><span>Quantity</span><span>Price / Unit</span><span>Lead Time</span></div>
+                <div class="pt-row"><span>13 – 49 units</span><span class="pt-price">₹1,200</span><span style="color:var(--muted)">12 days</span></div>
+                <div class="pt-row selected"><span>50 – 199 units <span class="pt-best">Best Value</span></span><span class="pt-price">₹1,050</span><span style="color:var(--muted)">10 days</span></div>
+                <div class="pt-row"><span>200+ units</span><span class="pt-price">₹950</span><span style="color:var(--muted)">8 days</span></div>
+              </div>
+              <div class="fg-hint">Click a tier to select it. Price shown is the final buyer price including SBC commission.</div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="fg">
+                <div class="fg-label">Quantity <span class="fg-req"></span></div>
+                <div class="qty-wrap"><button class="qty-btn">−</button><input class="qty-inp" type="number" value="50" min="13"><button class="qty-btn">+</button></div>
+                <div class="fg-hint">Min. 13 units (MOQ)</div>
+              </div>
+              <div class="fg"><div class="fg-label">Delivery Deadline <span class="fg-req"></span></div><input type="date"><div class="fg-hint">Urgent orders may have extra charges</div></div>
+            </div>
+
+            <div class="fg"><div class="fg-label">Customisation Required?</div><select><option>No — Standard Product</option><option>Yes — Custom Logo / Branding</option><option>Yes — Custom Size</option><option>Yes — Custom Colour</option><option>Yes — Multiple Customisations</option></select></div>
+            <div class="fg"><div class="fg-label">Sample Required First?</div><select><option>No — Proceed directly with bulk order</option><option>Yes — Request sample before bulk order</option></select></div>
+            <div class="fg"><div class="fg-label">Special Instructions</div><textarea placeholder="Any specific requirements, quality expectations, packaging notes, or customisation details..."></textarea></div>
+
+            <!-- ORDER TOTAL -->
+            <div class="order-total-box">
+              <div class="otb-row"><span>50 units × ₹1,050</span><span>₹52,500</span></div>
+              <div class="otb-row"><span>SBC Commission</span><span class="commission-note">Included (10%)</span></div>
+              <div class="otb-row"><span>Logistics charges</span><span style="color:var(--muted)">Calculated at checkout</span></div>
+              <hr class="otb-divider">
+              <div class="otb-row otb-total"><span>Estimated Total</span><span>₹52,500</span></div>
+            </div>
+
+            <div style="display:flex;gap:10px">
+              <button class="btn-primary-sm" style="flex:1;padding:11px;font-size:14px">Place Order with Hanu Sports →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPTION 2 + SIDEBAR INFO -->
+      <div>
+        <div class="po-option-card sbc">
+          <div class="po-option-hd sbc">
+            <div class="po-option-num" style="background:rgba(255,255,255,0.15);color:#fff">2</div>
+            <div><div class="po-option-title" style="color:#fff">Let SBC Source For You</div><div class="po-option-sub" style="color:rgba(255,255,255,0.6)">Describe what you need — we find the best match</div></div>
+          </div>
+          <div class="po-option-bd">
+            <div class="fg"><div class="fg-label">What do you need? <span class="fg-req"></span></div><textarea style="min-height:100px" placeholder="e.g. I need 100 units of Kashmir Willow cricket bats, Grade 2, with custom logo, delivery by April 30. Budget ₹700–₹800 per unit."></textarea></div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Quantity <span class="fg-req"></span></div><input type="number" placeholder="How many units?"></div>
+              <div class="fg"><div class="fg-label">Budget (per unit ₹)</div><input type="number" placeholder="Your target price"></div>
+            </div>
+            <div class="fg"><div class="fg-label">Delivery Deadline</div><input type="date"></div>
+            <button style="width:100%;padding:11px;background:#fff;color:var(--green);border-radius:var(--r-md);font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px">Submit to SBC →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Payment Protection</div></div>
+          <div class="card-bd">
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:5px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div><div><strong>Payment held by SBC</strong> — released to manufacturer only after your order is dispatched</div></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:5px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div><div><strong>Quality checked at SBC warehouse</strong> before packing and dispatch</div></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:5px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div><div><strong>SBC-standardised packaging</strong> before delivery</div></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:5px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div><div><strong>7-step real-time order tracking</strong> from placement to delivery</div></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:5px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg></div><div><strong>Earn reward coins</strong> on every successful order</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice notice-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>Orders required before the manufacturer's deadline are subject to an <strong>express delivery surcharge</strong>. This will be shown clearly at checkout before payment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ ORDER HISTORY ══════ -->
+  <div id="pg-order-history" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">4</div><div class="ms-label">Total Orders</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">2</div><div class="ms-label">Delivered</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">2</div><div class="ms-label">In Progress</div></div>
+      <div class="ms"><div class="ms-val ff">₹1.85L</div><div class="ms-label">Total Spent</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--gold)">185 🪙</div><div class="ms-label">Coins Earned</div></div>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-sel"><option>All Status</option><option>In Progress</option><option>Delivered</option><option>Cancelled</option></select>
+      <select class="filter-sel"><option>All Manufacturers</option><option>Hanu Sports</option><option>Vats Sports</option></select>
+      <select class="filter-sel"><option>All Time</option><option>This Month</option><option>Last 3 Months</option><option>This Year</option></select>
+      <div class="filter-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search by order ID, product..."></div>
+    </div>
+    <div class="card">
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Order ID</th><th>Product</th><th>Manufacturer</th><th>Qty</th><th>Amount Paid</th><th>Commission</th><th>Coins Earned</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tbl-name">#SBC-0018</span></td><td>EW Cricket Bat G1</td><td>Hanu Sports</td><td>50</td><td style="font-weight:700">₹52,500</td><td><span class="commission-note">10%</span></td><td style="color:var(--gold);font-weight:600">+52 🪙</td><td><span class="pill pill-purple">Quality Check</span></td><td>Apr 6</td><td><div style="display:flex;gap:3px"><button class="btn btn-view">Track</button><button class="btn btn-reorder">Reorder</button></div></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0017</span></td><td>Football Size 5</td><td>Vats Sports</td><td>100</td><td style="font-weight:700">₹76,200</td><td><span class="commission-note">12%</span></td><td style="color:var(--gold);font-weight:600">+76 🪙</td><td><span class="pill pill-blue">In Production</span></td><td>Apr 4</td><td><div style="display:flex;gap:3px"><button class="btn btn-view">Track</button><button class="btn btn-reorder">Reorder</button></div></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0016</span></td><td>Leather Cricket Ball</td><td>Hanu Sports</td><td>300</td><td style="font-weight:700">₹1,05,600</td><td><span class="commission-note">10%</span></td><td style="color:var(--gold);font-weight:600">+57 🪙</td><td><span class="pill pill-green">Delivered</span></td><td>Apr 2</td><td><div style="display:flex;gap:3px"><button class="btn btn-view">Invoice</button><button class="btn btn-reorder">Reorder</button></div></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0011</span></td><td>Batting Gloves</td><td>Hanu Sports</td><td>50</td><td style="font-weight:700">₹20,000</td><td><span class="commission-note">10%</span></td><td style="color:var(--gold);font-weight:600">+20 🪙</td><td><span class="pill pill-green">Delivered</span></td><td>Mar 10</td><td><div style="display:flex;gap:3px"><button class="btn btn-view">Invoice</button><button class="btn btn-reorder">Reorder</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAYMENTS ══════ -->
+  <div id="pg-payments" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">₹1.85L</div><div class="ms-label">Total Paid</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">₹1.28L</div><div class="ms-label">Active Orders Value</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">₹57K</div><div class="ms-label">Delivered & Closed</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--amber)">₹29.6K</div><div class="ms-label">Total Commission Paid</div></div>
+    </div>
+    <div class="notice notice-green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <div>Your payments are protected by SBC. All amounts are held securely and only released to the manufacturer after your order is dispatched to you. Download invoices for your accounting records.</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Payment History & Invoices</div>
+        <div style="display:flex;gap:8px"><select class="filter-sel" style="padding:5px 10px;font-size:12px"><option>All Time</option><option>This Month</option><option>Last 3 Months</option></select></div>
+      </div>
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Amount Paid</th><th>SBC Commission</th><th>Manufacturer Gets</th><th>Payment Date</th><th>Status</th><th>Invoice</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tbl-name">#SBC-0018</span></td><td>EW Cricket Bat G1</td><td>50</td><td style="font-weight:700">₹52,500</td><td>₹5,250 (10%)</td><td>₹47,250</td><td>Apr 6, 2026</td><td><span class="pill pill-green">Paid</span></td><td><button class="btn btn-view" style="opacity:0.5">Pending</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0017</span></td><td>Football Size 5</td><td>100</td><td style="font-weight:700">₹76,200</td><td>₹9,144 (12%)</td><td>₹67,056</td><td>Apr 4, 2026</td><td><span class="pill pill-green">Paid</span></td><td><button class="btn btn-view" style="opacity:0.5">Pending</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0016</span></td><td>Leather Cricket Ball</td><td>300</td><td style="font-weight:700">₹1,05,600</td><td>₹10,560 (10%)</td><td>₹95,040</td><td>Apr 1, 2026</td><td><span class="pill pill-green">Paid</span></td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0011</span></td><td>Batting Gloves</td><td>50</td><td style="font-weight:700">₹20,000</td><td>₹2,000 (10%)</td><td>₹18,000</td><td>Mar 8, 2026</td><td><span class="pill pill-green">Paid</span></td><td><button class="btn btn-view">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>The "Manufacturer Gets" column shows the amount after SBC's commission is deducted. SBC's commission covers quality check, packaging management, payment handling, and dispute resolution — you're not paying extra, it's included in the listed price.</div>
+    </div>
+  </div>
+
+  <!-- ══════ REWARD COINS ══════ -->
+  <div id="pg-rewards" class="page">
+    <div class="rewards-hero">
+      <div class="rh-coins-bg">🪙</div>
+      <div class="rh-inner">
+        <div>
+          <div class="rh-label">My Reward Coins</div>
+          <div class="rh-amount">185 🪙</div>
+          <div class="rh-value">Redeemable value: <strong style="color:#FCD34D">₹185</strong></div>
+          <div class="rh-progress-wrap">
+            <div class="rh-progress-label"><span>Progress to ₹500 milestone</span><span>185 / 500 coins</span></div>
+            <div class="rh-progress-track"><div class="rh-progress-fill" style="width:37%"></div></div>
+          </div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:8px">315 more coins needed to reach the ₹500 redemption milestone</div>
+        </div>
+        <div class="rh-stats">
+          <div class="rh-stat"><div class="rh-stat-val ff">185 🪙</div><div class="rh-stat-label">Total Earned (All Time)</div></div>
+          <div class="rh-stat"><div class="rh-stat-val ff">0 🪙</div><div class="rh-stat-label">Redeemed So Far</div></div>
+          <div class="rh-stat"><div class="rh-stat-val ff">185 🪙</div><div class="rh-stat-label">Available Balance</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">How Reward Coins Work</div></div>
+        <div class="card-bd">
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Coins earned per order</div><div class="pay-meta">₹1,000 spent = 1 coin</div></div><span style="color:var(--gold);font-weight:700;font-size:13px">1 🪙 / ₹1,000</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Coin value</div><div class="pay-meta">When redeemed at checkout</div></div><span style="font-weight:700">₹1 per coin</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Minimum coins to redeem</div><div class="pay-meta">Must have at least this many</div></div><span style="font-weight:700">100 coins</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Coins expire after</div><div class="pay-meta">From date of earning</div></div><span style="font-weight:700">12 months</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Your coins expire on</div><div class="pay-meta">Earliest coins earned Dec 2025</div></div><span style="font-weight:700;color:var(--amber)">Dec 2026</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">How to redeem</div><div class="pay-meta">Applied at order checkout</div></div><span style="font-weight:700">At checkout</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Redeem Coins</div></div>
+        <div class="card-bd">
+          <div class="notice notice-green" style="margin-bottom:14px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/></svg>
+            <div>You have <strong>185 coins = ₹185</strong> available. You can apply these at checkout on your next order to reduce the total amount.</div>
+          </div>
+          <div class="fg"><div class="fg-label">Coins to Redeem</div><input type="number" value="185" max="185" placeholder="Enter coins to redeem"><div class="fg-hint">Min. 100 · Max. 185 (your balance)</div></div>
+          <div class="order-total-box" style="margin-top:0">
+            <div class="otb-row"><span>Coins to redeem</span><span>185 🪙</span></div>
+            <div class="otb-row"><span>Discount value</span><span style="color:var(--green);font-weight:700">− ₹185</span></div>
+            <hr class="otb-divider">
+            <div class="otb-row"><span style="font-size:12px;color:var(--muted)">Apply at checkout on your next order</span></div>
+          </div>
+          <button class="btn-green-sm" style="width:100%">Apply Coins at Next Checkout →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Coins Earning History</div></div>
+      <div class="card-bd" style="padding:0 18px">
+        <div class="coins-history-item"><div class="chi-left"><div class="chi-title">Order #SBC-0018 — EW Cricket Bat G1</div><div class="chi-meta">₹52,500 spent · Apr 6, 2026 · Pending delivery</div></div><div class="chi-amount chi-earned">+52 🪙</div></div>
+        <div class="coins-history-item"><div class="chi-left"><div class="chi-title">Order #SBC-0017 — Match Football Size 5</div><div class="chi-meta">₹76,200 spent · Apr 4, 2026 · Pending delivery</div></div><div class="chi-amount chi-earned">+76 🪙</div></div>
+        <div class="coins-history-item"><div class="chi-left"><div class="chi-title">Order #SBC-0016 — Leather Cricket Ball</div><div class="chi-meta">₹1,05,600 spent · Apr 2, 2026 · Delivered</div></div><div class="chi-amount chi-earned">+57 🪙</div></div>
+        <div class="coins-history-item"><div class="chi-left"><div class="chi-title">Order #SBC-0011 — Batting Gloves</div><div class="chi-meta">₹20,000 spent · Mar 10, 2026 · Delivered</div></div><div class="chi-amount chi-earned">+20 🪙</div></div>
+        <div class="coins-history-item"><div class="chi-left"><div class="chi-title">Total Redeemed</div><div class="chi-meta">No redemptions yet</div></div><div class="chi-amount" style="color:var(--muted)">0 🪙</div></div>
+        <div class="coins-history-item" style="background:var(--bg-2);margin:0 -18px;padding:10px 18px"><div class="chi-left"><div class="chi-title" style="font-size:14px">Current Balance</div></div><div class="chi-amount" style="color:var(--gold);font-size:18px">185 🪙 = ₹185</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SUPPORT ══════ -->
+  <div id="pg-support" class="page">
+    <div class="grid-2-1" style="align-items:start">
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">My Support Queries</div><button class="btn-primary-sm">+ New Query</button></div>
+          <div class="card-bd-0">
+            <table class="tbl">
+              <thead><tr><th>Query ID</th><th>Type</th><th>Subject</th><th>Related Order</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tbl-name">#Q-022</span></td><td><span class="pill pill-blue">Order Issue</span></td><td>Delay in dispatch of order</td><td>#SBC-0018</td><td>Apr 8, 2026</td><td><span class="pill pill-red">Open</span></td><td><button class="btn btn-view">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Submit New Query</div></div>
+          <div class="card-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Query Type <span class="fg-req"></span></div><select><option>Order Issue</option><option>Payment Query</option><option>Product / Quality Issue</option><option>Manufacturer Query</option><option>Reward Coins</option><option>Account Issue</option><option>General Enquiry</option></select></div>
+              <div class="fg"><div class="fg-label">Related Order (if any)</div><input type="text" placeholder="e.g. #SBC-0018"></div>
+            </div>
+            <div class="fg"><div class="fg-label">Subject <span class="fg-req"></span></div><input type="text" placeholder="Brief summary of your issue"></div>
+            <div class="fg"><div class="fg-label">Describe Your Issue <span class="fg-req"></span></div><textarea placeholder="Include all relevant details — order ID, amounts, dates, what went wrong and what outcome you expect."></textarea></div>
+            <button class="btn-primary-sm">Submit Query →</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Quick Help Topics</div></div>
+          <div class="card-bd">
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>How does SBC track my order?</div>
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>When is my payment released?</div>
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>How do reward coins work?</div>
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>What is SBC's quality check process?</div>
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>How are manufacturers verified?</div>
+            <div class="support-faq-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>What if I receive a damaged order?</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Contact SBC</div></div>
+          <div class="card-bd" style="font-size:13px">
+            <div class="pay-row"><div class="pay-id">WhatsApp</div><span style="color:var(--green);font-weight:600">+91 90689 94720</span></div>
+            <div class="pay-row"><div class="pay-id">Email</div><span style="color:var(--blue);font-weight:600">support@sellersbuyersclub.com</span></div>
+            <div class="pay-row"><div class="pay-id">Support Hours</div><span style="font-weight:600">Mon–Sat, 9 AM – 7 PM</span></div>
+            <div class="pay-row"><div class="pay-id">Response Time</div><span style="font-weight:600">Within 4–6 hours</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PROFILE ══════ -->
+  <div id="pg-profile" class="page">
+    <div class="profile-hero">
+      <div class="ph-avatar">AB</div>
+      <div>
+        <div class="ph-name ff">Abhishek Mrt</div>
+        <div class="ph-sub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Meerut, Uttar Pradesh, India</div>
+        <div class="ph-badges">
+          <div class="ph-badge ph-verified">✓ Profile Verified</div>
+          <div class="ph-badge ph-type">Distributor</div>
+          <div class="ph-badge ph-coins">185 🪙 Coins</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Personal Information</div><button class="btn btn-edit">Edit</button></div>
+        <div class="card-bd">
+          <div class="info-row"><div class="info-label">Full Name</div><div class="info-val">Abhishek Mrt</div></div>
+          <div class="info-row"><div class="info-label">Email Address</div><div class="info-val">abhishekshakya065@gmail.com <span class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</span></div></div>
+          <div class="info-row"><div class="info-label">Phone Number</div><div class="info-val">9068888799 <span class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</span></div></div>
+          <div class="info-row"><div class="info-label">Business Type</div><div class="info-val">Distributor</div></div>
+          <div class="info-row"><div class="info-label">GST Number</div><div class="info-val" style="color:var(--muted)">Not added <button class="btn btn-edit" style="font-size:10px;padding:2px 8px;margin-left:4px">Add</button></div></div>
+          <div class="info-row"><div class="info-label">Authentication</div><div class="info-val">Google Account</div></div>
+          <div class="info-row"><div class="info-label">Member Since</div><div class="info-val">December 2025</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Address Information</div><button class="btn btn-edit">Edit</button></div>
+          <div class="card-bd">
+            <div class="info-row"><div class="info-label">Address</div><div class="info-val">A-73, Amehra Adipur</div></div>
+            <div class="info-row"><div class="info-label">City</div><div class="info-val">Meerut</div></div>
+            <div class="info-row"><div class="info-label">State</div><div class="info-val">Uttar Pradesh</div></div>
+            <div class="info-row"><div class="info-label">Pincode</div><div class="info-val">250001</div></div>
+            <div class="info-row"><div class="info-label">Country</div><div class="info-val">India</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Account Summary</div></div>
+          <div class="card-bd">
+            <div class="info-row"><div class="info-label">Total Orders</div><div class="info-val">4</div></div>
+            <div class="info-row"><div class="info-label">Total Amount Spent</div><div class="info-val" style="color:var(--blue)">₹1,85,000</div></div>
+            <div class="info-row"><div class="info-label">Reward Coins Balance</div><div class="info-val" style="color:var(--gold)">185 🪙 = ₹185</div></div>
+            <div class="info-row"><div class="info-label">Profile Status</div><div class="info-val"><span class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</span></div></div>
+            <div class="info-row"><div class="info-label">Aadhaar</div><div class="info-val">****-****-3663 <span class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ SETTINGS ══════ -->
+  <div id="pg-settings" class="page">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Personal Details</div><button class="btn btn-edit">Edit</button></div>
+        <div class="card-bd">
+          <div class="fg"><div class="fg-label">Display Name</div><input type="text" value="Abhishek Mrt"></div>
+          <div class="fg"><div class="fg-label">Business Type</div><select><option selected>Distributor</option><option>Retailer</option><option>Wholesaler</option><option>Team / Academy</option></select></div>
+          <div class="fg"><div class="fg-label">WhatsApp Number</div><input type="text" placeholder="+91 XXXXX XXXXX" value="9068888799"><div class="fg-hint">Used by SBC to send order updates</div></div>
+          <button class="btn-primary-sm">Save Changes</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Notification Preferences</div></div>
+        <div class="card-bd">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Order status updates</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Payment confirmation</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Dispatch notification</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Delivery confirmation</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Reward coin updates</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>New product alerts</span><input type="checkbox" style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>WhatsApp notifications</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Support query replies</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Delivery Addresses</div><button class="btn-primary-sm">+ Add Address</button></div>
+        <div class="card-bd">
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div style="font-weight:600;font-size:13px;margin-bottom:3px">Home (Default)</div><div style="font-size:12px;color:var(--muted);line-height:1.6">A-73, Amehra Adipur<br>Meerut, Uttar Pradesh — 250001</div></div>
+            <div style="display:flex;gap:5px"><button class="btn btn-edit">Edit</button><button class="btn" style="background:var(--red-light);color:var(--red)">Remove</button></div>
+          </div>
+          <div style="padding:10px;border:1.5px dashed var(--border);border-radius:var(--r-md);text-align:center;color:var(--muted);font-size:13px;cursor:pointer">+ Add new delivery address</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Security</div></div>
+        <div class="card-bd">
+          <div class="fg"><div class="fg-label">Current Password</div><input type="password" placeholder="Enter current password"></div>
+          <div class="fg"><div class="fg-label">New Password</div><input type="password" placeholder="Enter new password"></div>
+          <div class="fg"><div class="fg-label">Confirm New Password</div><input type="password" placeholder="Confirm new password"></div>
+          <button class="btn-primary-sm" style="margin-bottom:14px">Update Password</button>
+          <div style="padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Linked Account</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>Google Account — abhishekshakya065@gmail.com</div>
+          </div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Danger Zone</div>
+            <button style="background:var(--red);color:#fff;padding:8px 16px;border-radius:var(--r-md);font-size:12.5px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif">Deactivate Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end .content -->
+</div><!-- end .main -->
+</div><!-- end .shell -->
+
+<script>
+const subcatMap={Cricket:['Bat','Ball','Batting Pad','Batting Gloves','WK Gloves','Cricket Helmet','Leg Guard','Cricket Bag','Other'],Football:['Football','Goal Post','Shin Guard','Jersey','Football Boots','Net','GK Gloves','Other'],Badminton:['Racket','Shuttlecock','Grip','Bag','Net','Shoes','String','Other'],Tennis:['Racket','Ball','Bag','Grip','Net','String','Shoes','Other'],Hockey:['Stick','Ball','Shin Guard','Gloves','Helmet','Jersey','Goal Post','Net','Bag','Other'],Basketball:['Ball','Jersey','Shoes','Hoop & Net','Backboard','Bag','Other']};
+
+function updatePOSubcat(){
+  const cat=document.getElementById('po-cat').value;
+  const sub=document.getElementById('po-subcat');
+  sub.innerHTML='<option value="">— Select sub-category —</option>';
+  if(subcatMap[cat]){subcatMap[cat].forEach(s=>{const o=document.createElement('option');o.textContent=s;sub.appendChild(o)})}
+}
+
+const pageTitles={'dashboard':'Dashboard','browse':'Browse Products','manufacturers':'Find Manufacturers','track-orders':'Track Orders','place-order':'Place New Order','order-history':'Order History','payments':'Payments & Invoices','rewards':'Reward Coins','support':'Help & Support','profile':'My Profile','settings':'Account Settings'};
+
+function nav(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+  const title=pageTitles[id]||id;
+  document.getElementById('page-title').textContent=title;
+  document.getElementById('page-bc').innerHTML=`<span>Abhishek Mrt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M9 18l6-6-6-6"/></svg><span>${title}</span>`;
+}
+
+// Pricing tier selection
+document.querySelectorAll('.pt-row').forEach(row=>{
+  row.addEventListener('click',function(){
+    this.closest('.pricing-tiers').querySelectorAll('.pt-row').forEach(r=>r.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

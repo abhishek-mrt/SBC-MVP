@@ -1,0 +1,393 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sbc-blue:#1A56DB;--sbc-blue-dark:#1240A8;--sbc-blue-light:#EBF1FF;
+  --sbc-green:#0B7B4E;--sbc-green-light:#E6F7F0;
+  --sbc-amber:#92400E;--sbc-amber-light:#FEF3C7;
+  --sbc-text:#0F172A;--sbc-muted:#64748B;--sbc-border:#E2E8F0;
+  --sbc-bg:#F8FAFC;--sbc-white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--sbc-text);background:var(--sbc-bg);font-size:15px;line-height:1.6}
+.ff{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;background:var(--sbc-white);border-bottom:1px solid var(--sbc-border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--sbc-blue)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:var(--sbc-muted);text-decoration:none;font-weight:500}
+.nav-links a.active{color:var(--sbc-blue)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--sbc-blue);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--sbc-border);color:var(--sbc-text)}
+
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,#0F2557,#1A56DB);padding:48px 40px 52px;position:relative;overflow:hidden}
+.page-header::after{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.page-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.page-header h1{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.5px}
+.page-header p{font-size:15px;color:rgba(255,255,255,0.65);max-width:480px}
+.header-stats{display:flex;gap:28px}
+.header-stat{text-align:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:16px 24px}
+.header-stat-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff}
+.header-stat-label{font-size:12px;color:rgba(255,255,255,0.55);margin-top:2px}
+
+/* LAYOUT */
+.page-body{max-width:1100px;margin:0 auto;padding:32px 40px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;padding:22px;position:sticky;top:72px}
+.sidebar-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--sbc-text);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.filter-group{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--sbc-border)}
+.filter-group:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.filter-label{font-size:12px;font-weight:600;color:var(--sbc-muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:10px}
+select{width:100%;padding:8px 12px;border:1px solid var(--sbc-border);border-radius:8px;font-size:13px;color:var(--sbc-text);background:var(--sbc-white);font-family:'DM Sans',sans-serif}
+.checkbox-list{display:flex;flex-direction:column;gap:8px}
+.checkbox-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sbc-text)}
+.checkbox-item input{accent-color:var(--sbc-blue);width:15px;height:15px}
+.range-row{display:flex;justify-content:space-between;font-size:12px;color:var(--sbc-muted);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--sbc-blue)}
+.filter-badge{display:inline-block;background:var(--sbc-blue-light);color:var(--sbc-blue);border-radius:5px;padding:1px 8px;font-size:11px;font-weight:600;margin-left:auto}
+
+/* MAIN */
+.main-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.results-count{font-size:14px;color:var(--sbc-muted)}
+.results-count strong{color:var(--sbc-text);font-weight:600}
+.sort-row{display:flex;align-items:center;gap:10px}
+.sort-row label{font-size:13px;color:var(--sbc-muted)}
+.sort-row select{width:auto;padding:7px 12px}
+.search-bar{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.search-bar svg{width:16px;height:16px;stroke:var(--sbc-muted);flex-shrink:0}
+.search-bar input{border:none;outline:none;font-size:14px;color:var(--sbc-text);width:100%;background:transparent;font-family:'DM Sans',sans-serif}
+.cards-list{display:flex;flex-direction:column;gap:16px}
+
+/* MANUFACTURER CARD */
+.mfr-card{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;padding:24px;transition:border-color 0.2s;position:relative}
+.mfr-card:hover{border-color:var(--sbc-blue)}
+.mfr-card-top{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:flex-start;margin-bottom:18px}
+.mfr-avatar{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;flex-shrink:0}
+.mfr-name-block{}
+.mfr-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--sbc-text);margin-bottom:4px}
+.mfr-location{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sbc-muted)}
+.mfr-location svg{width:13px;height:13px;stroke:var(--sbc-muted)}
+.badges-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600}
+.badge-verified{background:var(--sbc-blue-light);color:var(--sbc-blue)}
+.badge-msme{background:var(--sbc-green-light);color:var(--sbc-green)}
+.badge-trust{background:#FEF3C7;color:#92400E}
+.badge-new{background:#F3E8FF;color:#6B21A8}
+.mfr-rating{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.stars{display:flex;gap:2px}
+.star{width:13px;height:13px;fill:#F59E0B}
+.star-empty{fill:var(--sbc-border)}
+.rating-val{font-size:13px;font-weight:600;color:var(--sbc-text)}
+.rating-count{font-size:11px;color:var(--sbc-muted)}
+
+/* SPECS GRID */
+.specs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px;background:var(--sbc-bg);border-radius:10px;margin-bottom:16px}
+.spec-item{}
+.spec-label{font-size:11px;color:var(--sbc-muted);font-weight:500;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px}
+.spec-val{font-size:13px;font-weight:600;color:var(--sbc-text)}
+.spec-val-green{color:var(--sbc-green)}
+.spec-val-blue{color:var(--sbc-blue)}
+
+/* PRODUCTS PREVIEW */
+.products-preview{margin-bottom:16px}
+.products-preview-label{font-size:12px;color:var(--sbc-muted);font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.product-chips{display:flex;gap:6px;flex-wrap:wrap}
+.product-chip{background:var(--sbc-bg);border:1px solid var(--sbc-border);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--sbc-text);font-weight:500}
+
+/* CARD ACTIONS */
+.card-actions{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.card-actions-left{display:flex;gap:8px}
+.btn-query{background:transparent;border:1.5px solid var(--sbc-border);color:var(--sbc-text);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px}
+.btn-query:hover{border-color:var(--sbc-blue);color:var(--sbc-blue)}
+.btn-profile{background:var(--sbc-blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px;border:none}
+.btn-sbc{background:var(--sbc-green-light);color:var(--sbc-green);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px;border:none}
+.est-badge{font-size:12px;color:var(--sbc-muted)}
+
+.sbc-handle-banner{background:linear-gradient(90deg,var(--sbc-blue-light),#f0f9ff);border:1px solid #BFDBFE;border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sbc-handle-text{font-size:14px;color:var(--sbc-blue);font-weight:500}
+.sbc-handle-sub{font-size:12px;color:var(--sbc-muted);margin-top:2px}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo ff">SBC</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#" class="active">Manufacturers</a>
+    <a href="#">Products</a>
+    <a href="#">How it works</a>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#" class="btn btn-primary">Join SBC</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:4px 14px;font-size:12px;color:rgba(255,255,255,0.85);font-weight:500;margin-bottom:14px">
+        <span style="width:6px;height:6px;border-radius:50%;background:#4ADE80;display:inline-block"></span>
+        All manufacturers SBC-verified
+      </div>
+      <h1 class="ff">Verified Manufacturers</h1>
+      <p>Browse SBC-verified sports goods manufacturers. Every listed manufacturer has been personally vetted — GST, factory address, and documents confirmed.</p>
+    </div>
+    <div class="header-stats">
+      <div class="header-stat">
+        <div class="header-stat-val ff">100%</div>
+        <div class="header-stat-label">SBC Verified</div>
+      </div>
+      <div class="header-stat">
+        <div class="header-stat-val ff">Meerut</div>
+        <div class="header-stat-label">Primary Hub</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      Filters
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Product Category</div>
+      <select>
+        <option>All categories</option>
+        <option>Cricket</option>
+        <option>Football</option>
+        <option>Badminton</option>
+        <option>Tennis</option>
+        <option>Hockey</option>
+        <option>Basketball</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Location</div>
+      <select>
+        <option>All locations</option>
+        <option>Meerut, UP</option>
+        <option>Jalandhar, Punjab</option>
+        <option>Delhi NCR</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">MOQ Range</div>
+      <select>
+        <option>Any MOQ</option>
+        <option>1–50 units</option>
+        <option>50–200 units</option>
+        <option>200–500 units</option>
+        <option>500+ units</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Manufacturer Type</div>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked> MSME Registered</label>
+        <label class="checkbox-item"><input type="checkbox"> Large Scale</label>
+        <label class="checkbox-item"><input type="checkbox"> Micro / Small</label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Customisation</div>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked> Custom logo available</label>
+        <label class="checkbox-item"><input type="checkbox"> Custom sizing</label>
+        <label class="checkbox-item"><input type="checkbox"> Sample available</label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">SBC Trust Level</div>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked> <span class="badge badge-trust" style="font-size:11px">⭐ SBC Gold</span></label>
+        <label class="checkbox-item"><input type="checkbox" checked> <span class="badge badge-verified" style="font-size:11px">✓ SBC Verified</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div>
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input placeholder="Search by manufacturer name, product, category..." />
+    </div>
+
+    <!-- LET SBC HANDLE BANNER -->
+    <div class="sbc-handle-banner">
+      <div>
+        <div class="sbc-handle-text">Not sure which manufacturer to pick?</div>
+        <div class="sbc-handle-sub">Submit your requirement and let SBC match you with the best-fit manufacturer from our network.</div>
+      </div>
+      <button class="btn-sbc">Let SBC Handle It →</button>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="main-top">
+      <div class="results-count"><strong>7 manufacturers</strong> found</div>
+      <div class="sort-row">
+        <label>Sort by</label>
+        <select><option>Recommended</option><option>Highest rated</option><option>Lowest MOQ</option><option>Newest</option></select>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards-list">
+
+      <!-- CARD 1 -->
+      <div class="mfr-card">
+        <div class="mfr-card-top">
+          <div class="mfr-avatar" style="background:linear-gradient(135deg,#1A56DB,#0F2557)">HS</div>
+          <div class="mfr-name-block">
+            <div class="mfr-name">Hanu Sports</div>
+            <div class="mfr-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Meerut, Uttar Pradesh
+            </div>
+            <div class="badges-row">
+              <span class="badge badge-verified">✓ SBC Verified</span>
+              <span class="badge badge-msme">MSME Registered</span>
+              <span class="badge badge-trust">⭐ SBC Gold</span>
+            </div>
+          </div>
+          <div class="mfr-rating">
+            <div class="stars">
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star star-empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="rating-val">4.2</div>
+            <div class="rating-count">12 orders</div>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><div class="spec-label">MOQ</div><div class="spec-val spec-blue">13 units</div></div>
+          <div class="spec-item"><div class="spec-label">Est. Year</div><div class="spec-val">2015</div></div>
+          <div class="spec-item"><div class="spec-label">Customisation</div><div class="spec-val spec-green">Available</div></div>
+          <div class="spec-item"><div class="spec-label">Sample</div><div class="spec-val spec-green">Available</div></div>
+          <div class="spec-item"><div class="spec-label">Area Popularity</div><div class="spec-val spec-blue">High</div></div>
+        </div>
+        <div class="products-preview">
+          <div class="products-preview-label">Products offered</div>
+          <div class="product-chips">
+            <span class="product-chip">Cricket Balls</span>
+            <span class="product-chip">Cricket Bats</span>
+            <span class="product-chip">Cricket Gloves</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <div class="card-actions-left">
+            <button class="btn-query">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              Send Query
+            </button>
+            <button class="btn-profile">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+              View Profile
+            </button>
+          </div>
+          <span class="est-badge">Member since 2015</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="mfr-card">
+        <div class="mfr-card-top">
+          <div class="mfr-avatar" style="background:linear-gradient(135deg,#0B7B4E,#064E3B)">VS</div>
+          <div class="mfr-name-block">
+            <div class="mfr-name">Vats Sports</div>
+            <div class="mfr-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Meerut, Uttar Pradesh
+            </div>
+            <div class="badges-row">
+              <span class="badge badge-verified">✓ SBC Verified</span>
+              <span class="badge badge-msme">MSME Registered</span>
+              <span class="badge badge-new">New Listing</span>
+            </div>
+          </div>
+          <div class="mfr-rating">
+            <div class="stars">
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star star-empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star star-empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="rating-val">3.8</div>
+            <div class="rating-count">5 orders</div>
+          </div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><div class="spec-label">MOQ</div><div class="spec-val spec-blue">25 units</div></div>
+          <div class="spec-item"><div class="spec-label">Est. Year</div><div class="spec-val">2019</div></div>
+          <div class="spec-item"><div class="spec-label">Customisation</div><div class="spec-val spec-green">Available</div></div>
+          <div class="spec-item"><div class="spec-label">Sample</div><div class="spec-val" style="color:#92400E">On Request</div></div>
+          <div class="spec-item"><div class="spec-label">Area Popularity</div><div class="spec-val spec-blue">Medium</div></div>
+        </div>
+        <div class="products-preview">
+          <div class="products-preview-label">Products offered</div>
+          <div class="product-chips">
+            <span class="product-chip">Football</span>
+            <span class="product-chip">Basketball</span>
+            <span class="product-chip">Sports Bags</span>
+            <span class="product-chip">+2 more</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <div class="card-actions-left">
+            <button class="btn-query">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              Send Query
+            </button>
+            <button class="btn-profile">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+              View Profile
+            </button>
+          </div>
+          <span class="est-badge">Member since 2019</span>
+        </div>
+      </div>
+
+      <!-- CARD 3 — Placeholder awaiting verification -->
+      <div class="mfr-card" style="opacity:0.6;pointer-events:none">
+        <div style="position:absolute;top:16px;right:16px;background:#FEF3C7;color:#92400E;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600">Under Review</div>
+        <div class="mfr-card-top">
+          <div class="mfr-avatar" style="background:#CBD5E1">?</div>
+          <div class="mfr-name-block">
+            <div class="mfr-name" style="color:var(--sbc-muted)">Manufacturer pending SBC verification</div>
+            <div class="mfr-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Location pending
+            </div>
+            <div class="badges-row">
+              <span class="badge" style="background:#F1F5F9;color:var(--sbc-muted)">Awaiting SBC review</span>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--sbc-muted);padding:12px 16px;background:var(--sbc-bg);border-radius:10px">This manufacturer is currently being verified by the SBC team. They will be visible once approved.</div>
+      </div>
+
+    </div>
+  </div>
+</div>

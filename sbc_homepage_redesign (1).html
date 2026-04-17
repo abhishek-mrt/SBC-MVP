@@ -1,0 +1,449 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sbc-blue:#1A56DB;
+  --sbc-blue-dark:#1240A8;
+  --sbc-blue-light:#EBF1FF;
+  --sbc-green:#0B7B4E;
+  --sbc-green-light:#E6F7F0;
+  --sbc-text:#0F172A;
+  --sbc-muted:#64748B;
+  --sbc-border:#E2E8F0;
+  --sbc-bg:#F8FAFC;
+  --sbc-white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--sbc-text);background:var(--sbc-white);font-size:15px;line-height:1.6}
+.ff-display{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:var(--sbc-white);border-bottom:1px solid var(--sbc-border);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--sbc-blue);letter-spacing:-0.5px}
+.nav-logo span{color:var(--sbc-text)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;color:var(--sbc-muted);text-decoration:none;font-weight:500}
+.nav-links a:hover{color:var(--sbc-blue)}
+.nav-ctas{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.18s;border:none;font-family:'DM Sans',sans-serif}
+.btn-outline{background:transparent;border:1.5px solid var(--sbc-border);color:var(--sbc-text)}
+.btn-outline:hover{border-color:var(--sbc-blue);color:var(--sbc-blue)}
+.btn-primary{background:var(--sbc-blue);color:#fff}
+.btn-primary:hover{background:var(--sbc-blue-dark)}
+.btn-white{background:#fff;color:var(--sbc-blue);font-weight:600}
+.btn-white:hover{background:#f0f5ff}
+.btn-ghost-white{background:transparent;border:1.5px solid rgba(255,255,255,0.5);color:#fff}
+.btn-ghost-white:hover{background:rgba(255,255,255,0.1)}
+.btn-green{background:var(--sbc-green);color:#fff}
+.btn-green:hover{background:#095f3c}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0F2557 0%,#1A56DB 60%,#1E7BC4 100%);padding:72px 48px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:20%;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none}
+.hero-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,0.9);margin-bottom:20px;font-weight:500}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;display:inline-block}
+.hero h1{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:18px;letter-spacing:-1px}
+.hero h1 span{color:#7DD3FC}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:32px;max-width:440px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-right{display:flex;flex-direction:column;gap:14px}
+.hero-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:20px;backdrop-filter:blur(4px)}
+.hero-card-label{font-size:11px;color:rgba(255,255,255,0.55);font-weight:500;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px}
+.hero-card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.hero-card-sub{font-size:13px;color:rgba(255,255,255,0.65)}
+.hero-card-row{display:flex;justify-content:space-between;align-items:center}
+.hero-tag{display:inline-block;background:rgba(74,222,128,0.2);border:1px solid rgba(74,222,128,0.3);border-radius:6px;padding:3px 10px;font-size:11px;color:#86EFAC;font-weight:500}
+
+/* TRUST BAR */
+.trust-bar{background:var(--sbc-bg);border-bottom:1px solid var(--sbc-border);padding:18px 48px}
+.trust-bar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.trust-item{display:flex;align-items:center;gap:10px}
+.trust-icon{width:32px;height:32px;border-radius:8px;background:var(--sbc-blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trust-icon svg{width:16px;height:16px;stroke:var(--sbc-blue)}
+.trust-text{font-size:13px;font-weight:500;color:var(--sbc-text)}
+.trust-divider{width:1px;height:30px;background:var(--sbc-border)}
+
+/* HOW IT WORKS */
+.section{padding:72px 48px}
+.section-inner{max-width:960px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;color:var(--sbc-blue);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.section-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--sbc-text);line-height:1.2;margin-bottom:12px;letter-spacing:-0.5px}
+.section-sub{font-size:15px;color:var(--sbc-muted);max-width:520px;line-height:1.7;margin-bottom:48px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step-card{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;padding:24px;position:relative;transition:border-color 0.2s}
+.step-card:hover{border-color:var(--sbc-blue)}
+.step-num{width:36px;height:36px;border-radius:10px;background:var(--sbc-blue-light);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--sbc-blue);margin-bottom:16px}
+.step-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;color:var(--sbc-text)}
+.step-card p{font-size:13px;color:var(--sbc-muted);line-height:1.65}
+.step-arrow{position:absolute;top:38px;right:-12px;width:24px;height:24px;background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.step-arrow svg{width:10px;height:10px;stroke:var(--sbc-blue)}
+
+/* FOR WHO */
+.for-who{background:var(--sbc-bg);padding:72px 48px}
+.for-who-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.for-card{border-radius:16px;padding:36px;position:relative;overflow:hidden}
+.for-card-buyer{background:linear-gradient(135deg,#0F2557,#1A56DB);color:#fff}
+.for-card-mfr{background:linear-gradient(135deg,#064E3B,#0B7B4E);color:#fff}
+.for-card h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px}
+.for-card-role{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:0.6;margin-bottom:20px}
+.for-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.for-card ul li{display:flex;align-items:flex-start;gap:10px;font-size:14px;opacity:0.9}
+.check{width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.check svg{width:10px;height:10px;stroke:#fff;stroke-width:2.5}
+.for-card-bg{position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.05)}
+
+/* WHY SBC */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.why-card{background:var(--sbc-white);border:1px solid var(--sbc-border);border-radius:14px;padding:22px}
+.why-icon{width:40px;height:40px;border-radius:10px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.why-icon-blue{background:var(--sbc-blue-light)}
+.why-icon-green{background:var(--sbc-green-light)}
+.why-icon svg{width:20px;height:20px}
+.why-card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--sbc-text)}
+.why-card p{font-size:13px;color:var(--sbc-muted);line-height:1.6}
+
+/* HONEST STATS */
+.stats-band{background:linear-gradient(135deg,#0F2557,#1A56DB);padding:60px 48px}
+.stats-band-inner{max-width:960px;margin:0 auto}
+.stats-band h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.5px}
+.stats-band-sub{color:rgba(255,255,255,0.65);font-size:15px;margin-bottom:44px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:24px}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+
+/* CTA BAND */
+.cta-band{background:var(--sbc-bg);border-top:1px solid var(--sbc-border);border-bottom:1px solid var(--sbc-border);padding:60px 48px;text-align:center}
+.cta-band h2{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--sbc-text);margin-bottom:12px;letter-spacing:-0.5px}
+.cta-band p{font-size:15px;color:var(--sbc-muted);max-width:480px;margin:0 auto 32px}
+.cta-band-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--sbc-text);padding:56px 48px 32px}
+.footer-inner{max-width:960px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;margin-bottom:12px}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:20px}
+.footer-contact{display:flex;flex-direction:column;gap:6px}
+.footer-contact span{font-size:13px;color:rgba(255,255,255,0.5)}
+.footer-col h5{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;margin-bottom:10px}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.35)}
+.social-row{display:flex;gap:10px}
+.social-btn{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center}
+.social-btn svg{width:14px;height:14px;fill:rgba(255,255,255,0.5)}
+
+.badge-meerut{display:inline-flex;align-items:center;gap:5px;background:var(--sbc-green-light);color:var(--sbc-green);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;margin-bottom:48px}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo ff-display">SBC<span style="color:var(--sbc-muted);font-weight:400;font-size:14px;margin-left:8px;font-family:'DM Sans',sans-serif">Seller Buyer Club</span></div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Manufacturers</a>
+    <a href="#">Products</a>
+    <a href="#">How it works</a>
+    <a href="#">About</a>
+  </div>
+  <div class="nav-ctas">
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#" class="btn btn-primary">Join SBC</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Now onboarding verified manufacturers from Meerut & UP</div>
+      <h1 class="ff-display">India's <span>Managed</span> B2B Sports Sourcing Platform</h1>
+      <p class="hero-sub">We sit between buyer and manufacturer — handling verification, quality checks, secure payments and dispatch. You focus on your business. We handle the rest.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-white btn-lg">I'm a Buyer →</a>
+        <a href="#" class="btn btn-ghost-white btn-lg">I'm a Manufacturer</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-row">
+          <div>
+            <div class="hero-card-label">How SBC works</div>
+            <div class="hero-card-title">End-to-end managed sourcing</div>
+            <div class="hero-card-sub">From order to delivery — fully controlled by SBC</div>
+          </div>
+          <div class="hero-tag">6 steps</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Trust & Safety</div>
+        <div class="hero-card-row">
+          <div>
+            <div class="hero-card-title">Every manufacturer verified</div>
+            <div class="hero-card-sub">GST · Aadhaar · Factory address checked</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Payment Protection</div>
+        <div class="hero-card-row">
+          <div>
+            <div class="hero-card-title">Secure payment held by SBC</div>
+            <div class="hero-card-sub">Released to manufacturer only after dispatch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+      </div>
+      <span class="trust-text">Verified manufacturers only</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <span class="trust-text">Payments secured by SBC</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      </div>
+      <span class="trust-text">Quality checked at SBC warehouse</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </div>
+      <span class="trust-text">Standardised packaging & dispatch</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
+      <span class="trust-text">Sports goods specialists — Meerut</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <div class="section-title ff-display">One platform. Full control.<br>Zero chaos.</div>
+    <div class="section-sub">SBC manages every step between buyer and manufacturer — so both sides can focus on what they do best.</div>
+    <div class="steps-grid">
+      <div class="step-card" style="position:relative">
+        <div class="step-num">01</div>
+        <h3>Manufacturer joins SBC</h3>
+        <p>Verified via GST, Aadhaar, PAN & factory address. Only genuine manufacturers are onboarded.</p>
+        <div class="step-arrow" style="display:none"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Buyer places an order</h3>
+        <p>Select a verified manufacturer directly, or submit your requirement and let SBC find the best fit.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Production begins</h3>
+        <p>Manufacturer produces goods as per the buyer's exact specifications and deadline.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h3>Quality check at SBC</h3>
+        <p>All goods arrive at SBC's warehouse for thorough quality inspection before proceeding.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <h3>Payment & dispatch</h3>
+        <p>Buyer completes payment. SBC packages goods to standard and dispatches the order.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <h3>Delivery & feedback</h3>
+        <p>Order delivered to buyer. Feedback collected for continuous quality improvement.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOR WHO -->
+<div class="for-who">
+  <div class="section-inner">
+    <div class="section-label">Who is SBC for</div>
+    <div class="section-title ff-display">Built for both sides<br>of the trade</div>
+    <div class="for-who-grid">
+      <div class="for-card for-card-buyer">
+        <div class="for-card-role">For Buyers</div>
+        <h3>Source with confidence</h3>
+        <ul>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Browse verified manufacturers — no fraud risk</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Quality-checked products before dispatch</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Secure payment — released only after dispatch</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Real-time order tracking at every stage</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Or let SBC handle sourcing entirely</li>
+        </ul>
+        <a href="#" class="btn btn-white">Find manufacturers →</a>
+        <div class="for-card-bg"></div>
+      </div>
+      <div class="for-card for-card-mfr">
+        <div class="for-card-role">For Manufacturers</div>
+        <h3>Grow without the hassle</h3>
+        <ul>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Access verified, genuine buyers only</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>No payment risk — SBC handles all collections</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>No direct buyer-seller disputes</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>SBC manages packaging & dispatch</li>
+          <li><div class="check"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>Focus only on production — we do the rest</li>
+        </ul>
+        <a href="#" class="btn btn-white" style="color:var(--sbc-green)">Join as manufacturer →</a>
+        <div class="for-card-bg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SBC -->
+<div class="section" style="background:var(--sbc-white)">
+  <div class="section-inner">
+    <div class="section-label">Why choose SBC</div>
+    <div class="section-title ff-display">The managed difference</div>
+    <div class="section-sub">Unlike directories that just list suppliers, SBC actively controls the entire trade process — ensuring safety and quality for both sides.</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon why-icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sbc-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h4>Full verification</h4>
+        <p>Every manufacturer vetted with GST, Aadhaar, PAN & factory visit before listing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon why-icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sbc-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h4>No direct contact</h4>
+        <p>No buyer-seller price manipulation or fraud. All communication goes through SBC.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon why-icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sbc-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h4>Quality assurance</h4>
+        <p>Every order inspected at SBC warehouse before packaging and dispatch to buyer.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon why-icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sbc-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Sports specialists</h4>
+        <p>Exclusively focused on India's sports goods market — deep category expertise from Meerut.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HONEST STATS -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="badge-meerut" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.2)">
+      Meerut's first managed B2B sports sourcing platform
+    </div>
+    <h2 class="ff-display">Our commitment to you</h2>
+    <p class="stats-band-sub">We're building something real — here's what we stand for, not inflated numbers.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val ff-display">100%</div>
+        <div class="stat-label">Orders managed end-to-end by SBC — nothing left between buyer & seller</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val ff-display">0</div>
+        <div class="stat-label">Unverified manufacturers on the platform — every seller is vetted by us</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val ff-display">8–15%</div>
+        <div class="stat-label">Transparent commission per order — no hidden charges, ever</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val ff-display">6</div>
+        <div class="stat-label">Tracked steps per order — from placement to delivery, full visibility</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="section-label" style="text-align:center">Get started today</div>
+  <h2 class="ff-display">Ready to trade smarter?</h2>
+  <p>Join SBC as a buyer to source verified sports goods — or register as a manufacturer to access genuine buyers across India.</p>
+  <div class="cta-band-btns">
+    <a href="#" class="btn btn-primary btn-lg">Start as a Buyer</a>
+    <a href="#" class="btn btn-green btn-lg">Register as Manufacturer</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo ff-display">SBC</div>
+        <div class="footer-desc">Seller Buyer Club — India's managed B2B sports sourcing platform. Connecting verified manufacturers with genuine buyers, fully controlled end-to-end.</div>
+        <div class="footer-contact">
+          <span>📍 Meerut, Uttar Pradesh, India — 250001</span>
+          <span>📞 +91 90689 94720</span>
+          <span>✉️ support@sellersbuyersclub.com</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="#">Find manufacturers</a>
+        <a href="#">Browse products</a>
+        <a href="#">How it works</a>
+        <a href="#">Become a manufacturer</a>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <a href="#">Cricket</a>
+        <a href="#">Football</a>
+        <a href="#">Badminton</a>
+        <a href="#">Tennis</a>
+        <a href="#">Hockey</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About SBC</a>
+        <a href="#">Contact us</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Seller Buyer Club. All rights reserved. Made with ❤️ in India.</span>
+      <div class="social-row">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        <div class="social-btn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div>
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      </div>
+    </div>
+  </div>
+</footer>

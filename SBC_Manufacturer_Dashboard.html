@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBC — Manufacturer Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-dark:#1240A8;--blue-mid:#1E4FC2;--blue-light:#EBF1FF;--blue-50:#F0F5FF;
+  --green:#0B7B4E;--green-dark:#065F3C;--green-light:#E6F7F0;--green-50:#F0FDF8;
+  --amber:#92400E;--amber-dark:#78350F;--amber-light:#FEF3C7;--amber-50:#FFFBEB;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --purple:#6B21A8;--purple-light:#F3E8FF;
+  --text:#0F172A;--text-2:#334155;--muted:#64748B;--muted-light:#94A3B8;
+  --border:#E2E8F0;--border-dark:#CBD5E1;
+  --bg:#F1F5F9;--bg-2:#F8FAFC;--white:#FFFFFF;
+  --sidebar-bg:#0C1526;--sidebar-border:rgba(255,255,255,0.06);
+  --shadow-sm:0 1px 3px rgba(15,23,42,0.08),0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md:0 4px 12px rgba(15,23,42,0.1),0 2px 6px rgba(15,23,42,0.06);
+  --shadow-lg:0 10px 30px rgba(15,23,42,0.12),0 4px 12px rgba(15,23,42,0.06);
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:18px;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);font-size:13.5px;line-height:1.55}
+.ff{font-family:'Syne',sans-serif}
+
+/* ── LAYOUT ── */
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:228px;background:var(--sidebar-bg);display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}
+
+.sb-brand{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--sidebar-border)}
+.sb-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-0.5px}
+.sb-tag{background:linear-gradient(135deg,#1A56DB,#0B7B4E);border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;color:#fff;letter-spacing:0.5px}
+
+.sb-profile{padding:14px 16px;border-bottom:1px solid var(--sidebar-border)}
+.sb-profile-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sb-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1A56DB,#0F2557);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(26,86,219,0.4)}
+.sb-name{font-size:13px;color:#fff;font-weight:600;line-height:1.3}
+.sb-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px}
+.sb-badges{display:flex;gap:6px}
+.sb-badge{display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700}
+.sb-badge-gold{background:rgba(251,191,36,0.15);color:#FCD34D;border:1px solid rgba(252,211,77,0.2)}
+.sb-badge-msme{background:rgba(11,123,78,0.2);color:#86EFAC;border:1px solid rgba(134,239,172,0.2)}
+
+.sb-section{padding:14px 16px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:1.2px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;margin:1px 8px;cursor:pointer;font-size:13px;color:rgba(255,255,255,0.45);font-weight:500;transition:all 0.15s;position:relative;text-decoration:none}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85)}
+.sb-item.active{background:linear-gradient(135deg,rgba(26,86,219,0.3),rgba(26,86,219,0.15));color:#fff;font-weight:600;border:1px solid rgba(26,86,219,0.3)}
+.sb-item svg{width:15px;height:15px;flex-shrink:0;stroke-width:1.8;opacity:0.7}
+.sb-item.active svg{opacity:1}
+.sb-badge-count{margin-left:auto;background:var(--red);color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700;line-height:1.6}
+.sb-badge-count.amber{background:#D97706}
+.sb-badge-count.blue{background:var(--blue)}
+
+.sb-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--sidebar-border)}
+.sb-footer-row{display:flex;align-items:center;justify-content:space-between}
+.sb-footer-link{font-size:12px;color:rgba(255,255,255,0.3);cursor:pointer;display:flex;align-items:center;gap:5px}
+.sb-footer-link:hover{color:rgba(255,255,255,0.6)}
+.sb-footer-link svg{width:13px;height:13px;stroke-width:1.8}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+
+/* ── TOPBAR ── */
+.topbar{height:56px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);flex:1}
+.topbar-breadcrumb{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.topbar-breadcrumb span{color:var(--text);font-weight:600}
+.topbar-breadcrumb svg{width:12px;height:12px;stroke:var(--muted-light)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:34px;height:34px;border-radius:var(--r-md);background:var(--bg-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:all 0.15s}
+.icon-btn:hover{background:var(--blue-light);border-color:var(--blue)}
+.icon-btn svg{width:15px;height:15px;stroke:var(--muted);stroke-width:1.8}
+.icon-btn:hover svg{stroke:var(--blue)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--white)}
+.btn-add{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--blue);color:#fff;border-radius:var(--r-md);font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;box-shadow:0 2px 6px rgba(26,86,219,0.3)}
+.btn-add:hover{background:var(--blue-dark);box-shadow:0 4px 12px rgba(26,86,219,0.4)}
+.btn-add svg{width:13px;height:13px;stroke:#fff;stroke-width:2.5}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:22px 24px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.content::-webkit-scrollbar{width:5px}
+.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+
+/* ── PAGE SECTIONS ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);transition:transform 0.2s,box-shadow 0.2s}
+.stat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.stat-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-ic svg{width:18px;height:18px;stroke-width:1.8}
+.stat-trend{font-size:11px;font-weight:600;display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:20px}
+.trend-up{color:var(--green);background:var(--green-50)}
+.trend-warn{color:var(--amber);background:var(--amber-50)}
+.trend-info{color:var(--blue);background:var(--blue-50)}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--muted);font-weight:500}
+.stat-sub{font-size:11px;color:var(--muted-light);margin-top:3px}
+
+/* ── GRID LAYOUTS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.card-hd{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-title{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text)}
+.card-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.card-action{font-size:12px;color:var(--blue);cursor:pointer;font-weight:600;white-space:nowrap}
+.card-action:hover{color:var(--blue-dark)}
+.card-bd{padding:16px 18px}
+.card-bd-0{padding:0}
+
+/* ── NOTICE BANNERS ── */
+.notice{display:flex;gap:10px;padding:12px 16px;border-radius:var(--r-md);font-size:13px;margin-bottom:16px;align-items:flex-start}
+.notice svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;stroke-width:1.8}
+.notice-amber{background:var(--amber-light);border:1px solid #FDE68A;color:var(--amber)}
+.notice-blue{background:var(--blue-light);border:1px solid #BFDBFE;color:var(--blue)}
+.notice-green{background:var(--green-light);border:1px solid #A7F3D0;color:var(--green)}
+.notice-red{background:var(--red-light);border:1px solid #FCA5A5;color:var(--red)}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--bg-2)}
+.tbl-name{font-weight:600;color:var(--text)}
+.tbl-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ── PILLS ── */
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pill-green{background:var(--green-light);color:var(--green)}
+.pill-amber{background:var(--amber-light);color:var(--amber)}
+.pill-red{background:var(--red-light);color:var(--red)}
+.pill-blue{background:var(--blue-light);color:var(--blue)}
+.pill-purple{background:var(--purple-light);color:var(--purple)}
+.pill-gray{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:var(--r-sm);font-size:11.5px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.15s;white-space:nowrap}
+.btn-accept{background:var(--green-light);color:var(--green)}
+.btn-accept:hover{background:#A7F3D0}
+.btn-decline{background:var(--red-light);color:var(--red)}
+.btn-decline:hover{background:#FCA5A5}
+.btn-view{background:var(--blue-light);color:var(--blue)}
+.btn-view:hover{background:#BFDBFE}
+.btn-edit{background:var(--bg);color:var(--text-2);border:1px solid var(--border)}
+.btn-edit:hover{border-color:var(--blue);color:var(--blue)}
+.btn-warn{background:var(--amber-light);color:var(--amber)}
+.btn-warn:hover{background:#FDE68A}
+.btn-primary-sm{background:var(--blue);color:#fff;padding:7px 16px;border-radius:var(--r-md);font-size:12.5px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-primary-sm:hover{background:var(--blue-dark)}
+.btn-danger-sm{background:var(--red);color:#fff;padding:7px 16px;border-radius:var(--r-md);font-size:12.5px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── ORDER ACCEPTANCE CARD ── */
+.order-accept-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:12px;transition:border-color 0.2s,box-shadow 0.2s}
+.order-accept-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.oac-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.oac-id{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--text)}
+.oac-time{font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:4px}
+.oac-time svg{width:11px;height:11px;stroke:var(--muted-light);stroke-width:1.8}
+.oac-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:var(--bg-2);border-radius:var(--r-md);padding:12px;margin-bottom:14px}
+.oac-item{}
+.oac-label{font-size:10px;color:var(--muted-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.oac-val{font-size:13px;font-weight:600;color:var(--text)}
+.oac-val-green{color:var(--green)}
+.oac-val-red{color:var(--red)}
+.oac-val-blue{color:var(--blue)}
+.oac-actions{display:flex;gap:8px;align-items:center}
+.oac-deadline-warn{font-size:11px;color:var(--red);font-weight:600;margin-left:auto;display:flex;align-items:center;gap:4px}
+.oac-deadline-warn svg{width:12px;height:12px;stroke:var(--red);stroke-width:2}
+
+/* ── ACTIVE ORDER CARD ── */
+.active-order-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:12px;transition:border-color 0.2s}
+.active-order-card:hover{border-color:var(--blue)}
+.aoc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.aoc-left{display:flex;align-items:center;gap:12px}
+.aoc-id{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text)}
+.aoc-product{font-size:12px;color:var(--muted);margin-top:2px}
+.progress-wrap{margin-bottom:14px}
+.progress-label-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.progress-label-row strong{color:var(--text);font-weight:600}
+.progress-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),#60A5FA);transition:width 0.5s ease}
+.aoc-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--bg-2);border-radius:var(--r-md);padding:10px;margin-bottom:12px}
+.aoc-meta-item .label{font-size:10px;color:var(--muted-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.aoc-meta-item .val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px}
+.aoc-actions{display:flex;gap:8px;align-items:center}
+.status-select{padding:5px 10px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none;cursor:pointer}
+.status-select:focus{border-color:var(--blue)}
+
+/* ── PRODUCT LIST ── */
+.product-item{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--border);transition:background 0.15s}
+.product-item:last-child{border-bottom:none}
+.product-item:hover{background:var(--bg-2)}
+.pi-left{display:flex;align-items:center;gap:12px}
+.pi-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.pi-name{font-weight:600;font-size:13.5px;color:var(--text)}
+.pi-meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:8px}
+.pi-meta span{display:flex;align-items:center;gap:3px}
+.pi-right{display:flex;align-items:center;gap:14px}
+.pi-stat{text-align:right}
+.pi-stat-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.pi-stat-label{font-size:10px;color:var(--muted);margin-top:1px}
+
+/* ── EARNINGS ── */
+.earnings-hero{background:linear-gradient(135deg,#0C1526 0%,#0F2557 50%,#1A56DB 100%);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.earnings-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.earnings-hero::after{content:'';position:absolute;left:40%;bottom:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.03)}
+.eh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+.eh-item{padding:0 20px;border-right:1px solid rgba(255,255,255,0.1)}
+.eh-item:first-child{padding-left:0}
+.eh-item:last-child{border-right:none}
+.eh-label{font-size:11px;color:rgba(255,255,255,0.45);font-weight:600;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px}
+.eh-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff}
+.eh-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px}
+
+/* ── PAYMENT ROW ── */
+.pay-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.pay-row:last-child{border-bottom:none}
+.pay-left{display:flex;flex-direction:column;gap:2px}
+.pay-id{font-weight:600;color:var(--text)}
+.pay-meta{font-size:11px;color:var(--muted)}
+.pay-amount{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+
+/* ── INVENTORY TABLE ── */
+.inv-status-bar{display:flex;align-items:center;gap:6px}
+.inv-bar-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.inv-bar-fill{height:100%;border-radius:3px}
+.inv-bar-fill.high{background:var(--green)}
+.inv-bar-fill.med{background:#F59E0B}
+.inv-bar-fill.low{background:var(--red)}
+
+/* ── ANALYTICS ── */
+.analytics-hero{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.ah-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;box-shadow:var(--shadow-sm)}
+.ah-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text)}
+.ah-label{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* ── FORM ── */
+.form-section{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.form-section-hd{padding:14px 20px;background:var(--bg-2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.form-section-num{width:26px;height:26px;border-radius:7px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--blue);flex-shrink:0}
+.form-section-title{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text)}
+.form-section-bd{padding:20px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+.fg-label{font-size:11.5px;font-weight:600;color:var(--text-2);display:flex;align-items:center;gap:5px}
+.fg-req{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block}
+.fg-hint{font-size:11px;color:var(--muted);margin-top:3px}
+input[type=text],input[type=number],input[type=email],input[type=url],input[type=date],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;color:var(--text);background:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,0.08)}
+input::placeholder,textarea::placeholder{color:#CBD5E1}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-actions{display:flex;gap:10px;padding:16px 20px;border-top:1px solid var(--border);background:var(--bg-2);align-items:center}
+.btn-save-draft{background:transparent;border:1.5px solid var(--border);color:var(--text-2);padding:9px 18px;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-save-draft:hover{border-color:var(--blue);color:var(--blue)}
+.btn-submit-review{background:var(--blue);color:#fff;padding:9px 22px;border-radius:var(--r-md);font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:7px;box-shadow:0 2px 6px rgba(26,86,219,0.3);transition:all 0.15s}
+.btn-submit-review:hover{background:var(--blue-dark)}
+.btn-submit-review svg{width:13px;height:13px;stroke:#fff;stroke-width:2.5}
+
+/* ── IMAGE UPLOAD ── */
+.img-upload-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.img-slot{aspect-ratio:1;border:2px dashed var(--border);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;background:var(--bg-2);position:relative;overflow:hidden}
+.img-slot:hover{border-color:var(--blue);background:var(--blue-light)}
+.img-slot.filled{border-style:solid;border-color:var(--green);background:var(--green-light)}
+.img-slot svg{width:20px;height:20px;margin-bottom:5px}
+.img-slot-lbl{font-size:10px;color:var(--muted);font-weight:500;text-align:center;line-height:1.3}
+.img-slot.filled .img-slot-lbl{color:var(--green);font-weight:600}
+.img-main-tag{position:absolute;top:6px;left:6px;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;font-size:9px;font-weight:700;text-transform:uppercase}
+
+/* ── PRICING TIER ── */
+.pricing-tier-box{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:10px;position:relative}
+.ptb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ptb-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.5px;display:flex;align-items:center;gap:6px}
+.ptb-best{background:var(--green-light);color:var(--green);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700}
+.ptb-remove{background:none;border:none;cursor:pointer;color:var(--muted-light);font-size:18px;line-height:1;padding:0;transition:color 0.15s}
+.ptb-remove:hover{color:var(--red)}
+.ptb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.add-tier-btn{width:100%;padding:10px;border:1.5px dashed var(--border);border-radius:var(--r-md);background:transparent;font-size:12.5px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-tier-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── SIDEBAR CHECKLIST ── */
+.checklist-sidebar{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.cl-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.cl-item{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--border)}
+.cl-item:last-child{border-bottom:none}
+.cl-dot{width:18px;height:18px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cl-dot.done{background:var(--green-light)}
+.cl-dot.done svg{width:10px;height:10px;stroke:var(--green);stroke-width:2.5}
+.cl-dot.pend{background:var(--bg);border:1.5px solid var(--border)}
+.cl-text{font-size:12.5px}
+.cl-text.done{color:var(--text);font-weight:500}
+.cl-text.pend{color:var(--muted)}
+
+/* ── STATUS CARD ── */
+.status-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.sc-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sc-step{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px}
+.sc-step-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sc-step.current .sc-step-dot{background:var(--blue)}
+.sc-step.done .sc-step-dot{background:var(--green)}
+.sc-step.pend .sc-step-dot{background:var(--border)}
+.sc-step.current span{color:var(--blue);font-weight:600}
+.sc-step.done span{color:var(--muted)}
+.sc-step.pend span{color:var(--muted-light)}
+
+/* ── ACTIVITY FEED ── */
+.activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.activity-body{flex:1}
+.activity-text{font-size:12.5px;color:var(--text);line-height:1.5}
+.activity-time{font-size:11px;color:var(--muted-light);margin-top:2px}
+
+/* ── PROFILE ── */
+.profile-header{background:linear-gradient(135deg,#0C1526,#1A56DB);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
+.profile-header::after{content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.ph-avatar{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#fff;flex-shrink:0}
+.ph-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:4px}
+.ph-sub{font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px}
+.ph-badges{display:flex;gap:6px;margin-top:10px}
+.ph-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600}
+.ph-badge-gold{background:rgba(251,191,36,0.2);color:#FCD34D;border:1px solid rgba(252,211,77,0.25)}
+.ph-badge-verified{background:rgba(11,123,78,0.25);color:#86EFAC;border:1px solid rgba(134,239,172,0.25)}
+.ph-badge-msme{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15)}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--muted);font-weight:500}
+.info-val{font-weight:600;color:var(--text)}
+.verify-item{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.verify-item:last-child{border-bottom:none}
+.verify-check{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-weight:600;font-size:12px}
+.verify-check svg{width:13px;height:13px;stroke:var(--green);stroke-width:2.5}
+
+/* ── SUPPORT ── */
+.query-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:10px}
+.qc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.qc-id{font-weight:700;font-size:13px;color:var(--text)}
+.qc-subject{font-size:13px;color:var(--text-2);margin-bottom:4px}
+.qc-meta{font-size:11px;color:var(--muted);display:flex;gap:12px}
+
+/* ── TAGS ── */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--white);min-height:42px;cursor:text;transition:border-color 0.15s}
+.tags-wrap:focus-within{border-color:var(--blue)}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue-light);color:var(--blue);border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600}
+.tag button{background:none;border:none;cursor:pointer;color:var(--blue);font-size:14px;padding:0;line-height:1;opacity:0.7}
+.tag button:hover{opacity:1}
+.tag-input{border:none;outline:none;font-size:13px;font-family:'DM Sans',sans-serif;min-width:100px;color:var(--text);background:transparent}
+
+/* ── MISC ── */
+.section-divider{display:flex;align-items:center;gap:10px;margin:18px 0 14px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.mini-stats-row{display:flex;gap:12px;margin-bottom:16px}
+.ms{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 16px;flex:1;box-shadow:var(--shadow-sm)}
+.ms-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.ms-label{font-size:11px;color:var(--muted);margin-top:2px}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.filter-sel{padding:7px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:12.5px;color:var(--text);background:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s}
+.filter-sel:focus{border-color:var(--blue)}
+.filter-search{display:flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:7px 12px;flex:1;transition:border-color 0.15s}
+.filter-search:focus-within{border-color:var(--blue)}
+.filter-search svg{width:13px;height:13px;stroke:var(--muted-light);flex-shrink:0;stroke-width:1.8}
+.filter-search input{border:none;outline:none;font-size:12.5px;font-family:'DM Sans',sans-serif;color:var(--text);width:100%;background:transparent}
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-state svg{width:40px;height:40px;stroke:var(--border);stroke-width:1.5;margin-bottom:12px}
+.empty-state p{font-size:13px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ════════════ SIDEBAR ════════════ -->
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo ff">SBC</div>
+    <div class="sb-tag">SELLER PANEL</div>
+  </div>
+
+  <div class="sb-profile">
+    <div class="sb-profile-row">
+      <div class="sb-avatar">HS</div>
+      <div>
+        <div class="sb-name">Hanu Sports</div>
+        <div class="sb-sub">SBC-MFR-001 · Meerut, UP</div>
+      </div>
+    </div>
+    <div class="sb-badges">
+      <div class="sb-badge sb-badge-gold">⭐ SBC Gold</div>
+      <div class="sb-badge sb-badge-msme">MSME</div>
+    </div>
+  </div>
+
+  <div class="sb-section">Overview</div>
+  <div class="sb-item active" onclick="nav('dashboard',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </div>
+
+  <div class="sb-section">Orders</div>
+  <div class="sb-item" onclick="nav('new-orders',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+    New Orders
+    <span class="sb-badge-count">2</span>
+  </div>
+  <div class="sb-item" onclick="nav('active-orders',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Active Orders
+    <span class="sb-badge-count blue">3</span>
+  </div>
+  <div class="sb-item" onclick="nav('completed-orders',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    Completed Orders
+  </div>
+
+  <div class="sb-section">Catalogue</div>
+  <div class="sb-item" onclick="nav('my-products',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+    My Products
+    <span class="sb-badge-count amber">1</span>
+  </div>
+  <div class="sb-item" onclick="nav('add-product',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    Add New Product
+  </div>
+  <div class="sb-item" onclick="nav('inventory',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+    Inventory & Production
+  </div>
+
+  <div class="sb-section">Finance</div>
+  <div class="sb-item" onclick="nav('earnings',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+    Earnings & Payments
+  </div>
+  <div class="sb-item" onclick="nav('analytics',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Analytics & Reports
+  </div>
+
+  <div class="sb-section">Account</div>
+  <div class="sb-item" onclick="nav('support',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Help & Support
+    <span class="sb-badge-count amber">1</span>
+  </div>
+  <div class="sb-item" onclick="nav('profile',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+    My Profile
+  </div>
+  <div class="sb-item" onclick="nav('settings',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 19.07l-1.41-1.41"/></svg>
+    Account Settings
+  </div>
+
+  <div class="sb-footer">
+    <div class="sb-footer-row">
+      <div class="sb-footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</div>
+      <div class="sb-footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Help</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ MAIN ════════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title ff" id="page-title">Dashboard</div>
+      <div class="topbar-breadcrumb" id="page-breadcrumb">
+        <span>Hanu Sports</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <span>Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn" title="Messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <button class="btn-add" onclick="nav('add-product', document.querySelector('[onclick*=add-product]'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Product
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+  <!-- ══════ PAGE: DASHBOARD ══════ -->
+  <div id="pg-dashboard" class="page active">
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <div class="stat-ic" style="background:var(--blue-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></div>
+          <div class="stat-trend trend-up">↑ 3 this month</div>
+        </div>
+        <div class="stat-val ff">12</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-sub">2 require your action</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <div class="stat-ic" style="background:var(--amber-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="stat-trend trend-warn">⚡ Action needed</div>
+        </div>
+        <div class="stat-val ff">2</div>
+        <div class="stat-label">Pending Acceptance</div>
+        <div class="stat-sub">Reply within 24 hours</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <div class="stat-ic" style="background:var(--green-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div>
+          <div class="stat-trend trend-up">↑ ₹47K this month</div>
+        </div>
+        <div class="stat-val ff">₹2.1L</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-sub">After SBC commission</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <div class="stat-ic" style="background:var(--purple-light)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+          <div class="stat-trend trend-info">1 under review</div>
+        </div>
+        <div class="stat-val ff">3</div>
+        <div class="stat-label">Live Products</div>
+        <div class="stat-sub">1 pending SBC approval</div>
+      </div>
+    </div>
+
+    <div class="notice notice-amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div><strong>2 new orders are waiting for your acceptance.</strong> Please accept or decline within 24 hours. Unresponded orders are automatically escalated to SBC Admin. <span style="cursor:pointer;text-decoration:underline;font-weight:600" onclick="nav('new-orders', document.querySelector('[onclick*=new-orders]'))">Review now →</span></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-hd"><div><div class="card-title">New Orders — Awaiting Acceptance</div><div class="card-sub">Must respond within 24 hours</div></div><span class="card-action" onclick="nav('new-orders', document.querySelector('[onclick*=new-orders]'))">View all →</span></div>
+        <div class="card-bd" style="padding:14px">
+          <div class="order-accept-card">
+            <div class="oac-top">
+              <div><div class="oac-id">#SBC-0019</div><div class="oac-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Received today, 9:30 AM</div></div>
+              <span class="pill pill-amber">New</span>
+            </div>
+            <div class="oac-grid">
+              <div class="oac-item"><div class="oac-label">Product</div><div class="oac-val">EW Bat G1</div></div>
+              <div class="oac-item"><div class="oac-label">Quantity</div><div class="oac-val oac-val-blue">50 units</div></div>
+              <div class="oac-item"><div class="oac-label">Customisation</div><div class="oac-val">Custom Logo</div></div>
+              <div class="oac-item"><div class="oac-label">Your Earnings</div><div class="oac-val oac-val-green">₹47,250</div></div>
+              <div class="oac-item"><div class="oac-label">Deadline</div><div class="oac-val oac-val-red">Apr 22</div></div>
+            </div>
+            <div class="oac-actions">
+              <button class="btn btn-accept"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Accept Order</button>
+              <button class="btn btn-decline"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Decline</button>
+              <button class="btn btn-view">View Details</button>
+            </div>
+          </div>
+          <div class="order-accept-card">
+            <div class="oac-top">
+              <div><div class="oac-id">#SBC-0020</div><div class="oac-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Received today, 11:00 AM</div></div>
+              <span class="pill pill-amber">New</span>
+            </div>
+            <div class="oac-grid">
+              <div class="oac-item"><div class="oac-label">Product</div><div class="oac-val">Cricket Ball</div></div>
+              <div class="oac-item"><div class="oac-label">Quantity</div><div class="oac-val oac-val-blue">300 units</div></div>
+              <div class="oac-item"><div class="oac-label">Customisation</div><div class="oac-val">None</div></div>
+              <div class="oac-item"><div class="oac-label">Your Earnings</div><div class="oac-val oac-val-green">₹85,500</div></div>
+              <div class="oac-item"><div class="oac-label">Deadline</div><div class="oac-val oac-val-red">Apr 18</div></div>
+            </div>
+            <div class="oac-actions">
+              <button class="btn btn-accept"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Accept Order</button>
+              <button class="btn btn-decline"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Decline</button>
+              <button class="btn btn-view">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Active Orders — Production Status</div><span class="card-action" onclick="nav('active-orders', document.querySelector('[onclick*=active-orders]'))">View all →</span></div>
+          <div class="card-bd" style="padding:12px">
+            <div class="active-order-card">
+              <div class="aoc-top">
+                <div class="aoc-left">
+                  <div><div class="aoc-id">#SBC-0018</div><div class="aoc-product">EW Cricket Bat G1 · 50 units</div></div>
+                </div>
+                <span class="pill pill-blue">In Production</span>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-label-row"><span>Production progress</span><strong>60% complete</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+              </div>
+              <div class="aoc-actions">
+                <select class="status-select"><option>In Production</option><option>Ready for Quality Check</option><option>Dispatched to SBC</option></select>
+                <button class="btn btn-accept" style="font-size:11px">Update Status</button>
+                <span style="margin-left:auto;font-size:11px;color:var(--red);font-weight:600">Due Apr 16 · 6 days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Recent Activity</div></div>
+          <div class="card-bd">
+            <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div class="activity-body"><div class="activity-text">Order <strong>#SBC-0016</strong> payment of ₹95,040 released to your account</div><div class="activity-time">Yesterday, 4:30 PM</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--blue)"></div><div class="activity-body"><div class="activity-text"><strong>SBC Admin</strong> approved your Cricket Batting Gloves listing</div><div class="activity-time">2 days ago</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--amber)"></div><div class="activity-body"><div class="activity-text">Order <strong>#SBC-0017</strong> accepted — production started</div><div class="activity-time">3 days ago</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div class="card-title">My Products — Quick Overview</div><span class="card-action" onclick="nav('my-products', document.querySelector('[onclick*=my-products]'))">Manage products →</span></div>
+      <div class="card-bd-0">
+        <div class="product-item">
+          <div class="pi-left"><div class="pi-icon" style="background:var(--blue-light)">🏏</div><div><div class="pi-name">English Willow Cricket Bat — Grade 1</div><div class="pi-meta"><span>SBC-CR-BAT-001</span><span>·</span><span>Cricket · Bat</span><span>·</span><span>MOQ: 13 units</span></div></div></div>
+          <div class="pi-right"><div class="pi-stat"><div class="pi-stat-val">8</div><div class="pi-stat-label">Orders</div></div><div class="pi-stat"><div class="pi-stat-val">₹1,200</div><div class="pi-stat-label">Unit Price</div></div><span class="pill pill-green">Live</span><button class="btn btn-edit">Edit</button></div>
+        </div>
+        <div class="product-item">
+          <div class="pi-left"><div class="pi-icon" style="background:#EDE9FE">🏏</div><div><div class="pi-name">Leather Cricket Ball — Red, Match Grade</div><div class="pi-meta"><span>SBC-CR-BALL-001</span><span>·</span><span>Cricket · Ball</span><span>·</span><span>MOQ: 12 units</span></div></div></div>
+          <div class="pi-right"><div class="pi-stat"><div class="pi-stat-val">3</div><div class="pi-stat-label">Orders</div></div><div class="pi-stat"><div class="pi-stat-val">₹320</div><div class="pi-stat-label">Unit Price</div></div><span class="pill pill-green">Live</span><button class="btn btn-edit">Edit</button></div>
+        </div>
+        <div class="product-item">
+          <div class="pi-left"><div class="pi-icon" style="background:#DCFCE7">🧤</div><div><div class="pi-name">Cricket Batting Gloves — Leather Palm</div><div class="pi-meta"><span>Pending SBC ID</span><span>·</span><span>Cricket · Gloves</span><span>·</span><span>MOQ: 10 units</span></div></div></div>
+          <div class="pi-right"><div class="pi-stat"><div class="pi-stat-val">—</div><div class="pi-stat-label">Orders</div></div><div class="pi-stat"><div class="pi-stat-val">₹480</div><div class="pi-stat-label">Unit Price</div></div><span class="pill pill-amber">Under Review</span><button class="btn btn-view">View</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: NEW ORDERS ══════ -->
+  <div id="pg-new-orders" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff" style="color:var(--amber)">2</div><div class="ms-label">Awaiting Response</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">4</div><div class="ms-label">Accepted This Month</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--red)">1</div><div class="ms-label">Declined This Month</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">₹1.32L</div><div class="ms-label">Value of Pending Orders</div></div>
+    </div>
+    <div class="notice notice-amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>You must <strong>accept or decline each order within 24 hours</strong> of receipt. Unresponded orders are escalated to SBC Admin who will mark them as declined on your behalf. Once accepted, production deadline is binding.</div>
+    </div>
+    <div class="order-accept-card">
+      <div class="oac-top">
+        <div><div class="oac-id">#SBC-0019</div><div class="oac-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Received today, 9:30 AM · <strong style="color:var(--red)">23h 12m remaining</strong></div></div>
+        <span class="pill pill-amber">Awaiting Response</span>
+      </div>
+      <div class="oac-grid">
+        <div class="oac-item"><div class="oac-label">Product</div><div class="oac-val">EW Cricket Bat G1</div></div>
+        <div class="oac-item"><div class="oac-label">Quantity</div><div class="oac-val oac-val-blue">50 units</div></div>
+        <div class="oac-item"><div class="oac-label">Customisation</div><div class="oac-val">Custom Logo — Printing</div></div>
+        <div class="oac-item"><div class="oac-label">Your Earnings</div><div class="oac-val oac-val-green">₹47,250</div></div>
+        <div class="oac-item"><div class="oac-label">Production Deadline</div><div class="oac-val oac-val-red">Apr 22, 2026</div></div>
+      </div>
+      <div style="background:var(--blue-50);border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--blue)">
+        <strong>Buyer note:</strong> Please ensure Grade 1 English willow. Custom logo file will be shared on WhatsApp after order acceptance.
+      </div>
+      <div class="oac-actions">
+        <button class="btn btn-accept" style="padding:7px 14px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Accept Order</button>
+        <button class="btn btn-decline" style="padding:7px 14px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Decline Order</button>
+        <button class="btn btn-view" style="padding:7px 14px;font-size:12px">Full Order Details</button>
+      </div>
+    </div>
+    <div class="order-accept-card">
+      <div class="oac-top">
+        <div><div class="oac-id">#SBC-0020</div><div class="oac-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Received today, 11:00 AM · <strong style="color:var(--amber)">21h 42m remaining</strong></div></div>
+        <span class="pill pill-amber">Awaiting Response</span>
+      </div>
+      <div class="oac-grid">
+        <div class="oac-item"><div class="oac-label">Product</div><div class="oac-val">Leather Cricket Ball</div></div>
+        <div class="oac-item"><div class="oac-label">Quantity</div><div class="oac-val oac-val-blue">300 units</div></div>
+        <div class="oac-item"><div class="oac-label">Customisation</div><div class="oac-val">None — Standard</div></div>
+        <div class="oac-item"><div class="oac-label">Your Earnings</div><div class="oac-val oac-val-green">₹85,500</div></div>
+        <div class="oac-item"><div class="oac-label">Production Deadline</div><div class="oac-val oac-val-red">Apr 18, 2026</div></div>
+      </div>
+      <div class="oac-actions">
+        <button class="btn btn-accept" style="padding:7px 14px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Accept Order</button>
+        <button class="btn btn-decline" style="padding:7px 14px;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Decline Order</button>
+        <button class="btn btn-view" style="padding:7px 14px;font-size:12px">Full Order Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: ACTIVE ORDERS ══════ -->
+  <div id="pg-active-orders" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">3</div><div class="ms-label">Active Orders</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--red)">1</div><div class="ms-label">Due Within 7 Days</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">₹1.65L</div><div class="ms-label">Total Active Value</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">92%</div><div class="ms-label">On-time Rate (All Time)</div></div>
+    </div>
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Update your production status regularly so SBC Admin can coordinate quality check and dispatch. Once you mark "Ready for Quality Check", SBC will arrange pickup from your factory.</div>
+    </div>
+    <div class="active-order-card">
+      <div class="aoc-top">
+        <div class="aoc-left">
+          <div><div class="aoc-id">#SBC-0018</div><div class="aoc-product">English Willow Cricket Bat G1 · 50 units · Custom Logo</div></div>
+        </div>
+        <span class="pill pill-blue">In Production</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label-row"><span>Production progress</span><strong>60% — approx. 30 units completed</strong></div>
+        <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+      </div>
+      <div class="aoc-meta">
+        <div class="aoc-meta-item"><div class="label">Accepted On</div><div class="val">Apr 6, 2026</div></div>
+        <div class="aoc-meta-item"><div class="label">Deadline</div><div class="val" style="color:var(--red)">Apr 16 (6 days)</div></div>
+        <div class="aoc-meta-item"><div class="label">Your Earnings</div><div class="val" style="color:var(--green)">₹47,250</div></div>
+        <div class="aoc-meta-item"><div class="label">Staff Assigned</div><div class="val">6 craftsmen</div></div>
+      </div>
+      <div class="aoc-actions">
+        <select class="status-select">
+          <option selected>In Production</option>
+          <option>Ready for Quality Check</option>
+          <option>Dispatched to SBC Warehouse</option>
+        </select>
+        <button class="btn btn-accept">Update Status</button>
+        <button class="btn btn-view">Full Details</button>
+        <button class="btn btn-warn">Report Issue to SBC</button>
+      </div>
+    </div>
+    <div class="active-order-card">
+      <div class="aoc-top">
+        <div class="aoc-left"><div><div class="aoc-id">#SBC-0017</div><div class="aoc-product">Cricket Batting Gloves — Leather Palm · 50 units</div></div></div>
+        <span class="pill pill-amber">In Production</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label-row"><span>Production progress</span><strong>25% — approx. 12 units completed</strong></div>
+        <div class="progress-track"><div class="progress-fill" style="width:25%;background:linear-gradient(90deg,var(--amber),#FCD34D)"></div></div>
+      </div>
+      <div class="aoc-meta">
+        <div class="aoc-meta-item"><div class="label">Accepted On</div><div class="val">Apr 4, 2026</div></div>
+        <div class="aoc-meta-item"><div class="label">Deadline</div><div class="val">Apr 20 (10 days)</div></div>
+        <div class="aoc-meta-item"><div class="label">Your Earnings</div><div class="val" style="color:var(--green)">₹18,000</div></div>
+        <div class="aoc-meta-item"><div class="label">Staff Assigned</div><div class="val">3 craftsmen</div></div>
+      </div>
+      <div class="aoc-actions">
+        <select class="status-select">
+          <option selected>In Production</option>
+          <option>Ready for Quality Check</option>
+          <option>Dispatched to SBC Warehouse</option>
+        </select>
+        <button class="btn btn-accept">Update Status</button>
+        <button class="btn btn-view">Full Details</button>
+        <button class="btn btn-warn">Report Issue to SBC</button>
+      </div>
+    </div>
+    <div class="active-order-card">
+      <div class="aoc-top">
+        <div class="aoc-left"><div><div class="aoc-id">#SBC-0015</div><div class="aoc-product">Leather Cricket Ball · 100 units · Standard</div></div></div>
+        <span class="pill pill-purple">Ready for QC</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label-row"><span>Production progress</span><strong>100% — Ready, awaiting SBC quality check pickup</strong></div>
+        <div class="progress-track"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,var(--green),#34D399)"></div></div>
+      </div>
+      <div class="aoc-meta">
+        <div class="aoc-meta-item"><div class="label">Completed On</div><div class="val">Apr 10, 2026</div></div>
+        <div class="aoc-meta-item"><div class="label">SBC Pickup</div><div class="val" style="color:var(--green)">Scheduled Apr 13</div></div>
+        <div class="aoc-meta-item"><div class="label">Your Earnings</div><div class="val" style="color:var(--green)">₹28,500</div></div>
+        <div class="aoc-meta-item"><div class="label">Status</div><div class="val" style="color:var(--purple)">Awaiting SBC Pickup</div></div>
+      </div>
+      <div class="aoc-actions">
+        <button class="btn btn-view">Full Details</button>
+        <div style="margin-left:auto;font-size:12px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/></svg>SBC pickup scheduled for Apr 13</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: COMPLETED ORDERS ══════ -->
+  <div id="pg-completed-orders" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">9</div><div class="ms-label">Completed</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">₹1.87L</div><div class="ms-label">Total Earned</div></div>
+      <div class="ms"><div class="ms-val ff">4.3 ⭐</div><div class="ms-label">Average Rating</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--blue)">92%</div><div class="ms-label">On-time Delivery</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">All Completed Orders</div>
+        <div style="display:flex;gap:8px">
+          <select class="filter-sel" style="padding:5px 10px;font-size:12px"><option>All Products</option><option>EW Bat G1</option><option>Cricket Ball</option></select>
+        </div>
+      </div>
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Buyer</th><th>Delivered On</th><th>Your Earnings</th><th>Buyer Rating</th><th>Buyer Review</th><th>Invoice</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tbl-name">#SBC-0016</span></td><td>Leather Cricket Ball</td><td>300</td><td>Sports Corner</td><td>Apr 3, 2026</td><td style="color:var(--green);font-weight:700">₹85,500</td><td>⭐ 4.5</td><td style="font-size:11px;color:var(--muted);max-width:160px">Great quality, on time delivery</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0014</span></td><td>EW Cricket Bat G1</td><td>30</td><td>Rajesh Traders</td><td>Mar 28, 2026</td><td style="color:var(--green);font-weight:700">₹28,350</td><td>⭐ 4.2</td><td style="font-size:11px;color:var(--muted);max-width:160px">Good product, slight delay</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0011</span></td><td>Cricket Ball</td><td>100</td><td>Anand Sports</td><td>Mar 10, 2026</td><td style="color:var(--green);font-weight:700">₹28,500</td><td>⭐ 5.0</td><td style="font-size:11px;color:var(--muted);max-width:160px">Perfect. Will order again!</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0009</span></td><td>EW Cricket Bat G1</td><td>20</td><td>Mehta Sports</td><td>Feb 22, 2026</td><td style="color:var(--green);font-weight:700">₹18,900</td><td>⭐ 4.0</td><td style="font-size:11px;color:var(--muted);max-width:160px">Quality was as expected</td><td><button class="btn btn-view">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: MY PRODUCTS ══════ -->
+  <div id="pg-my-products" class="page">
+    <div class="mini-stats-row">
+      <div class="ms"><div class="ms-val ff">3</div><div class="ms-label">Total Products</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--green)">2</div><div class="ms-label">Live</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--amber)">1</div><div class="ms-label">Under Review</div></div>
+      <div class="ms"><div class="ms-val ff" style="color:var(--red)">0</div><div class="ms-label">Rejected</div></div>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-sel"><option>All Status</option><option>Live</option><option>Under Review</option><option>Rejected</option><option>Draft</option></select>
+      <select class="filter-sel"><option>All Categories</option><option>Cricket</option><option>Football</option><option>Badminton</option></select>
+      <div class="filter-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search your products..."></div>
+      <button class="btn-primary-sm" onclick="nav('add-product', document.querySelector('[onclick*=add-product]'))">+ Add New Product</button>
+    </div>
+    <div class="card">
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Product</th><th>Category</th><th>Your Price / Unit</th><th>Buyer Price</th><th>Commission</th><th>MOQ</th><th>Orders</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="tbl-name">English Willow Cricket Bat G1</div><div class="tbl-sub">SBC-CR-BAT-001 · Full Size · Grade 1</div></td>
+              <td>Cricket — Bat</td>
+              <td>₹1,200</td>
+              <td style="color:var(--blue);font-weight:600">₹1,320</td>
+              <td><span style="background:var(--amber-light);color:var(--amber);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700">10%</span></td>
+              <td>13 units</td>
+              <td>8 orders</td>
+              <td><span class="pill pill-green">Live</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-view">View</button><button class="btn btn-edit">Edit</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="tbl-name">Leather Cricket Ball — Red</div><div class="tbl-sub">SBC-CR-BALL-001 · Match Grade · 156g</div></td>
+              <td>Cricket — Ball</td>
+              <td>₹320</td>
+              <td style="color:var(--blue);font-weight:600">₹352</td>
+              <td><span style="background:var(--amber-light);color:var(--amber);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700">10%</span></td>
+              <td>12 units</td>
+              <td>3 orders</td>
+              <td><span class="pill pill-green">Live</span></td>
+              <td><div style="display:flex;gap:4px"><button class="btn btn-view">View</button><button class="btn btn-edit">Edit</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="tbl-name">Cricket Batting Gloves — Leather Palm</div><div class="tbl-sub">Pending SBC ID · Adult · Custom Logo Available</div></td>
+              <td>Cricket — Gloves</td>
+              <td>₹480</td>
+              <td style="color:var(--muted)">—</td>
+              <td><span style="background:var(--bg);color:var(--muted);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;border:1px solid var(--border)">Not Set</span></td>
+              <td>10 units</td>
+              <td>—</td>
+              <td><span class="pill pill-amber">Under Review</span></td>
+              <td><button class="btn btn-view">View Status</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: ADD PRODUCT ══════ -->
+  <div id="pg-add-product" class="page">
+    <div class="grid-2-1" style="align-items:start">
+      <div>
+        <div class="notice notice-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>Fill all required fields carefully. Your listing will go to <strong>SBC Admin for review</strong> before going live. Enter your manufacturing price only — SBC Admin adds the commission during review. The exact commission % will be shown on your product page.</div>
+        </div>
+
+        <!-- S1 BASICS -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num">1</div><div class="form-section-title">Product Basics</div></div>
+          <div class="form-section-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Sports Category <span class="fg-req"></span></div><select id="add-cat" onchange="updateAddSubcat()"><option value="">— Select category —</option><option>Cricket</option><option>Football</option><option>Badminton</option><option>Tennis</option><option>Hockey</option><option>Basketball</option><option>Skating</option><option>Volleyball</option><option>Table Tennis</option><option>Boxing</option><option>Athletics</option><option>Swimming</option><option>Kabaddi</option><option>Other</option></select></div>
+              <div class="fg"><div class="fg-label">Sub-Category <span class="fg-req"></span></div><select id="add-subcat"><option value="">— Select sports category first —</option></select><div class="fg-hint">Updates based on sports category</div></div>
+            </div>
+            <div class="fg"><div class="fg-label">Product Name <span class="fg-req"></span></div><input type="text" placeholder='e.g. "English Willow Cricket Bat — Grade 1, Full Size"'><div class="fg-hint">Be specific — include material, type, grade and size</div></div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Product Type / Variant <span class="fg-req"></span></div><input type="text" placeholder='e.g. "English Willow", "PU Hand-Stitched"'></div>
+              <div class="fg"><div class="fg-label">Brand Name <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional)</span></div><input type="text" placeholder="Your brand name — leave blank if none"></div>
+            </div>
+            <div class="fg"><div class="fg-label">Product Description <span class="fg-req"></span></div><textarea placeholder="3–5 sentences. Include: material, construction, key features, ideal use case. Minimum 50 words."></textarea></div>
+            <div class="fg">
+              <div class="fg-label">Product Tags <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional)</span></div>
+              <div class="tags-wrap" id="add-tags-wrap">
+                <input class="tag-input" id="add-tag-input" placeholder="Type a tag and press Enter..." onkeydown="addProductTag(event)">
+              </div>
+              <div class="fg-hint">Press Enter after each tag. e.g. lightweight, grade-1, match-quality</div>
+            </div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">SKU / Product Code <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional)</span></div><input type="text" placeholder="Your internal code — SBC assigns its own ID"></div>
+              <div class="fg"><div class="fg-label">Availability Status <span class="fg-req"></span></div><select><option>Active — Ready to List</option><option>Seasonal — Available Certain Months</option><option>Made to Order Only</option></select></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2 SPECS -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:var(--green-light);color:var(--green)">2</div><div class="form-section-title">Specifications</div></div>
+          <div class="form-section-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Primary Material <span class="fg-req"></span></div><input type="text" placeholder='e.g. "English Willow", "PU Leather", "Graphite Carbon"'></div>
+              <div class="fg"><div class="fg-label">Secondary Material <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional)</span></div><input type="text" placeholder='e.g. "Cane Handle", "Rubber Grip"'></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Size <span class="fg-req"></span></div><input type="text" placeholder='e.g. "Full Size", "Size 5"'></div>
+              <div class="fg"><div class="fg-label">Weight <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional)</span></div><input type="text" placeholder='e.g. "1100g–1200g"'></div>
+              <div class="fg"><div class="fg-label">Age Group</div><select><option value="">Select</option><option>Junior (Under 14)</option><option>Youth (14–17)</option><option>Adult</option><option>All Ages</option></select></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Grade / Quality</div><select><option value="">Select</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Match</option><option>Training</option><option>Professional</option></select></div>
+              <div class="fg"><div class="fg-label">Finish / Surface</div><select><option value="">Select</option><option>Polished</option><option>Matte</option><option>Raw</option><option>Glossy</option><option>Fiber Coated</option></select></div>
+              <div class="fg"><div class="fg-label">Ideal For</div><select><option value="">Select</option><option>Beginner</option><option>Intermediate</option><option>Professional</option><option>Training</option><option>Match Play</option><option>All Levels</option></select></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Colour Options</div><input type="text" placeholder='e.g. "Red, White, Yellow" or "Natural Wood"'></div>
+              <div class="fg"><div class="fg-label">Certifications</div><input type="text" placeholder='e.g. "BIS Certified", "ISI Mark" — leave blank if none'></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Packed Dimensions</div><input type="text" placeholder='e.g. "90×12×6 cm"'></div>
+              <div class="fg"><div class="fg-label">Packed Weight</div><input type="text" placeholder='e.g. "1.3 kg"'></div>
+              <div class="fg"><div class="fg-label">Units per Carton</div><input type="number" placeholder="e.g. 12"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S3 PRICING -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:var(--amber-light);color:var(--amber)">3</div><div class="form-section-title">Pricing, MOQ & Lead Time</div></div>
+          <div class="form-section-bd">
+            <div class="notice notice-amber" style="margin-bottom:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <div>Enter your <strong>manufacturing price only</strong>. SBC Admin will add the platform commission (8–15%) during review. The final buyer-facing price will include the commission and show a note with the exact % added.</div>
+            </div>
+
+            <div class="pricing-tier-box">
+              <div class="ptb-header"><div class="ptb-title">Tier 1 — Base Price</div></div>
+              <div class="ptb-grid">
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Min Qty <span class="fg-req"></span></div><input type="number" placeholder="e.g. 13"></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Max Qty <span class="fg-req"></span></div><input type="number" placeholder="e.g. 49"></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Price per Unit (₹) <span class="fg-req"></span></div><input type="number" placeholder="e.g. 1200"></div>
+              </div>
+            </div>
+            <div class="pricing-tier-box">
+              <div class="ptb-header"><div class="ptb-title">Tier 2 — Bulk Price <span class="ptb-best">Best Value</span></div><button class="ptb-remove">×</button></div>
+              <div class="ptb-grid">
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Min Qty</div><input type="number" placeholder="e.g. 50"></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Max Qty</div><input type="number" placeholder="e.g. 199"></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Price per Unit (₹)</div><input type="number" placeholder="e.g. 1050"></div>
+              </div>
+            </div>
+            <div class="pricing-tier-box">
+              <div class="ptb-header"><div class="ptb-title">Tier 3 — Large Order</div><button class="ptb-remove">×</button></div>
+              <div class="ptb-grid">
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Min Qty</div><input type="number" placeholder="e.g. 200"></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Max Qty</div><input type="text" placeholder='Leave blank for "No limit"'></div>
+                <div class="fg" style="margin-bottom:0"><div class="fg-label">Price per Unit (₹)</div><input type="number" placeholder="e.g. 950"></div>
+              </div>
+            </div>
+            <button class="add-tier-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Another Pricing Tier
+            </button>
+
+            <div style="height:14px"></div>
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Minimum Order Qty (MOQ) <span class="fg-req"></span></div><input type="number" placeholder="e.g. 13"><div class="fg-hint">Minimum units a buyer must order</div></div>
+              <div class="fg"><div class="fg-label">Advance Payment % <span class="fg-req"></span></div><select><option>0%</option><option>20%</option><option>30%</option><option selected>40%</option><option>50%</option><option>100%</option></select><div class="fg-hint">% of order value before production</div></div>
+              <div class="fg"><div class="fg-label">Production Lead Time (days) <span class="fg-req"></span></div><input type="number" placeholder="e.g. 12"><div class="fg-hint">Days from order to ready-for-dispatch</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S4 CUSTOMISATION -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:var(--purple-light);color:var(--purple)">4</div><div class="form-section-title">Customisation & Samples</div></div>
+          <div class="form-section-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Custom Logo / Branding <span class="fg-req"></span></div><select><option>Not Available</option><option selected>Yes — Printing</option><option>Yes — Embossing</option><option>Yes — Embroidery</option><option>On Request</option></select></div>
+              <div class="fg"><div class="fg-label">Min Qty for Customisation</div><input type="number" placeholder="e.g. 50 units min for logo work"></div>
+            </div>
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Custom Sizing <span class="fg-req"></span></div><select><option selected>Available</option><option>Not Available</option><option>On Request</option></select></div>
+              <div class="fg"><div class="fg-label">Custom Colour <span class="fg-req"></span></div><select><option selected>Available</option><option>Not Available</option><option>Limited Options</option></select></div>
+              <div class="fg"><div class="fg-label">Sample Available <span class="fg-req"></span></div><select><option selected>Yes — On Request</option><option>Yes — Free</option><option>Yes — Paid</option><option>Not Available</option></select></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Sample Lead Time (days)</div><input type="number" placeholder="e.g. 5 days"></div>
+              <div class="fg"><div class="fg-label">Sample Cost (₹)</div><input type="number" placeholder="Leave blank if free"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- S5 IMAGES -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:#FCE7F3;color:#9D174D">5</div><div class="form-section-title">Product Images & Media</div></div>
+          <div class="form-section-bd">
+            <div class="notice notice-blue" style="margin-bottom:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <div>Minimum <strong>3 clear photos required</strong>. Use plain white or light background. No stock photos, no watermarks, no screenshots from the internet. SBC will reject listings with poor quality images — this is the most common reason for rejection.</div>
+            </div>
+            <div class="img-upload-grid" style="margin-bottom:14px">
+              <div class="img-slot filled"><div class="img-main-tag">MAIN</div><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><div class="img-slot-lbl">Photo 1 ✓</div></div>
+              <div class="img-slot filled"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><div class="img-slot-lbl">Photo 2 ✓</div></div>
+              <div class="img-slot filled"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><div class="img-slot-lbl">Photo 3 ✓</div></div>
+              <div class="img-slot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div class="img-slot-lbl">Photo 4<br>Packaging</div></div>
+              <div class="img-slot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div class="img-slot-lbl">Photo 5<br>Logo Example</div></div>
+            </div>
+            <div class="fg"><div class="fg-label">Product Video Link <span style="font-size:10px;color:var(--muted);font-weight:400">(Optional but recommended)</span></div><input type="url" placeholder="YouTube or Google Drive link — product demo or manufacturing process"><div class="fg-hint">Products with videos receive significantly more buyer inquiries</div></div>
+          </div>
+        </div>
+
+        <!-- S6 PACKAGING -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:#E0F2FE;color:#0369A1">6</div><div class="form-section-title">Packaging & Logistics</div></div>
+          <div class="form-section-bd">
+            <div class="form-grid-3">
+              <div class="fg"><div class="fg-label">Unit Packaging Type <span class="fg-req"></span></div><select><option selected>Box</option><option>Poly Bag</option><option>Bubble Wrap</option><option>Shrink Wrap</option><option>Bare / No Packaging</option><option>Other</option></select></div>
+              <div class="fg"><div class="fg-label">Units per Master Carton <span class="fg-req"></span></div><input type="number" placeholder="e.g. 12"></div>
+              <div class="fg"><div class="fg-label">Carton Weight (kg)</div><input type="number" placeholder="e.g. 15.5"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Carton Dimensions (cm)</div><input type="text" placeholder='L × W × H, e.g. "60 × 40 × 30"'></div>
+              <div class="fg"><div class="fg-label">Special Handling <span class="fg-req"></span></div><select><option selected>No Special Handling</option><option>Fragile — Handle with Care</option><option>Keep Dry</option><option>Keep Cool</option><option>This Side Up</option><option>Multiple — See Notes</option></select></div>
+            </div>
+            <div class="fg"><div class="fg-label">Shelf Life / Expiry</div><input type="text" placeholder='Only for consumables like shuttlecocks, pressurised balls. Leave blank if N/A.'></div>
+          </div>
+        </div>
+
+        <!-- S7 DECLARATION -->
+        <div class="form-section">
+          <div class="form-section-hd"><div class="form-section-num" style="background:var(--green-light);color:var(--green)">7</div><div class="form-section-title">Declaration & Submit</div></div>
+          <div class="form-section-bd">
+            <div class="notice notice-amber" style="margin-bottom:14px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div>Once submitted, your listing goes to <strong>SBC Admin for review</strong>. They may contact you to correct details before it goes live. Listings are typically reviewed within 2–3 business days.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:4px">
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--blue)">All information I have provided is accurate and belongs to my business</label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--blue)">I have not copied product descriptions or images from other brands</label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--blue)">I agree to SBC's Terms & Conditions and the Partnership Bond signed at onboarding</label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--blue)">The pricing I submitted is my manufacturing price before SBC commission</label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--blue)">I understand SBC Admin may request corrections before the listing goes live</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save-draft">Save as Draft</button>
+            <div style="flex:1"></div>
+            <button style="background:var(--bg-2);border:1.5px solid var(--border);color:var(--text-2);padding:9px 18px;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Preview Listing</button>
+            <button class="btn-submit-review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Submit for SBC Review</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR CHECKLIST & STATUS -->
+      <div>
+        <div class="checklist-sidebar">
+          <div class="cl-title">Completion Checklist</div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">Sports category & sub-category</div></div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">Product name & description</div></div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">Material & specifications</div></div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">Pricing tiers added</div></div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">MOQ & lead time set</div></div>
+          <div class="cl-item"><div class="cl-dot done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg></div><div class="cl-text done">3 product images uploaded</div></div>
+          <div class="cl-item"><div class="cl-dot pend"></div><div class="cl-text pend">Packaging info filled</div></div>
+          <div class="cl-item"><div class="cl-dot pend"></div><div class="cl-text pend">Declaration confirmed</div></div>
+        </div>
+
+        <div class="status-card">
+          <div class="sc-title">Listing Status Flow</div>
+          <div class="sc-step current"><div class="sc-step-dot"></div><span>Draft (you are here)</span></div>
+          <div class="sc-step pend"><div class="sc-step-dot"></div><span>Submitted for Review</span></div>
+          <div class="sc-step pend"><div class="sc-step-dot"></div><span>SBC Admin Review</span></div>
+          <div class="sc-step pend"><div class="sc-step-dot"></div><span>Commission % Set</span></div>
+          <div class="sc-step pend"><div class="sc-step-dot"></div><span>Approved & Live</span></div>
+        </div>
+
+        <div class="status-card">
+          <div class="sc-title">SBC Admin Will Check</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted)">
+            <div style="display:flex;gap:7px"><span style="color:var(--blue);font-weight:700;flex-shrink:0">→</span>Manufacturer ID matches SBC records</div>
+            <div style="display:flex;gap:7px"><span style="color:var(--blue);font-weight:700;flex-shrink:0">→</span>Commission % added to your pricing</div>
+            <div style="display:flex;gap:7px"><span style="color:var(--blue);font-weight:700;flex-shrink:0">→</span>Images are clear, genuine, not stock</div>
+            <div style="display:flex;gap:7px"><span style="color:var(--blue);font-weight:700;flex-shrink:0">→</span>Unique SBC Product ID assigned</div>
+            <div style="display:flex;gap:7px"><span style="color:var(--blue);font-weight:700;flex-shrink:0">→</span>Listing status set to Live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: INVENTORY ══════ -->
+  <div id="pg-inventory" class="page">
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Keeping your inventory and production capacity updated helps SBC Admin plan quality checks and helps buyers understand your availability. Update raw material status before accepting large orders.</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Raw Material & Production Status</div><button class="btn-primary-sm">Update All</button></div>
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Product</th><th>Raw Material</th><th>Stock Level</th><th>Production Capacity / Month</th><th>Staff on Production</th><th>Ready Units in Stock</th><th>Last Updated</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="tbl-name">EW Cricket Bat G1</div><div class="tbl-sub">SBC-CR-BAT-001</div></td>
+              <td><span class="pill pill-green">In Stock</span></td>
+              <td><div class="inv-status-bar"><div class="inv-bar-track"><div class="inv-bar-fill high" style="width:75%"></div></div><span style="font-size:11px;color:var(--muted);margin-left:6px">75%</span></div></td>
+              <td>200 units</td><td>8 craftsmen</td><td>40 units</td><td>Apr 10</td>
+              <td><button class="btn btn-edit">Update</button></td>
+            </tr>
+            <tr>
+              <td><div class="tbl-name">Leather Cricket Ball</div><div class="tbl-sub">SBC-CR-BALL-001</div></td>
+              <td><span class="pill pill-green">In Stock</span></td>
+              <td><div class="inv-status-bar"><div class="inv-bar-track"><div class="inv-bar-fill high" style="width:90%"></div></div><span style="font-size:11px;color:var(--muted);margin-left:6px">90%</span></div></td>
+              <td>500 units</td><td>5 craftsmen</td><td>120 units</td><td>Apr 12</td>
+              <td><button class="btn btn-edit">Update</button></td>
+            </tr>
+            <tr>
+              <td><div class="tbl-name">Cricket Batting Gloves</div><div class="tbl-sub">Pending SBC ID</div></td>
+              <td><span class="pill pill-amber">Limited Stock</span></td>
+              <td><div class="inv-status-bar"><div class="inv-bar-track"><div class="inv-bar-fill med" style="width:30%"></div></div><span style="font-size:11px;color:var(--muted);margin-left:6px">30%</span></div></td>
+              <td>100 units</td><td>3 craftsmen</td><td>15 units</td><td>Apr 8</td>
+              <td><button class="btn btn-edit">Update</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Production Calendar — Active Orders</div></div>
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Start Date</th><th>Deadline</th><th>Staff Assigned</th><th>Progress</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="tbl-name">#SBC-0018</span></td>
+              <td>EW Cricket Bat G1</td><td>50</td><td>Apr 6</td>
+              <td style="color:var(--red);font-weight:600">Apr 16 (6 days)</td>
+              <td>6 craftsmen</td>
+              <td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="width:80px"><div class="progress-fill" style="width:60%"></div></div><span style="font-size:11px;color:var(--muted)">60%</span></div></td>
+              <td><span class="pill pill-blue">In Production</span></td>
+            </tr>
+            <tr>
+              <td><span class="tbl-name">#SBC-0017</span></td>
+              <td>Cricket Batting Gloves</td><td>50</td><td>Apr 4</td>
+              <td>Apr 20 (10 days)</td>
+              <td>3 craftsmen</td>
+              <td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="width:80px"><div class="progress-fill" style="width:25%;background:linear-gradient(90deg,var(--amber),#FCD34D)"></div></div><span style="font-size:11px;color:var(--muted)">25%</span></div></td>
+              <td><span class="pill pill-amber">In Production</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: EARNINGS ══════ -->
+  <div id="pg-earnings" class="page">
+    <div class="earnings-hero">
+      <div class="eh-grid">
+        <div class="eh-item"><div class="eh-label">Total Earned</div><div class="eh-val">₹2.10L</div><div class="eh-sub">Across all completed orders</div></div>
+        <div class="eh-item"><div class="eh-label">Released to Bank</div><div class="eh-val">₹1.63L</div><div class="eh-sub">Already paid out</div></div>
+        <div class="eh-item"><div class="eh-label">Held by SBC</div><div class="eh-val">₹47,250</div><div class="eh-sub">Released after dispatch</div></div>
+        <div class="eh-item"><div class="eh-label">This Month</div><div class="eh-val">₹47K</div><div class="eh-sub">↑ vs last month</div></div>
+      </div>
+    </div>
+
+    <div class="notice notice-blue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <div>Payments are held securely by SBC and released to your bank account <strong>after the order is dispatched to the buyer</strong>. If you have questions about a specific payment, raise a support query.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Full Payment History</div>
+        <div style="display:flex;gap:8px"><select class="filter-sel" style="padding:5px 10px;font-size:12px"><option>All Status</option><option>Released</option><option>Held</option></select></div>
+      </div>
+      <div class="card-bd-0">
+        <table class="tbl">
+          <thead><tr><th>Order ID</th><th>Product</th><th>Qty</th><th>Order Value (Buyer Paid)</th><th>SBC Commission</th><th>Your Amount</th><th>Payment Status</th><th>Released On</th><th>Invoice</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tbl-name">#SBC-0018</span></td><td>EW Cricket Bat G1</td><td>50</td><td>₹52,500</td><td>₹5,250 (10%)</td><td style="color:var(--amber);font-weight:700">₹47,250</td><td><span class="pill pill-amber">Held — Pending Dispatch</span></td><td>—</td><td><button class="btn btn-view" style="opacity:0.5">Pending</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0016</span></td><td>Cricket Ball</td><td>300</td><td>₹1,05,600</td><td>₹10,560 (10%)</td><td style="color:var(--green);font-weight:700">₹95,040</td><td><span class="pill pill-green">Released</span></td><td>Apr 4, 2026</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0014</span></td><td>EW Cricket Bat G1</td><td>30</td><td>₹31,500</td><td>₹3,150 (10%)</td><td style="color:var(--green);font-weight:700">₹28,350</td><td><span class="pill pill-green">Released</span></td><td>Mar 29, 2026</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0011</span></td><td>Cricket Ball</td><td>100</td><td>₹31,680</td><td>₹3,168 (10%)</td><td style="color:var(--green);font-weight:700">₹28,512</td><td><span class="pill pill-green">Released</span></td><td>Mar 12, 2026</td><td><button class="btn btn-view">Download</button></td></tr>
+            <tr><td><span class="tbl-name">#SBC-0009</span></td><td>EW Cricket Bat G1</td><td>20</td><td>₹21,000</td><td>₹2,100 (10%)</td><td style="color:var(--green);font-weight:700">₹18,900</td><td><span class="pill pill-green">Released</span></td><td>Feb 24, 2026</td><td><button class="btn btn-view">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: ANALYTICS ══════ -->
+  <div id="pg-analytics" class="page">
+    <div class="analytics-hero">
+      <div class="ah-card"><div class="ah-val ff">12</div><div class="ah-label">Total Orders</div></div>
+      <div class="ah-card"><div class="ah-val ff" style="color:var(--green)">₹2.1L</div><div class="ah-label">Total Revenue</div></div>
+      <div class="ah-card"><div class="ah-val ff">4.3 ⭐</div><div class="ah-label">Avg. Rating</div></div>
+      <div class="ah-card"><div class="ah-val ff" style="color:var(--blue)">92%</div><div class="ah-label">On-time Delivery</div></div>
+      <div class="ah-card"><div class="ah-val ff" style="color:var(--amber)">10%</div><div class="ah-label">Avg. Commission</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Revenue by Product</div></div>
+        <div class="card-bd-0">
+          <table class="tbl">
+            <thead><tr><th>Product</th><th>Orders</th><th>Units Sold</th><th>Revenue</th><th>Avg Rating</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tbl-name">EW Cricket Bat G1</span></td><td>8</td><td>280</td><td style="font-weight:700;color:var(--green)">₹1.40L</td><td>⭐ 4.4</td></tr>
+              <tr><td><span class="tbl-name">Leather Cricket Ball</span></td><td>3</td><td>700</td><td style="font-weight:700;color:var(--green)">₹57K</td><td>⭐ 4.3</td></tr>
+              <tr><td><span class="tbl-name">Batting Gloves</span></td><td>1</td><td>50</td><td style="font-weight:700;color:var(--green)">₹14K</td><td>⭐ 4.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Monthly Revenue Trend</div></div>
+        <div class="card-bd-0">
+          <table class="tbl">
+            <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>vs Previous</th></tr></thead>
+            <tbody>
+              <tr><td>April 2026 (so far)</td><td>3</td><td>₹47K</td><td style="color:var(--green);font-weight:600">↑ Running</td></tr>
+              <tr><td>March 2026</td><td>4</td><td>₹78K</td><td style="color:var(--green);font-weight:600">↑ +28%</td></tr>
+              <tr><td>February 2026</td><td>3</td><td>₹61K</td><td style="color:var(--green);font-weight:600">↑ +15%</td></tr>
+              <tr><td>January 2026</td><td>2</td><td>₹53K</td><td style="color:var(--muted);font-weight:500">— Baseline</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Order Status Breakdown</div></div>
+        <div class="card-bd">
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Delivered Successfully</div></div><span class="pill pill-green">9 orders</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Active / In Production</div></div><span class="pill pill-blue">3 orders</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Declined by You</div></div><span class="pill pill-red">1 order</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Average Lead Time</div></div><span style="font-weight:700">9.8 days</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Repeat Buyers</div></div><span style="font-weight:700;color:var(--green)">3 buyers</span></div>
+          <div class="pay-row"><div class="pay-left"><div class="pay-id">Largest Single Order</div></div><span style="font-weight:700">₹1,05,600</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Top Buyers</div></div>
+        <div class="card-bd-0">
+          <table class="tbl">
+            <thead><tr><th>Buyer</th><th>Orders</th><th>Total Value</th><th>Rating Given</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tbl-name">Sports Corner</span><div class="tbl-sub">Noida, UP</div></td><td>3</td><td>₹1,05,600</td><td>⭐ 4.5</td></tr>
+              <tr><td><span class="tbl-name">Rajesh Traders</span><div class="tbl-sub">Delhi</div></td><td>4</td><td>₹75,600</td><td>⭐ 4.2</td></tr>
+              <tr><td><span class="tbl-name">Anand Sports</span><div class="tbl-sub">Lucknow, UP</div></td><td>2</td><td>₹57,000</td><td>⭐ 5.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: SUPPORT ══════ -->
+  <div id="pg-support" class="page">
+    <div class="grid-2-1" style="align-items:start">
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">My Support Queries</div><button class="btn-primary-sm">+ New Query</button></div>
+          <div class="card-bd-0">
+            <table class="tbl">
+              <thead><tr><th>Query ID</th><th>Type</th><th>Subject</th><th>Related Order</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="tbl-name">#Q-021</span></td>
+                  <td><span class="pill pill-blue">Payment Query</span></td>
+                  <td>When will payment for #SBC-0016 be released to my account?</td>
+                  <td>#SBC-0016</td>
+                  <td>Apr 5, 2026</td>
+                  <td><span class="pill pill-amber">In Progress</span></td>
+                  <td><button class="btn btn-view">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Submit New Query</div></div>
+          <div class="card-bd">
+            <div class="form-grid-2">
+              <div class="fg"><div class="fg-label">Query Type <span class="fg-req"></span></div><select><option>Payment Query</option><option>Order Issue</option><option>Product Listing Help</option><option>Quality Check Query</option><option>Account / Profile</option><option>Technical Issue</option><option>Other</option></select></div>
+              <div class="fg"><div class="fg-label">Related Order (if any)</div><input type="text" placeholder="e.g. #SBC-0018 — leave blank if not order-related"></div>
+            </div>
+            <div class="fg"><div class="fg-label">Subject <span class="fg-req"></span></div><input type="text" placeholder="Brief summary of your issue"></div>
+            <div class="fg"><div class="fg-label">Message <span class="fg-req"></span></div><textarea placeholder="Describe your issue in detail. Include dates, amounts, order IDs wherever relevant."></textarea></div>
+            <button class="btn-primary-sm">Submit Query →</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Quick Help</div></div>
+          <div class="card-bd">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px 12px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">📦 How to update order production status</div>
+              <div style="padding:10px 12px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">💰 When does SBC release payments?</div>
+              <div style="padding:10px 12px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">📋 Why was my product listing rejected?</div>
+              <div style="padding:10px 12px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">🚚 What happens during SBC quality check?</div>
+              <div style="padding:10px 12px;background:var(--bg-2);border-radius:var(--r-md);font-size:13px;cursor:pointer;border:1px solid var(--border);transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">📞 Contact SBC Admin directly</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: PROFILE ══════ -->
+  <div id="pg-profile" class="page">
+    <div class="profile-header">
+      <div class="ph-avatar">HS</div>
+      <div>
+        <div class="ph-name ff">Hanu Sports</div>
+        <div class="ph-sub">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Meerut, Uttar Pradesh, India · Est. 2015
+        </div>
+        <div class="ph-badges">
+          <div class="ph-badge ph-badge-gold">⭐ SBC Gold Partner</div>
+          <div class="ph-badge ph-badge-verified">✓ SBC Verified</div>
+          <div class="ph-badge ph-badge-msme">MSME Registered</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Business Information</div><button class="btn btn-edit">Edit Details</button></div>
+        <div class="card-bd">
+          <div class="info-row"><div class="info-label">Business Name</div><div class="info-val">Hanu Sports</div></div>
+          <div class="info-row"><div class="info-label">SBC Manufacturer ID</div><div class="info-val" style="color:var(--blue)">SBC-MFR-001</div></div>
+          <div class="info-row"><div class="info-label">Business Type</div><div class="info-val">MSME — Small Scale</div></div>
+          <div class="info-row"><div class="info-label">Year of Establishment</div><div class="info-val">2015</div></div>
+          <div class="info-row"><div class="info-label">Factory Location</div><div class="info-val">Meerut, Uttar Pradesh — 250001</div></div>
+          <div class="info-row"><div class="info-label">Contact Phone</div><div class="info-val">+91 90689 94720</div></div>
+          <div class="info-row"><div class="info-label">Contact Email</div><div class="info-val">hanu@example.com</div></div>
+          <div class="info-row"><div class="info-label">SBC Partner Since</div><div class="info-val">December 2025</div></div>
+          <div class="info-row"><div class="info-label">SBC Tier</div><div class="info-val"><span style="background:var(--amber-light);color:var(--amber);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700">⭐ Gold Partner</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">SBC Verification Status</div></div>
+          <div class="card-bd">
+            <div class="verify-item"><span style="color:var(--muted)">GST Certificate</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">Aadhaar Card</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">PAN Card</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Verified</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">Office Address</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Confirmed</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">Factory Address</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Confirmed</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">MSME Registration</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Confirmed</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">Product Sample Submitted</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Submitted</div></div>
+            <div class="verify-item"><span style="color:var(--muted)">SBC Partnership Bond</span><div class="verify-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6l3 3 5-5"/></svg>Signed Digitally</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Performance Summary</div></div>
+          <div class="card-bd">
+            <div class="info-row"><div class="info-label">Total Orders</div><div class="info-val">12</div></div>
+            <div class="info-row"><div class="info-label">Total Revenue Earned</div><div class="info-val" style="color:var(--green)">₹2,10,000</div></div>
+            <div class="info-row"><div class="info-label">Average Rating</div><div class="info-val">4.3 ⭐</div></div>
+            <div class="info-row"><div class="info-label">On-time Delivery Rate</div><div class="info-val" style="color:var(--green)">92%</div></div>
+            <div class="info-row"><div class="info-label">Live Products</div><div class="info-val">2 live · 1 pending</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: SETTINGS ══════ -->
+  <div id="pg-settings" class="page">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Contact & Business Details</div><button class="btn btn-edit">Edit</button></div>
+        <div class="card-bd">
+          <div class="fg"><div class="fg-label">Business Display Name</div><input type="text" value="Hanu Sports"></div>
+          <div class="fg"><div class="fg-label">Contact Phone Number</div><input type="text" value="+91 90689 94720"></div>
+          <div class="fg"><div class="fg-label">Contact Email</div><input type="email" value="hanu@example.com"></div>
+          <div class="fg"><div class="fg-label">WhatsApp Number</div><input type="text" placeholder="For buyer communication via SBC"></div>
+          <button class="btn-primary-sm">Save Changes</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Notification Preferences</div></div>
+        <div class="card-bd">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>New order received</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Order acceptance reminder</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Payment released to account</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Product listing approved / rejected</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>SBC quality check pickup scheduled</span><input type="checkbox" checked style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>Buyer review received</span><input type="checkbox" style="width:auto;accent-color:var(--blue)"></label>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer"><span>WhatsApp notifications</span><input type="checkbox" style="width:auto;accent-color:var(--blue)"></label>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Bank Account Details</div><button class="btn btn-edit">Edit</button></div>
+        <div class="card-bd">
+          <div class="info-row"><div class="info-label">Account Name</div><div class="info-val">Hanu Sports</div></div>
+          <div class="info-row"><div class="info-label">Bank Name</div><div class="info-val">State Bank of India</div></div>
+          <div class="info-row"><div class="info-label">Account Number</div><div class="info-val">••••••••4521</div></div>
+          <div class="info-row"><div class="info-label">IFSC Code</div><div class="info-val">SBIN0001234</div></div>
+          <div class="info-row"><div class="info-label">Account Type</div><div class="info-val">Current Account</div></div>
+          <div style="margin-top:10px"><div class="notice notice-green" style="margin-bottom:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/></svg><div>Bank account verified by SBC. All payments will be released to this account after dispatch.</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Security</div></div>
+        <div class="card-bd">
+          <div class="fg"><div class="fg-label">Current Password</div><input type="text" placeholder="Enter current password"></div>
+          <div class="fg"><div class="fg-label">New Password</div><input type="text" placeholder="Enter new password"></div>
+          <div class="fg"><div class="fg-label">Confirm New Password</div><input type="text" placeholder="Confirm new password"></div>
+          <button class="btn-primary-sm">Update Password</button>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Danger Zone</div>
+            <button class="btn-danger-sm">Deactivate Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end .content -->
+</div><!-- end .main -->
+</div><!-- end .shell -->
+
+<script>
+const subcatMap={Cricket:['Bat','Ball','Batting Pad','Batting Gloves','WK Gloves','Cricket Helmet','Leg Guard','Thigh Guard','Cricket Bag','Stumps & Bails','Other'],Football:['Football','Goal Post','Shin Guard','Jersey','Football Boots','Net','GK Gloves','Football Bag','Other'],Badminton:['Racket','Shuttlecock','Grip Tape','Badminton Bag','Net','Shoes','String','Other'],Tennis:['Racket','Ball','Tennis Bag','Grip','Net','String','Shoes','Wristband','Other'],Hockey:['Stick','Ball','Shin Guard','Gloves','Helmet','Jersey','Goal Post','Net','Bag','Other'],Basketball:['Ball','Jersey','Shoes','Hoop & Net','Backboard','Bag','Other'],Skating:['Inline Skates','Quad Skates','Skateboard','Helmet','Knee Pad','Elbow Pad','Wrist Guard','Other'],Volleyball:['Ball','Net','Jersey','Knee Pad','Shoes','Other'],'Table Tennis':['Bat / Paddle','Ball','Table','Net','Bag','Other'],Boxing:['Gloves','Punching Bag','Headgear','Mouth Guard','Wraps','Shorts','Other'],Athletics:['Running Shoes','Track Suit','Javelin','Shot Put','Discus','Hurdle','Other'],Swimming:['Swimwear','Goggles','Cap','Kickboard','Other'],Kabaddi:['Jersey','Shorts','Mat','Other'],Other:['Specify in Product Name']};
+
+function updateAddSubcat(){
+  const cat=document.getElementById('add-cat').value;
+  const sub=document.getElementById('add-subcat');
+  sub.innerHTML='<option value="">— Select sub-category —</option>';
+  if(subcatMap[cat]){subcatMap[cat].forEach(s=>{const o=document.createElement('option');o.textContent=s;sub.appendChild(o)})}
+}
+
+function addProductTag(e){
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const inp=document.getElementById('add-tag-input');
+    const val=inp.value.trim();
+    if(!val)return;
+    const wrap=document.getElementById('add-tags-wrap');
+    const tag=document.createElement('span');
+    tag.className='tag';
+    tag.innerHTML=val+'<button onclick="this.parentElement.remove()">×</button>';
+    wrap.insertBefore(tag,inp);
+    inp.value='';
+  }
+}
+
+const pageMap={
+  'dashboard':'Dashboard','new-orders':'New Orders','active-orders':'Active Orders',
+  'completed-orders':'Completed Orders','my-products':'My Products','add-product':'Add New Product',
+  'inventory':'Inventory & Production','earnings':'Earnings & Payments','analytics':'Analytics & Reports',
+  'support':'Help & Support','profile':'My Profile','settings':'Account Settings'
+};
+
+function nav(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+  const title=pageMap[id]||id;
+  document.getElementById('page-title').textContent=title;
+  document.getElementById('page-breadcrumb').innerHTML=`<span>Hanu Sports</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M9 18l6-6-6-6"/></svg><span>${title}</span>`;
+}
+</script>
+</body>
+</html>

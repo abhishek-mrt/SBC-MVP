@@ -1,0 +1,931 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-dark:#1240A8;--blue-light:#EBF1FF;
+  --green:#0B7B4E;--green-light:#E6F7F0;
+  --amber:#92400E;--amber-light:#FEF3C7;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --text:#0F172A;--muted:#64748B;--border:#E2E8F0;
+  --bg:#F8FAFC;--white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.6}
+.ff{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--blue)}
+.nav-role{font-size:12px;color:var(--muted);background:var(--blue-light);color:var(--blue);padding:3px 10px;border-radius:20px;font-weight:600;margin-left:10px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-user{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);font-weight:500}
+.avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:#fff}
+
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,#0F2557,#1A56DB);padding:32px 40px}
+.page-header-inner{max-width:1000px;margin:0 auto}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:12px}
+.breadcrumb a{color:rgba(255,255,255,0.55);text-decoration:none}
+.breadcrumb svg{width:10px;height:10px;stroke:rgba(255,255,255,0.4)}
+.page-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:4px}
+.page-sub{font-size:14px;color:rgba(255,255,255,0.6)}
+
+/* PROGRESS BAR */
+.progress-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:0 40px}
+.progress-inner{max-width:1000px;margin:0 auto;display:flex;align-items:stretch}
+.progress-step{display:flex;align-items:center;gap:8px;padding:14px 20px;font-size:13px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.progress-step.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.progress-step.done{color:var(--green)}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0}
+.progress-step.active .step-num{background:var(--blue);color:#fff}
+.progress-step.done .step-num{background:var(--green);color:#fff}
+
+/* LAYOUT */
+.form-layout{max-width:1000px;margin:28px auto;padding:0 40px 60px;display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start}
+
+/* FORM SECTIONS */
+.form-section{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.section-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--bg)}
+.section-num{width:28px;height:28px;border-radius:8px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--blue);flex-shrink:0}
+.section-num.green{background:var(--green-light);color:var(--green)}
+.section-num.amber{background:var(--amber-light);color:var(--amber)}
+.section-title-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.section-sub-text{font-size:12px;color:var(--muted);margin-top:1px}
+.section-body{padding:22px 24px}
+
+/* FORM FIELDS */
+.field-grid{display:grid;gap:16px}
+.field-grid-2{grid-template-columns:1fr 1fr}
+.field-grid-3{grid-template-columns:1fr 1fr 1fr}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-label{font-size:12px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:5px}
+.required-dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block}
+.optional-tag{font-size:10px;color:var(--muted);font-weight:400;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px}
+.field-hint{font-size:11px;color:var(--muted);margin-top:2px}
+input[type=text],input[type=number],input[type=email],input[type=url],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+input::placeholder,textarea::placeholder{color:#CBD5E1}
+textarea{resize:vertical;min-height:90px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+/* RADIO / CHECKBOX GROUP */
+.radio-group,.checkbox-group{display:flex;flex-wrap:wrap;gap:8px}
+.radio-item,.checkbox-item{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;color:var(--text);transition:all 0.15s;user-select:none}
+.radio-item:hover,.checkbox-item:hover{border-color:var(--blue);background:var(--blue-light)}
+.radio-item.selected{border-color:var(--blue);background:var(--blue-light);color:var(--blue);font-weight:600}
+.radio-item input,.checkbox-item input{accent-color:var(--blue);width:14px;height:14px}
+
+/* PRICING TIERS */
+.pricing-tier{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;position:relative}
+.pricing-tier-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tier-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.5px}
+.best-value-tag{background:var(--green-light);color:var(--green);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.remove-tier{background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;padding:0;line-height:1}
+.remove-tier:hover{color:var(--red)}
+.add-tier-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1.5px dashed var(--border);border-radius:8px;padding:10px 16px;font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;justify-content:center;transition:all 0.15s}
+.add-tier-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* IMAGE UPLOAD */
+.image-upload-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.image-slot{aspect-ratio:1;border:2px dashed var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;background:var(--bg);position:relative}
+.image-slot:hover{border-color:var(--blue);background:var(--blue-light)}
+.image-slot.filled{border-style:solid;border-color:var(--green);background:var(--green-light)}
+.image-slot svg{width:20px;height:20px;stroke:var(--border);margin-bottom:4px}
+.image-slot.filled svg{stroke:var(--green)}
+.image-slot-label{font-size:10px;color:var(--muted);text-align:center;font-weight:500}
+.image-slot.filled .image-slot-label{color:var(--green);font-weight:600}
+.main-tag{position:absolute;top:5px;left:5px;background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;font-size:9px;font-weight:700}
+
+/* SPORT SPECS PANEL */
+.sport-specs-panel{background:var(--green-light);border:1px solid #A7F3D0;border-radius:10px;padding:16px;margin-top:4px}
+.sport-specs-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.sport-specs-title svg{width:14px;height:14px;stroke:var(--green)}
+
+/* TAGS INPUT */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);min-height:40px;cursor:text}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue-light);color:var(--blue);border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600}
+.tag button{background:none;border:none;cursor:pointer;color:var(--blue);font-size:14px;padding:0;line-height:1}
+.tags-input{border:none;outline:none;font-size:13px;font-family:'DM Sans',sans-serif;min-width:120px;color:var(--text)}
+
+/* NOTICE BOX */
+.notice{display:flex;gap:10px;padding:12px 14px;border-radius:8px;font-size:13px}
+.notice-amber{background:var(--amber-light);border:1px solid #FDE68A;color:var(--amber)}
+.notice-blue{background:var(--blue-light);border:1px solid #BFDBFE;color:var(--blue)}
+.notice svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+
+/* SIDEBAR */
+.sidebar-sticky{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px}
+.sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px}
+.sidebar-card-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:13px}
+.check-icon{width:18px;height:18px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.check-icon.done{background:var(--green-light)}
+.check-icon.done svg{stroke:var(--green);width:10px;height:10px}
+.check-icon.pending{background:var(--bg);border:1.5px solid var(--border)}
+.check-text{color:var(--muted)}
+.check-text.done{color:var(--text);font-weight:500}
+
+/* ACTION BUTTONS */
+.form-actions{display:flex;gap:10px;padding:20px 24px;border-top:1px solid var(--border);background:var(--bg)}
+.btn-save{background:transparent;border:1.5px solid var(--border);color:var(--text);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-save:hover{border-color:var(--blue);color:var(--blue)}
+.btn-preview{background:var(--blue-light);color:var(--blue);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none}
+.btn-submit{background:var(--blue);color:#fff;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;display:flex;align-items:center;gap:6px}
+.btn-submit:hover{background:var(--blue-dark)}
+
+/* DIVIDER */
+.field-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex;align-items:center">
+    <div class="nav-logo ff">SBC</div>
+    <span class="nav-role">Manufacturer Panel</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-user">
+      <div class="avatar">HS</div>
+      Hanu Sports
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="#">Dashboard</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="#">My Products</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <span style="color:rgba(255,255,255,0.8)">Add New Product</span>
+    </div>
+    <div class="page-title ff">Add New Product</div>
+    <div class="page-sub">Fill all required fields carefully. SBC Admin will review before your product goes live.</div>
+  </div>
+</div>
+
+<!-- PROGRESS STEPS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-step active"><div class="step-num">1</div> Basics</div>
+    <div class="progress-step"><div class="step-num">2</div> Specifications</div>
+    <div class="progress-step"><div class="step-num">3</div> Pricing & MOQ</div>
+    <div class="progress-step"><div class="step-num">4</div> Customisation</div>
+    <div class="progress-step"><div class="step-num">5</div> Images & Media</div>
+    <div class="progress-step"><div class="step-num">6</div> Packaging</div>
+    <div class="progress-step"><div class="step-num">7</div> Review & Submit</div>
+  </div>
+</div>
+
+<!-- FORM LAYOUT -->
+<div class="form-layout">
+<div>
+
+<!-- SECTION 1: PRODUCT BASICS -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title-text">Product Basics</div>
+      <div class="section-sub-text">Core information — category, name, description</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Sports Category <span class="required-dot"></span></label>
+        <select id="sports-cat" onchange="updateSubcat()">
+          <option value="">— Select category —</option>
+          <option>Cricket</option>
+          <option>Football</option>
+          <option>Badminton</option>
+          <option>Tennis</option>
+          <option>Hockey</option>
+          <option>Basketball</option>
+          <option>Skating</option>
+          <option>Volleyball</option>
+          <option>Table Tennis</option>
+          <option>Boxing</option>
+          <option>Athletics</option>
+          <option>Swimming</option>
+          <option>Kabaddi</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Sub-Category <span class="required-dot"></span></label>
+        <select id="subcat">
+          <option value="">— Select sports category first —</option>
+        </select>
+        <span class="field-hint">Options update based on Sports Category</span>
+      </div>
+    </div>
+
+    <div class="field-grid" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Product Name <span class="required-dot"></span></label>
+        <input type="text" placeholder='e.g. "English Willow Cricket Bat — Grade 1, Full Size"'>
+        <span class="field-hint">Be specific — include material, type, and grade/size in the name</span>
+      </div>
+    </div>
+
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Product Type / Variant <span class="required-dot"></span></label>
+        <input type="text" placeholder='e.g. "English Willow", "PU Hand-Stitched", "Graphite"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Brand Name <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder="Your brand name — leave blank if none">
+        <span class="field-hint">Do NOT enter other companies' brand names</span>
+      </div>
+    </div>
+
+    <div class="field-group" style="margin-bottom:16px">
+      <label class="field-label">Product Description <span class="required-dot"></span></label>
+      <textarea placeholder="Describe your product in 3–5 sentences. Include: material, construction, key features, ideal use case. Avoid vague words like 'best quality' or 'top product'."></textarea>
+      <span class="field-hint">Minimum 50 words. This appears on your product listing page.</span>
+    </div>
+
+    <div class="field-group" style="margin-bottom:16px">
+      <label class="field-label">Product Tags <span class="optional-tag">Optional</span></label>
+      <div class="tags-wrap" id="tags-wrap">
+        <span class="tag">cricket<button onclick="removeTag(this)">×</button></span>
+        <span class="tag">English willow<button onclick="removeTag(this)">×</button></span>
+        <input class="tags-input" id="tag-input" placeholder="Type a tag and press Enter..." onkeydown="addTag(event)">
+      </div>
+      <span class="field-hint">Keywords buyers might search for. Press Enter after each tag.</span>
+    </div>
+
+    <div class="field-grid field-grid-2">
+      <div class="field-group">
+        <label class="field-label">SKU / Product Code <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder="Your internal product code, e.g. HS-BAT-EW-001">
+        <span class="field-hint">SBC will assign its own product ID automatically</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Product Status <span class="required-dot"></span></label>
+        <select>
+          <option>Active — Ready to List</option>
+          <option>Seasonal — Available Certain Months</option>
+          <option>Made to Order Only</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: SPECIFICATIONS -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#E6F7F0;color:#0B7B4E">2</div>
+    <div>
+      <div class="section-title-text">Product Specifications</div>
+      <div class="section-sub-text">Technical details buyers need to make sourcing decisions</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Primary Material <span class="required-dot"></span></label>
+        <input type="text" value="English Willow" placeholder='e.g. "English Willow", "PU Leather", "Graphite"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Secondary Material <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "Cane Handle", "Rubber Grip", "Foam Padding"'>
+      </div>
+    </div>
+
+    <div class="field-grid field-grid-3" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Size <span class="required-dot"></span></label>
+        <input type="text" value="Full Size (SH)" placeholder='e.g. "Full Size", "Size 5", "27 inch"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Weight <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "1100g – 1200g"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Age Group <span class="optional-tag">Optional</span></label>
+        <select>
+          <option value="">Select</option>
+          <option>Junior (Under 14)</option>
+          <option>Youth (14–17)</option>
+          <option selected>Adult</option>
+          <option>All Ages</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-grid field-grid-3" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Grade / Quality Level <span class="optional-tag">Optional</span></label>
+        <select>
+          <option value="">Select</option>
+          <option selected>Grade 1</option>
+          <option>Grade 2</option>
+          <option>Grade 3</option>
+          <option>Match</option>
+          <option>Training</option>
+          <option>Professional</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Finish / Surface <span class="optional-tag">Optional</span></label>
+        <select>
+          <option value="">Select</option>
+          <option selected>Polished</option>
+          <option>Matte</option>
+          <option>Raw</option>
+          <option>Glossy</option>
+          <option>Fiber Coated</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Ideal For <span class="optional-tag">Optional</span></label>
+        <select>
+          <option value="">Select</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option selected>Professional</option>
+          <option>Training</option>
+          <option>Match Play</option>
+          <option>All Levels</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Colour Options Available <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "Red, White, Yellow" or "Natural Wood"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Certifications <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "BIS Certified", "ISI Mark", "FIFA Approved"'>
+      </div>
+    </div>
+
+    <hr class="field-divider">
+
+    <!-- SPORT-SPECIFIC SPECS -->
+    <div class="sport-specs-panel">
+      <div class="sport-specs-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Cricket-Specific Specifications
+      </div>
+      <div class="field-grid field-grid-3" style="margin-bottom:14px">
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Bat / Product Type</label>
+          <select>
+            <option>Kashmir Willow Bat</option>
+            <option selected>English Willow Bat</option>
+            <option>Tennis Bat</option>
+            <option>Composite Bat</option>
+            <option>Training Bat</option>
+            <option>Cricket Ball</option>
+            <option>Batting Pad</option>
+            <option>Batting Gloves</option>
+            <option>WK Gloves</option>
+            <option>Cricket Helmet</option>
+            <option>Leg Guard</option>
+            <option>Thigh Guard</option>
+            <option>Abdominal Guard</option>
+            <option>Cricket Bag</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Handle Type</label>
+          <select>
+            <option>Short Handle</option>
+            <option>Long Handle</option>
+            <option selected>Oval</option>
+            <option>Round</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Blade Profile</label>
+          <select>
+            <option>Thin Edge</option>
+            <option selected>Mid Edge</option>
+            <option>Thick Edge</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-grid field-grid-3">
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Playing Surface</label>
+          <select>
+            <option>Turf Pitch</option>
+            <option>Hard Court</option>
+            <option>Leather Ball</option>
+            <option>Tennis Ball</option>
+            <option selected>All Surfaces</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Ball Seam (if ball)</label>
+          <select>
+            <option>Machine Stitched</option>
+            <option>Hand Stitched</option>
+            <option selected>N/A</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" style="color:var(--green)">Ball Type (if ball)</label>
+          <select>
+            <option>Leather — Red</option>
+            <option>Leather — White</option>
+            <option>Rubber</option>
+            <option>Cork</option>
+            <option>Tennis Ball</option>
+            <option selected>N/A</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <hr class="field-divider">
+
+    <div class="field-grid field-grid-3">
+      <div class="field-group">
+        <label class="field-label">Packed Dimensions (L×W×H) <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "90cm × 12cm × 6cm"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Packed Weight <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='e.g. "1.3 kg"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Units per Carton <span class="optional-tag">Optional</span></label>
+        <input type="number" placeholder="e.g. 12">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3: PRICING & MOQ -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#FEF3C7;color:#92400E">3</div>
+    <div>
+      <div class="section-title-text">Pricing & Minimum Order Quantity</div>
+      <div class="section-sub-text">Enter your manufacturing price — SBC commission added during admin review</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="notice notice-amber" style="margin-bottom:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Enter your <strong>manufacturing price only</strong>. SBC Admin will add the platform commission (8–15%) during review. The final buyer price will be shown with commission included and a note indicating the exact % added.</div>
+    </div>
+
+    <!-- TIER 1 -->
+    <div class="pricing-tier">
+      <div class="pricing-tier-header">
+        <span class="tier-label">Tier 1 — Base Price</span>
+      </div>
+      <div class="tier-grid">
+        <div class="field-group">
+          <label class="field-label">Min Qty <span class="required-dot"></span></label>
+          <input type="number" value="13" placeholder="e.g. 10">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Max Qty <span class="required-dot"></span></label>
+          <input type="number" value="49" placeholder="e.g. 49">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Price per Unit (₹) <span class="required-dot"></span></label>
+          <input type="number" value="1200" placeholder="e.g. 1200">
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="pricing-tier">
+      <div class="pricing-tier-header">
+        <span class="tier-label">Tier 2 — Bulk Price</span>
+        <span class="best-value-tag">Best Value Tier</span>
+        <button class="remove-tier">×</button>
+      </div>
+      <div class="tier-grid">
+        <div class="field-group">
+          <label class="field-label">Min Qty</label>
+          <input type="number" value="50" placeholder="e.g. 50">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Max Qty</label>
+          <input type="number" value="199" placeholder="e.g. 199">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Price per Unit (₹)</label>
+          <input type="number" value="1050" placeholder="e.g. 1050">
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="pricing-tier">
+      <div class="pricing-tier-header">
+        <span class="tier-label">Tier 3 — Large Order</span>
+        <button class="remove-tier">×</button>
+      </div>
+      <div class="tier-grid">
+        <div class="field-group">
+          <label class="field-label">Min Qty</label>
+          <input type="number" value="200" placeholder="e.g. 200">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Max Qty</label>
+          <input type="text" placeholder='Leave blank or write "No limit"'>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Price per Unit (₹)</label>
+          <input type="number" value="950" placeholder="e.g. 950">
+        </div>
+      </div>
+    </div>
+
+    <button class="add-tier-btn">+ Add Another Pricing Tier</button>
+
+    <hr class="field-divider">
+
+    <div class="field-grid field-grid-3">
+      <div class="field-group">
+        <label class="field-label">Minimum Order Quantity (MOQ) <span class="required-dot"></span></label>
+        <input type="number" value="13" placeholder="e.g. 13">
+        <span class="field-hint">Minimum units a buyer must order</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Advance Payment Required <span class="required-dot"></span></label>
+        <select>
+          <option>0%</option>
+          <option>20%</option>
+          <option>30%</option>
+          <option selected>40%</option>
+          <option>50%</option>
+          <option>100%</option>
+        </select>
+        <span class="field-hint">% of order value before production starts</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Production Lead Time (days) <span class="required-dot"></span></label>
+        <input type="number" placeholder="e.g. 12">
+        <span class="field-hint">Days from order to ready-for-dispatch</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 4: CUSTOMISATION -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#F3E8FF;color:#6B21A8">4</div>
+    <div>
+      <div class="section-title-text">Customisation & Sample Options</div>
+      <div class="section-sub-text">Tell buyers what you can customise and whether samples are available</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Custom Logo / Branding <span class="required-dot"></span></label>
+        <select>
+          <option>Not Available</option>
+          <option selected>Yes — Printing</option>
+          <option>Yes — Embossing</option>
+          <option>Yes — Embroidery</option>
+          <option>On Request</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Min Qty for Customisation <span class="optional-tag">Optional</span></label>
+        <input type="number" placeholder="e.g. 50 units minimum for logo">
+      </div>
+    </div>
+    <div class="field-grid field-grid-3" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Custom Sizing <span class="required-dot"></span></label>
+        <select>
+          <option selected>Yes</option>
+          <option>No</option>
+          <option>On Request</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Custom Colour <span class="required-dot"></span></label>
+        <select>
+          <option selected>Yes</option>
+          <option>No</option>
+          <option>Limited Options Only</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Sample Available <span class="required-dot"></span></label>
+        <select>
+          <option selected>Yes — On Request</option>
+          <option>Yes — Free</option>
+          <option>Yes — Paid</option>
+          <option>Not Available</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-grid field-grid-2">
+      <div class="field-group">
+        <label class="field-label">Sample Lead Time (days) <span class="optional-tag">Optional</span></label>
+        <input type="number" placeholder="e.g. 5 days">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Sample Cost (₹) <span class="optional-tag">Optional</span></label>
+        <input type="number" placeholder="Leave blank if sample is free">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: IMAGES & MEDIA -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#FCE7F3;color:#9D174D">5</div>
+    <div>
+      <div class="section-title-text">Product Images & Media</div>
+      <div class="section-sub-text">Minimum 3 images required — clear, well-lit, actual product photos only</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="notice notice-blue" style="margin-bottom:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Upload JPG or PNG, minimum 800×800px. Plain white or light background preferred. No stock photos, no watermarks. SBC will reject listings with poor quality images.</div>
+    </div>
+    <div class="image-upload-grid" style="margin-bottom:16px">
+      <div class="image-slot filled">
+        <div class="main-tag">MAIN</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div class="image-slot-label">Photo 1 ✓</div>
+      </div>
+      <div class="image-slot filled">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div class="image-slot-label">Photo 2 ✓</div>
+      </div>
+      <div class="image-slot filled">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div class="image-slot-label">Photo 3 ✓</div>
+      </div>
+      <div class="image-slot">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <div class="image-slot-label">Photo 4<br>Packaging</div>
+      </div>
+      <div class="image-slot">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <div class="image-slot-label">Photo 5<br>Logo Example</div>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Product Video Link <span class="optional-tag">Optional</span></label>
+      <input type="url" placeholder="YouTube or Google Drive link — product demo or manufacturing process">
+      <span class="field-hint">Recommended — products with videos get significantly more buyer inquiries</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: PACKAGING & LOGISTICS -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#E0F2FE;color:#0369A1">6</div>
+    <div>
+      <div class="section-title-text">Packaging & Logistics</div>
+      <div class="section-sub-text">Helps SBC plan quality check and dispatch at the warehouse</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="field-grid field-grid-3" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Unit Packaging Type <span class="required-dot"></span></label>
+        <select>
+          <option selected>Box</option>
+          <option>Poly Bag</option>
+          <option>Bubble Wrap</option>
+          <option>Bare / No Packaging</option>
+          <option>Shrink Wrap</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Units per Master Carton <span class="required-dot"></span></label>
+        <input type="number" placeholder="e.g. 12">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Carton Weight (kg) <span class="optional-tag">Optional</span></label>
+        <input type="number" placeholder="e.g. 15.5">
+      </div>
+    </div>
+    <div class="field-grid field-grid-2" style="margin-bottom:16px">
+      <div class="field-group">
+        <label class="field-label">Carton Dimensions (cm) <span class="optional-tag">Optional</span></label>
+        <input type="text" placeholder='L × W × H, e.g. "60 × 40 × 30"'>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Special Handling Required <span class="required-dot"></span></label>
+        <select>
+          <option selected>No Special Handling</option>
+          <option>Fragile — Handle with Care</option>
+          <option>Keep Dry</option>
+          <option>Keep Cool</option>
+          <option>This Side Up</option>
+          <option>Multiple — See Notes</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Shelf Life / Expiry <span class="optional-tag">Optional</span></label>
+      <input type="text" placeholder='For consumables like shuttlecocks, air-pressured balls, etc. Leave blank if N/A'>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: DECLARATION -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="section-num" style="background:#DCFCE7;color:#15803D">7</div>
+    <div>
+      <div class="section-title-text">Review & Submit</div>
+      <div class="section-sub-text">Confirm accuracy before sending to SBC Admin for review</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="notice notice-amber" style="margin-bottom:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>Once submitted, your product goes to <strong>SBC Admin for review</strong>. They may contact you to correct details before it goes live. Listings typically reviewed within 2–3 business days.</div>
+    </div>
+    <div class="checkbox-group" style="flex-direction:column;gap:10px">
+      <label class="checkbox-item" style="align-items:flex-start">
+        <input type="checkbox" style="margin-top:2px"> All information I have provided is accurate and belongs to my business
+      </label>
+      <label class="checkbox-item" style="align-items:flex-start">
+        <input type="checkbox" style="margin-top:2px"> I have not copied product descriptions or images from other brands
+      </label>
+      <label class="checkbox-item" style="align-items:flex-start">
+        <input type="checkbox" style="margin-top:2px"> I agree to SBC's Terms & Conditions and the Partnership Bond signed at onboarding
+      </label>
+      <label class="checkbox-item" style="align-items:flex-start">
+        <input type="checkbox" style="margin-top:2px"> The pricing I submitted is my manufacturing price before SBC commission
+      </label>
+      <label class="checkbox-item" style="align-items:flex-start">
+        <input type="checkbox" style="margin-top:2px"> I understand SBC Admin may request corrections before the listing goes live
+      </label>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn-save">Save as Draft</button>
+    <div style="flex:1"></div>
+    <button class="btn-preview">Preview Listing</button>
+    <button class="btn-submit">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Submit for Review
+    </button>
+  </div>
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar-sticky">
+
+  <!-- COMPLETION CHECKLIST -->
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">Completion Checklist</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">Sports category selected</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">Product name & description</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">Specifications filled</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">Pricing tiers added</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">MOQ & lead time set</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon done"><svg viewBox="0 0 12 12" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
+        <span class="check-text done">3 product images uploaded</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pending"></div>
+        <span class="check-text">Packaging info filled</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pending"></div>
+        <span class="check-text">Declaration confirmed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SBC NOTES -->
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">SBC Admin Will Check</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)">
+      <div style="display:flex;gap:6px"><span style="color:var(--blue);font-weight:700">→</span> Manufacturer ID matches SBC records</div>
+      <div style="display:flex;gap:6px"><span style="color:var(--blue);font-weight:700">→</span> Commission % added to pricing</div>
+      <div style="display:flex;gap:6px"><span style="color:var(--blue);font-weight:700">→</span> Images are clear & genuine</div>
+      <div style="display:flex;gap:6px"><span style="color:var(--blue);font-weight:700">→</span> SBC Product ID assigned</div>
+      <div style="display:flex;gap:6px"><span style="color:var(--blue);font-weight:700">→</span> Listing status set to Live</div>
+    </div>
+  </div>
+
+  <!-- LISTING STATUS -->
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">Listing Status</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B"></div>
+      <span style="font-size:13px;font-weight:600;color:#92400E">Draft — Not Submitted</span>
+    </div>
+    <div style="font-size:12px;color:var(--muted);line-height:1.6">Complete all required fields and submit for SBC Admin review. Once approved, your product will go live on the platform.</div>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--border)"></div> Draft
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--border)"></div> Under Review
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--border)"></div> Approved
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--border)"></div> Live on Platform
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const subcats = {
+  Cricket: ["Bat","Ball","Batting Pad","Batting Gloves","WK Gloves","Cricket Helmet","Leg Guard","Thigh Guard","Abdominal Guard","Cricket Bag","Stumps & Bails","Other"],
+  Football: ["Football","Goal Post","Shin Guard","Jersey","Football Boots","Net","Goalkeeper Gloves","Football Bag","Other"],
+  Badminton: ["Racket","Shuttlecock","Grip Tape","Badminton Bag","Net","Shoes","String","Wristband","Other"],
+  Tennis: ["Racket","Ball","Tennis Bag","Grip","Net","String","Shoes","Wristband","Other"],
+  Hockey: ["Stick","Ball","Shin Guard","Gloves","Helmet","Jersey","Goal Post","Net","Bag","Other"],
+  Basketball: ["Ball","Jersey","Shoes","Hoop & Net","Backboard","Bag","Other"],
+  Skating: ["Inline Skates","Quad Skates","Skateboard","Helmet","Knee Pad","Elbow Pad","Wrist Guard","Other"],
+  Volleyball: ["Ball","Net","Jersey","Knee Pad","Shoes","Other"],
+  "Table Tennis": ["Bat / Paddle","Ball","Table","Net","Bag","Other"],
+  Boxing: ["Gloves","Punching Bag","Headgear","Mouth Guard","Wraps","Shorts","Other"],
+  Athletics: ["Running Shoes","Track Suit","Javelin","Shot Put","Discus","Hurdle","Other"],
+  Swimming: ["Swimwear","Goggles","Cap","Kickboard","Other"],
+  Kabaddi: ["Jersey","Shorts","Mat","Other"],
+  Other: ["Specify in Product Name"]
+};
+
+function updateSubcat() {
+  const cat = document.getElementById('sports-cat').value;
+  const sub = document.getElementById('subcat');
+  sub.innerHTML = '<option value="">— Select sub-category —</option>';
+  if (subcats[cat]) {
+    subcats[cat].forEach(s => {
+      const o = document.createElement('option');
+      o.textContent = s;
+      sub.appendChild(o);
+    });
+  }
+}
+
+function addTag(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const input = document.getElementById('tag-input');
+    const val = input.value.trim();
+    if (!val) return;
+    const wrap = document.getElementById('tags-wrap');
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.innerHTML = val + '<button onclick="removeTag(this)">×</button>';
+    wrap.insertBefore(tag, input);
+    input.value = '';
+  }
+}
+
+function removeTag(btn) {
+  btn.parentElement.remove();
+}
+</script>

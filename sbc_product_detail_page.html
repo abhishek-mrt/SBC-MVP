@@ -1,0 +1,369 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-dark:#1240A8;--blue-light:#EBF1FF;
+  --green:#0B7B4E;--green-light:#E6F7F0;
+  --amber:#92400E;--amber-light:#FEF3C7;
+  --text:#0F172A;--muted:#64748B;--border:#E2E8F0;
+  --bg:#F8FAFC;--white:#FFFFFF;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.6}
+.ff{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--blue)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500}
+.nav-links a:hover{color:var(--blue)}
+.nav-btns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;text-decoration:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:1100px;margin:0 auto;padding:14px 40px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--blue)}
+.breadcrumb svg{width:12px;height:12px;stroke:var(--muted)}
+
+/* MAIN GRID */
+.product-main{max-width:1100px;margin:0 auto;padding:0 40px 40px;display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
+
+/* LEFT COLUMN */
+/* IMAGE GALLERY */
+.gallery{margin-bottom:24px}
+.main-img{width:100%;aspect-ratio:4/3;border-radius:14px;border:1px solid var(--border);background:linear-gradient(135deg,#EBF1FF,#BFDBFE);display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:10px;position:relative}
+.img-badge{position:absolute;top:14px;left:14px;background:rgba(15,37,87,0.8);color:#fff;border-radius:7px;padding:4px 12px;font-size:12px;font-weight:600}
+.img-badge-green{background:rgba(11,123,78,0.85)}
+.thumbs{display:flex;gap:8px}
+.thumb{width:72px;height:72px;border-radius:8px;border:2px solid var(--border);background:linear-gradient(135deg,#EBF1FF,#BFDBFE);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.thumb.active{border-color:var(--blue)}
+
+/* PRODUCT INFO */
+.product-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-0.5px;line-height:1.2}
+.product-meta{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.meta-badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600}
+.badge-cat{background:var(--blue-light);color:var(--blue)}
+.badge-verified{background:var(--green-light);color:var(--green)}
+.badge-trust{background:var(--amber-light);color:var(--amber)}
+.stars-row{display:flex;align-items:center;gap:4px}
+.star{width:14px;height:14px;fill:#F59E0B}
+.star-e{fill:var(--border)}
+.rating-text{font-size:13px;color:var(--muted)}
+
+/* MANUFACTURER STRIP */
+.mfr-strip{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.mfr-strip-left{display:flex;align-items:center;gap:12px}
+.mfr-avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff}
+.mfr-name{font-weight:600;font-size:14px;color:var(--text)}
+.mfr-loc{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:2px}
+.mfr-loc svg{width:11px;height:11px;stroke:var(--muted)}
+.btn-view-mfr{background:var(--blue-light);color:var(--blue);padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* SPECS SECTION */
+.section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px}
+.specs-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px}
+.specs-table tr{border-bottom:1px solid var(--border)}
+.specs-table tr:last-child{border-bottom:none}
+.specs-table td{padding:9px 0}
+.specs-table td:first-child{color:var(--muted);width:45%;font-weight:500}
+.specs-table td:last-child{color:var(--text);font-weight:500}
+
+/* DESCRIPTION */
+.description{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:24px;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:10px}
+
+/* REVIEWS */
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.reviewer-name{font-weight:600;font-size:13px;color:var(--text)}
+.review-date{font-size:12px;color:var(--muted)}
+.review-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* RIGHT COLUMN — ORDER PANEL */
+.order-panel{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:sticky;top:72px}
+.order-panel-header{background:linear-gradient(135deg,#0F2557,#1A56DB);padding:20px 22px}
+.order-panel-header h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.order-panel-header p{font-size:12px;color:rgba(255,255,255,0.65)}
+
+.order-panel-body{padding:20px 22px}
+
+/* PRICING TABLE */
+.pricing-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px}
+.pricing-tiers{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.pricing-tier-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--bg);padding:7px 12px;border-bottom:1px solid var(--border)}
+.pricing-tier-head span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+.pricing-tier-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.pricing-tier-row:last-child{border-bottom:none}
+.pricing-tier-row:hover{background:var(--bg)}
+.pricing-tier-row.selected{background:var(--blue-light)}
+.pricing-tier-row.selected span{color:var(--blue)}
+.tier-qty{font-size:13px;font-weight:500}
+.tier-price{font-size:13px;font-weight:700;color:var(--text)}
+.tier-lead{font-size:12px;color:var(--muted)}
+.best-tag{display:inline-block;background:var(--green-light);color:var(--green);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;margin-left:4px}
+
+/* QTY INPUT */
+.qty-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qty-label{font-size:13px;color:var(--muted);font-weight:500;min-width:80px}
+.qty-input-wrap{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.qty-btn{width:36px;height:36px;background:var(--bg);border:none;font-size:18px;cursor:pointer;color:var(--text);font-weight:500;display:flex;align-items:center;justify-content:center}
+.qty-input{width:56px;height:36px;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none}
+
+/* TOTAL */
+.total-row{background:var(--bg);border-radius:10px;padding:14px;margin-bottom:16px}
+.total-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.total-line:last-child{margin-bottom:0}
+.total-line span:first-child{color:var(--muted)}
+.total-line span:last-child{font-weight:600;color:var(--text)}
+.total-divider{border:none;border-top:1px solid var(--border);margin:8px 0}
+.total-final{font-size:16px;font-weight:700}
+.total-final span:last-child{color:var(--blue);font-size:18px}
+
+/* ACTION BUTTONS */
+.action-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.btn-order{background:var(--blue);color:#fff;padding:13px;border-radius:10px;font-size:14px;font-weight:600;text-align:center;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+.btn-order:hover{background:var(--blue-dark)}
+.btn-sbc{background:var(--green-light);color:var(--green);padding:12px;border-radius:10px;font-size:14px;font-weight:600;text-align:center;border:1.5px solid #A7F3D0;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+.btn-sample-order{background:var(--white);color:var(--text);padding:12px;border-radius:10px;font-size:13px;font-weight:500;text-align:center;border:1.5px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+
+/* TRUST PILLS */
+.trust-pills{display:flex;flex-direction:column;gap:7px;padding-top:14px;border-top:1px solid var(--border)}
+.trust-pill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.trust-pill svg{width:14px;height:14px;stroke:var(--green);flex-shrink:0}
+
+/* SBC COMMISSION NOTE */
+.commission-note{background:var(--amber-light);border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;font-size:12px;color:var(--amber);margin-bottom:16px;line-height:1.5}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo ff">SBC</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Manufacturers</a>
+    <a href="#">Products</a>
+    <a href="#">How it works</a>
+  </div>
+  <div class="nav-btns">
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#" class="btn btn-primary">Join SBC</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Home</a>
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  <a href="#">Products</a>
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  <a href="#">Cricket</a>
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  <span style="color:var(--text);font-weight:500">English Willow Cricket Bat — Grade 1</span>
+</div>
+
+<!-- MAIN GRID -->
+<div class="product-main">
+
+  <!-- LEFT COLUMN -->
+  <div>
+    <!-- GALLERY -->
+    <div class="gallery">
+      <div class="main-img">
+        🏏
+        <div class="img-badge">Cricket — Bat</div>
+        <div class="img-badge img-badge-green" style="left:auto;right:14px">✓ SBC Verified Product</div>
+      </div>
+      <div class="thumbs">
+        <div class="thumb active">🏏</div>
+        <div class="thumb">📐</div>
+        <div class="thumb">🏷️</div>
+        <div class="thumb">📦</div>
+      </div>
+    </div>
+
+    <!-- TITLE & META -->
+    <div class="product-title ff">English Willow Cricket Bat — Grade 1, Full Size</div>
+    <div class="product-meta">
+      <span class="meta-badge badge-cat">Cricket</span>
+      <span class="meta-badge badge-verified">✓ SBC Verified</span>
+      <span class="meta-badge badge-trust">⭐ SBC Gold Manufacturer</span>
+      <div class="stars-row">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star star-e" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="rating-text">4.2 (12 orders)</span>
+      </div>
+    </div>
+
+    <!-- MANUFACTURER STRIP -->
+    <div class="mfr-strip">
+      <div class="mfr-strip-left">
+        <div class="mfr-avatar">HS</div>
+        <div>
+          <div class="mfr-name">Hanu Sports</div>
+          <div class="mfr-loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meerut, Uttar Pradesh · Est. 2015
+          </div>
+        </div>
+      </div>
+      <button class="btn-view-mfr">View Manufacturer →</button>
+    </div>
+
+    <!-- PRODUCT SPECS -->
+    <div class="section-title ff">Product Specifications</div>
+    <table class="specs-table">
+      <tr><td>Product Category</td><td>Cricket</td></tr>
+      <tr><td>Product Type</td><td>Cricket Bat</td></tr>
+      <tr><td>Willow Type</td><td>English Willow</td></tr>
+      <tr><td>Grade</td><td>Grade 1</td></tr>
+      <tr><td>Size</td><td>Full Size (SH)</td></tr>
+      <tr><td>Weight</td><td>1100g – 1200g</td></tr>
+      <tr><td>Handle Type</td><td>Oval, Cane Handle</td></tr>
+      <tr><td>Finish</td><td>Polished</td></tr>
+      <tr><td>Ideal For</td><td>Professional / Club Play</td></tr>
+      <tr><td>Custom Logo</td><td style="color:var(--green);font-weight:600">Available</td></tr>
+      <tr><td>Sample Available</td><td style="color:var(--green);font-weight:600">Yes — on request</td></tr>
+      <tr><td>Minimum Order Qty</td><td style="color:var(--blue);font-weight:600">13 units</td></tr>
+      <tr><td>Dimensions (packed)</td><td>90cm × 12cm × 6cm</td></tr>
+      <tr><td>SKU</td><td style="color:var(--muted)">SBC-CR-BAT-EW-G1-001</td></tr>
+    </table>
+
+    <!-- DESCRIPTION -->
+    <div class="section-title ff">About this Product</div>
+    <div class="description">
+      This Grade 1 English Willow cricket bat is manufactured at Hanu Sports' Meerut facility using premium-quality English willow sourced directly. It features a full-sized blade with an oval cane handle for superior grip and control. Ideal for professional and club-level play. Custom branding and logo engraving available for bulk orders. All bats are quality-inspected at the SBC warehouse before dispatch.
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="section-title ff">Buyer Reviews</div>
+    <div class="review-card">
+      <div class="review-header">
+        <div>
+          <div class="reviewer-name">Rajesh Traders, Delhi</div>
+          <div class="stars-row" style="margin-top:3px">
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star star-e" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+        <div class="review-date">March 2026 · 50 units</div>
+      </div>
+      <div class="review-text">Quality was consistent across the full batch. SBC packaging was solid — no damage in transit. Will reorder for the next season.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div>
+          <div class="reviewer-name">Anand Sports House, Lucknow</div>
+          <div class="stars-row" style="margin-top:3px">
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+        <div class="review-date">Feb 2026 · 100 units</div>
+      </div>
+      <div class="review-text">Custom logo was applied perfectly. Delivery was on time and the quality inspection certificate from SBC gave us confidence. Highly recommend.</div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN — ORDER PANEL -->
+  <div>
+    <div class="order-panel">
+      <div class="order-panel-header">
+        <h3 class="ff">Place Your Order</h3>
+        <p>Select quantity tier · Payment secured by SBC</p>
+      </div>
+      <div class="order-panel-body">
+
+        <!-- PRICING TIERS -->
+        <div class="pricing-label">Bulk Pricing Tiers</div>
+        <div class="pricing-tiers">
+          <div class="pricing-tier-head">
+            <span>Quantity</span>
+            <span>Price / unit</span>
+            <span>Lead time</span>
+          </div>
+          <div class="pricing-tier-row">
+            <span class="tier-qty">13 – 49 units</span>
+            <span class="tier-price">₹1,200</span>
+            <span class="tier-lead">12 days</span>
+          </div>
+          <div class="pricing-tier-row selected">
+            <span class="tier-qty">50 – 199 units <span class="best-tag">Best value</span></span>
+            <span class="tier-price">₹1,050</span>
+            <span class="tier-lead">10 days</span>
+          </div>
+          <div class="pricing-tier-row">
+            <span class="tier-qty">200+ units</span>
+            <span class="tier-price">₹950</span>
+            <span class="tier-lead">8 days</span>
+          </div>
+        </div>
+
+        <!-- QTY INPUT -->
+        <div class="qty-row">
+          <span class="qty-label">Quantity</span>
+          <div class="qty-input-wrap">
+            <button class="qty-btn">−</button>
+            <input class="qty-input" type="number" value="50" min="13">
+            <button class="qty-btn">+</button>
+          </div>
+          <span style="font-size:12px;color:var(--muted)">Min. 13 units</span>
+        </div>
+
+        <!-- COMMISSION NOTE -->
+        <div class="commission-note">
+          ⓘ SBC commission of <strong>10%</strong> is included in the final price. This covers quality check, packaging, and dispatch management.
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-row">
+          <div class="total-line"><span>50 units × ₹1,050</span><span>₹52,500</span></div>
+          <div class="total-line"><span>SBC commission (10%)</span><span>included</span></div>
+          <div class="total-line"><span>Logistics</span><span>Calculated at checkout</span></div>
+          <hr class="total-divider">
+          <div class="total-line total-final"><span>Order Total</span><span>₹52,500</span></div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-btns">
+          <button class="btn-order">Place Order with Hanu Sports</button>
+          <button class="btn-sbc">Let SBC Handle Sourcing Instead</button>
+          <button class="btn-sample-order">Request a Sample First</button>
+        </div>
+
+        <!-- TRUST PILLS -->
+        <div class="trust-pills">
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Payment held securely by SBC until dispatch
+          </div>
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Every order quality-checked at SBC warehouse
+          </div>
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            Standardised SBC packaging before delivery
+          </div>
+          <div class="trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Real-time order tracking from placement to delivery
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
